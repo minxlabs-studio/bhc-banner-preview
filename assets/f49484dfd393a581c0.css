@@ -1,0 +1,256 @@
+/*
+  Mega menu "Quan hệ Nhà đầu tư" (kiểu .mega-menu-list, nhiều hàng).
+  Khung co theo số cột đang hiện (không dàn hết chiều ngang). Các nhóm còn hiện
+  nằm cùng một hàng, mỗi cột rộng vừa nội dung (tối đa 280px), cách nhau 48px, nhãn không bị bẻ từng từ.
+  Chỉ áp dụng cho desktop.
+*/
+@media (min-width: 992px) {
+  .dropdown .dropdown-menu.mega-menu.mega-menu-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    width: max-content !important; /* co theo nội dung; thắng width:100%/90% theo vị trí menu ở style.css */
+    max-width: calc(100vw - 32px);
+    min-width: 0;
+    column-gap: 48px;
+    row-gap: 20px;
+    padding: 24px 32px;
+  }
+
+  /* Bỏ lớp "hàng" để các nhóm thành cột cùng một hàng. */
+  .mega-menu-list .mega-menu-item {
+    display: contents !important;
+  }
+
+  /* Cột không có mục nào (nhóm đã ẩn) không chiếm chỗ. */
+  .mega-menu-list ul:not(:has(li)) {
+    display: none !important;
+  }
+
+  .mega-menu-list .mega-menu-item > ul,
+  .dropdown:nth-child(4) .dropdown-menu.mega-menu.mega-menu-list .mega-menu-item > ul {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: 280px !important;
+    min-width: 0;
+  }
+  .mega-menu-list .mega-menu-item > ul a {
+    white-space: nowrap;
+  }
+}
+
+
+
+
+
+
+
+
+/*
+  Các mega menu còn lại (Thông tin doanh nghiệp, Sản phẩm & Dịch vụ, Phát triển bền vững, Tin tức & Tuyển dụng):
+  khung co theo nội dung và căn giữa dưới thanh menu, không dàn hết chiều ngang; các cột nằm sát nhau (tối đa 4 cột/hàng).
+  Dùng lưới (grid) thay cho flex-wrap 20% nên không còn cột trống chen giữa. Khung ẩn bằng visibility nên đổi display vẫn an toàn.
+*/
+@media (min-width: 992px) {
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu:not(.mega-menu-list) {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    align-items: start;
+    column-gap: 44px;
+    row-gap: 22px;
+    width: max-content !important;
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    padding: 24px 32px;
+    left: var(--mm-left, 0px) !important;
+    right: auto !important;
+    transform: none !important;
+  }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu:not(.mega-menu-list):has(> ul:nth-of-type(3):last-of-type) { grid-template-columns: repeat(3, auto); }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu:not(.mega-menu-list):has(> ul:nth-of-type(2):last-of-type) { grid-template-columns: repeat(2, auto); }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu:not(.mega-menu-list) > ul {
+    flex: none !important;
+    width: auto !important;
+    min-width: 0;
+    max-width: 215px !important; /* tiêu đề dài (vd. Thương mại hàng hóa quốc tế) tự xuống dòng, không kéo giãn cả cột */
+  }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu:not(.mega-menu-list) > ul:not(:has(li)) { display: none !important; }
+}
+/*
+  Mũi tên ▾ của mục cha luôn nằm cùng dòng, ngay bên phải nhãn (không rớt xuống dòng dưới).
+  Nhãn dài thì tự xuống dòng bên trong khung nhãn, mũi tên giữ nguyên bên phải. Áp dụng cho mọi menu.
+*/
+.dropdown-menu .collapsed-item {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.dropdown-menu .collapsed-item > a:first-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: block !important;
+  cursor: pointer;
+}
+.dropdown-menu .collapsed-item > a.collapsed-arrow {
+  flex: none;
+  margin: 0 !important;
+  align-self: center;
+  cursor: pointer;
+  transition: transform .2s ease;
+}
+.dropdown-menu .collapsed-item > a.collapsed-arrow:not(.collapsed) { transform: rotate(180deg); }
+.dropdown-menu .has-sub > a.collapsed,
+.dropdown-menu .has-sub > a[data-bs-toggle="collapse"] {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  cursor: pointer;
+}
+.dropdown-menu .has-sub > a.collapsed:after,
+.dropdown-menu .has-sub > a[data-bs-toggle="collapse"]:after {
+  flex: none;
+  margin: 0 !important;
+  transition: transform .2s ease;
+}
+.dropdown-menu .has-sub > a[data-bs-toggle="collapse"]:not(.collapsed):after { transform: rotate(180deg); }
+
+/*
+  Vị trí: khung xổ xuống canh theo mục menu phía trên (mép trái trùng mép trái mục), không canh giữa cả trang.
+  Giá trị --mm-left do js/menu-expand.js tính, có kẹp trong khung nhìn để không tràn ra ngoài.
+*/
+@media (min-width: 992px) {
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.mega-menu-list {
+    left: var(--mm-left, 0px) !important;
+    right: auto !important;
+    transform: none !important;
+  }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu > .mega-menu-arrow {
+    left: var(--mm-arrow, 50%) !important;
+  }
+}
+
+/*
+  2026-12-25: menu xổ xuống dài (Sản phẩm & Dịch vụ mở hết menu con) cao hơn màn hình -> lăn chuột cuộn trang chủ phía sau.
+  Khung menu không cao quá phần màn hình còn lại (--mm-maxh do js/menu-expand.js tính), tự có thanh cuộn bên trong,
+  và cuộn tới cuối khung thì KHÔNG kéo trang phía sau theo (overscroll-behavior: contain).
+*/
+@media (min-width: 992px) {
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu {
+    max-height: var(--mm-maxh, calc(100vh - 120px));
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+@media (max-width: 991.98px) {
+  .offcanvas-body, .navbar-collapse.show, .menu-mobile { overscroll-behavior: contain; }
+}
+
+/* Khung Xem truoc trong admin: menu chua trang dang xem duoc mo san. */
+.bhc-in-preview .navbar-elixir .dropdown-menu.mega-menu[data-bhc-pv-open] { display: grid !important; }
+.bhc-in-preview main#top:has(> .bhc-pv-home) { height: 100vh; overflow: hidden; }
+.bhc-in-preview .bhc-pv-home { display: block; width: 100%; height: 100vh; border: 0; pointer-events: none; }
+/*
+  Dấu chấm đầu dòng trong menu con: nằm cùng dòng với chữ (trước đây dấu chấm đứng một dòng riêng, chữ rớt xuống dòng dưới).
+  Mục nhóm (có menu con, có mũi tên) không có dấu chấm; mục cuối dùng flex căn theo dòng chữ đầu tiên.
+*/
+.dropdown-menu .has-sub ul li.has-sub:before { content: none; }
+.dropdown-menu .has-sub ul li:not(.has-sub) {
+  display: flex;
+  align-items: baseline;
+}
+.dropdown-menu .has-sub ul li:not(.has-sub):before {
+  flex: none;
+  font-size: 18px;
+}
+.dropdown-menu .has-sub ul li:not(.has-sub) > a { flex: 1 1 auto; min-width: 0; }
+/* Mục cuối nằm cùng cấp với các mục nhóm (vd. Đường Organic cạnh Đường phèn, Đường vàng...): bỏ dấu chấm cho thẳng hàng với các mục nhóm. */
+.dropdown-menu .has-sub ul:has(> li.has-sub) > li:before { content: none; }
+
+/* Duong dan (breadcrumb) tren banner moi trang dung o muc cha: ten trang da nam o tieu de lon ngay duoi nen khong lap lai. Trang Nhom san pham chi hien muc cuoi khi xem mot san pham (#p-...) (xem Content-ProductGroupPage.liquid). */
+.page-banner .breadcrumb:not(.bhc-crumb-has-product) > li.breadcrumb-item.active:last-child { display: none; }
+/* Bieu tuong mang xa hoi moi (imgs/social/, tao tu o Mang xa hoi cua Thong tin doanh nghiep): chan trang ban mau co khung 28px, dau trang ban trang 18px. */
+.footer-social a img[src*="/imgs/social/"] { width: 28px; height: 28px; }
+.header-social a img[src*="/imgs/social/"] { width: 18px; height: 18px; max-width: none !important; }
+
+/*
+  2026-12-25: HIEU UNG MO MENU (may tinh >= 992px), kieu cac website lon:
+  - Khung: hien dan + truot xuong 10px + phong rat nhe (mo 240ms ease-out, dong nhanh 140ms). Dung thuoc tinh rieng
+    `translate` / `scale` vi `transform` da bi khoa (!important) de canh vi tri khung theo --mm-left.
+  - Dong co do tre 120ms (visibility tre) nen re chuot cheo tu muc menu xuong khung khong bi tat chop.
+  - Cac cot hien noi tiep nhau (stagger 40ms), chu truot len 6px.
+  - Khung bo goc 18px, vien mong mau thuong hieu, bong do nhieu lop; mui ten chi tren mo dan.
+  - Muc con: re chuot thi chu dich phai 3px va doi mau (thay transition: all cu).
+  - prefers-reduced-motion: chi con hien dan, khong truot / phong / stagger.
+*/
+@media (min-width: 992px) {
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu {
+    border: 1px solid var(--brand-line, #cfe3d6) !important;
+    border-radius: 0 0 18px 18px !important;
+    background: #fff;
+    box-shadow: 0 28px 56px -18px rgba(8, 43, 21, 0.22), 0 10px 22px -12px rgba(8, 43, 21, 0.12), 0 1px 2px rgba(8, 43, 21, 0.06);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 10px;
+    scale: 0.985;
+    transform-origin: top center;
+    pointer-events: none;
+    transition: opacity 140ms ease-in, translate 140ms ease-in, scale 140ms ease-in, visibility 0s linear 140ms;
+  }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    scale: 1;
+    pointer-events: auto;
+    transition: opacity 220ms cubic-bezier(.2, .7, .2, 1), translate 260ms cubic-bezier(.2, .7, .2, 1), scale 260ms cubic-bezier(.2, .7, .2, 1), visibility 0s;
+  }
+  /* Dong: giu khung them 120ms (nguoi dung re chuot cheo qua khe giua muc menu va khung). */
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu:not(.show) { transition-delay: 120ms, 120ms, 120ms, 260ms; }
+  /* Chuyen sang muc menu khac: khung cu tat ngay, khong chong len khung moi. */
+  .navbar-elixir .navbar-nav:has(.dropdown-menu.mega-menu.show) .dropdown-menu.mega-menu:not(.show) { transition: none; }
+  /* Cot noi tiep */
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show > ul,
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show .mega-menu-item {
+    animation: bhc-mm-col 340ms cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show > ul:nth-of-type(2), .navbar-elixir .dropdown .dropdown-menu.mega-menu.show .mega-menu-item:nth-child(2) { animation-delay: 40ms; }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show > ul:nth-of-type(3), .navbar-elixir .dropdown .dropdown-menu.mega-menu.show .mega-menu-item:nth-child(3) { animation-delay: 80ms; }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show > ul:nth-of-type(4), .navbar-elixir .dropdown .dropdown-menu.mega-menu.show .mega-menu-item:nth-child(4) { animation-delay: 120ms; }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show > ul:nth-of-type(n+5), .navbar-elixir .dropdown .dropdown-menu.mega-menu.show .mega-menu-item:nth-child(n+5) { animation-delay: 160ms; }
+  /* Mui ten tren khung: mo dan cung khung */
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu > .mega-menu-arrow { transition: opacity 200ms ease; }
+  /* Muc con: re chuot dich nhe + doi mau, khong transition: all */
+  .navbar-elixir .dropdown-menu.mega-menu > ul a,
+  .navbar-elixir .mega-menu-item > ul a {
+    transition: color 160ms ease, translate 200ms cubic-bezier(.2, .7, .2, 1);
+  }
+  .navbar-elixir .dropdown-menu.mega-menu > ul li:not(.title) > a:hover,
+  .navbar-elixir .dropdown-menu.mega-menu > ul li:not(.title) > .collapsed-item > a:first-child:hover,
+  .navbar-elixir .mega-menu-item > ul li > a:hover {
+    color: var(--brand-text, #167237);
+    translate: 3px 0;
+  }
+  .navbar-elixir .dropdown-menu.mega-menu a:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 3px; border-radius: 6px; }
+  /* Thanh cuon trong khung (menu dai): mong, bo tron */
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu { scrollbar-color: var(--brand-line, #cfe3d6) transparent; }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu::-webkit-scrollbar { width: 8px; }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu::-webkit-scrollbar-thumb { background: var(--brand-line, #cfe3d6); border-radius: 8px; }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu::-webkit-scrollbar-track { background: transparent; }
+}
+@keyframes bhc-mm-col { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@media (min-width: 992px) and (prefers-reduced-motion: reduce) {
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu,
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show { translate: none; scale: none; transition: opacity 120ms linear, visibility 0s linear 120ms; }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show { transition: opacity 120ms linear, visibility 0s; }
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show > ul,
+  .navbar-elixir .dropdown .dropdown-menu.mega-menu.show .mega-menu-item { animation: none; }
+  .navbar-elixir .dropdown-menu.mega-menu > ul li > a:hover,
+  .navbar-elixir .mega-menu-item > ul li > a:hover { translate: none; }
+}

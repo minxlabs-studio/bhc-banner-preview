@@ -1,0 +1,86 @@
+/*
+  Trang chu, khoi "Hien dien toan cau": ban do the gioi that (js/world-map.js + imgs/world-map.svg), thay video (2026-12-25).
+  Nuoc dang hoat dong to xanh (--brand-light), Viet Nam xanh dam (--brand-text); cac nuoc khac xam xanh rat nhat, vien trang mong.
+  Mau chi dung token --brand-* (brand-bhc.css); mau phuong tien theo bang mau bieu tuong da duyet (learned-constraints).
+*/
+.bhc-wm { position: relative; width: 100%; aspect-ratio: 2000 / 870; max-height: 640px; margin: 8px auto 0; }
+.bhc-wm-fallback, .bhc-wm-svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bhc-wm-svg { overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 88%, transparent 100%), linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); mask-composite: intersect; } /* mep tren/duoi mo dan: khong thay duong cat ngang */
+#wm-land path {
+  fill: color-mix(in srgb, var(--brand-line, #cfe3d6) 45%, #e9ecf0);
+  stroke: #fff;
+  stroke-width: .6px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  transition: fill 260ms ease;
+}
+/* Moi nuoc mot tong xanh nhat (t0-t5, js gan theo ma nuoc) de ban do day mau; nuoc BHC co mat noi bat hon. */
+#wm-land path.t0 { fill: #c6e0bf; } #wm-land path.t1 { fill: #b7d8b6; } #wm-land path.t2 { fill: #d3e8c9; }
+#wm-land path.t3 { fill: #bfdccb; } #wm-land path.t4 { fill: #cde5d6; } #wm-land path.t5 { fill: #dbecd1; }
+#wm-land path.is-on { fill: var(--brand-light, #99ca45); }
+#wm-land path.is-home { fill: var(--brand-text, #167237); }
+/* Quan dao Hoang Sa, Truong Sa (Viet Nam): cham nho cung mau Viet Nam, khong vien trang (vien lam cham bien mat). */
+#wm-land path.isl { stroke: none; }
+/* Dai Loan, Hong Kong (data-part, cung ma CN): cung mau Trung Quoc, khong ke vien rieng. */
+#wm-land path[data-part] { stroke: none; }
+#wm-land path.is-on:hover, #wm-land path.is-on.is-hl { fill: var(--brand-dark, #1b8f45); }
+/* Thi truong xuat khau (2026-12-26): tong giua nen va nuoc dang hoat dong; ghim trang vien xanh dam, nho hon. */
+#wm-land path.is-mk { fill: color-mix(in srgb, var(--brand-light, #99ca45) 55%, #e6f0dc); }
+#wm-land path.is-mk:hover { fill: var(--brand-light, #99ca45); }
+.bhc-wm-route.is-mk { opacity: .8; }
+.bhc-wm-pin.is-mk .bhc-wm-dot { fill: #fff; stroke: var(--brand-dark, #1b8f45); }
+/* Tuyen hang */
+.bhc-wm-g0 { stop-color: var(--brand-text, #167237); }
+.bhc-wm-g1 { stop-color: var(--brand-dark, #1b8f45); }
+.bhc-wm-route { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .9; }
+.bhc-wm-flow { fill: none; stroke: #fff; stroke-linecap: round; opacity: 0; }
+.bhc-wm-ov.is-in .bhc-wm-route { animation: bhc-wm-draw 1100ms cubic-bezier(.65, 0, .35, 1) forwards; }
+.bhc-wm-ov.is-in .bhc-wm-flow { animation: bhc-wm-fade 600ms ease 1300ms forwards; }
+.bhc-wm-ov.is-static .bhc-wm-route { animation: none; stroke-dashoffset: 0; }
+.bhc-wm-ov.is-static .bhc-wm-flow { animation: none; opacity: .7; }
+@keyframes bhc-wm-draw { to { stroke-dashoffset: 0; } }
+@keyframes bhc-wm-fade { to { opacity: .75; } }
+/* Ghim + ten nuoc */
+.bhc-wm-dot { fill: var(--brand-light, #99ca45); stroke: #fff; }
+.bhc-wm-pin.is-home .bhc-wm-dot { fill: var(--brand-text, #167237); }
+.bhc-wm-ring { fill: none; stroke: var(--brand-text, #167237); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.bhc-wm-label rect { fill: #fff; stroke: var(--brand-line, #cfe3d6); }
+.bhc-wm-label text { fill: var(--brand-ink, #082b15); font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-weight: 700; }
+.bhc-wm-label.is-home rect { fill: var(--brand-text, #167237); stroke: var(--brand-text, #167237); }
+.bhc-wm-label.is-home text { fill: #fff; }
+.bhc-wm-label, .bhc-wm-pin { opacity: 0; transition: opacity 400ms ease; }
+.bhc-wm-ov.is-in .bhc-wm-label, .bhc-wm-ov.is-in .bhc-wm-pin { opacity: 1; }
+.bhc-wm-label.is-hl rect { stroke: var(--brand-dark, #1b8f45); }
+.bhc-wm-labels { filter: drop-shadow(0 2px 4px rgba(8, 43, 21, .14)); }
+/* Phuong tien (an den khi bat dau chay) */
+.bhc-wm-v { opacity: 0; filter: drop-shadow(0 1.5px 1.5px rgba(8, 43, 21, .3)); }
+.bhc-wm-ov.is-in .bhc-wm-v { animation: bhc-wm-fade-v 400ms ease forwards; }
+.bhc-wm-ov.is-static .bhc-wm-v { animation: none; opacity: 1; }
+@keyframes bhc-wm-fade-v { to { opacity: 1; } }
+.bhc-wm-plane-b { fill: #fff; stroke: var(--brand-text, #167237); stroke-width: 1.2; stroke-linejoin: round; }
+.bhc-wm-ship-h { fill: #003768; }
+.bhc-wm-ship-b { fill: #fff; }
+.bhc-wm-c1 { fill: #f5a524; } .bhc-wm-c2 { fill: #e5383b; } .bhc-wm-c3 { fill: var(--brand-light, #99ca45); }
+.bhc-wm-truck-c { fill: var(--brand-dark, #1b8f45); }
+.bhc-wm-truck-k { fill: #fff; stroke: var(--brand-text, #167237); stroke-width: .8; }
+.bhc-wm-truck-w { fill: #8ccbf5; }
+/* Chu thich: ten cac nuoc */
+/* Ten cac nuoc: tam thoi an khoi man hinh (van doc duoc bang trinh doc man hinh, va la nguon du lieu cho js). */
+.bhc-wm-legend { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bhc-wm-legend-x { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.bhc-wm-legend li { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--brand-line, #cfe3d6); border-radius: 999px; background: #fff; font-size: 14.5px; font-weight: 600; color: var(--brand-ink, #082b15); }
+.bhc-wm-legend li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-light, #99ca45); }
+.bhc-wm-legend li[data-home]::before { background: var(--brand-text, #167237); }
+@media (max-width: 767.98px) {
+  .bhc-wm { aspect-ratio: 16 / 10; } /* khung slice: cat bot hai mep, chau A - Thai Binh Duong o giua */
+  .bhc-wm-legend li { font-size: 14px; min-height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wm-land path, .bhc-wm-label, .bhc-wm-pin { transition: none; }
+}
+/* Quoc ky Viet Nam tren quan dao Hoang Sa, Truong Sa (mau quoc ky theo quy dinh, khong phai token thuong hieu). */
+.bhc-wm-flag-red { fill: #da251d; }
+.bhc-wm-flag-star { fill: #ffff00; }
+.bhc-wm-flag-pole { stroke: #5b3a1e; stroke-linecap: round; }
+.bhc-wm-flag-base { fill: var(--brand-text, #167237); }
+.bhc-wm-flags { filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .25)); }

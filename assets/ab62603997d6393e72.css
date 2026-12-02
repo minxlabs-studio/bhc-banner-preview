@@ -1,0 +1,152 @@
+/* Khối "Những con số nổi bật" trang chủ — phong cách tối giản hiện đại (kiểu số lớn nổi bật + mô tả mảnh căn giữa):
+   - Giữ nguyên font của website, bỏ hoàn toàn hộp card, đường gạch ngang thừa và icon clipart.
+   - Con số lớn siêu đậm màu xanh lá tươi BHC, mô tả mảnh màu đen than trung tính căn giữa đối xứng. */
+.home-numbers .title-main { margin-bottom: 44px !important; }
+.bhc-hstats { display: flex; flex-direction: column; gap: 40px; margin: 0 0 12px; }
+.bhc-hstats-head { display: flex; align-items: center; gap: 14px; margin: 0 0 24px; }
+.bhc-hstats-gic { display: none; }
+.bhc-hstats-title { margin: 0; font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--brand-ink, #146b34); white-space: nowrap; }
+.bhc-hstats-rule { flex: 1 1 auto; min-width: 24px; height: 1px; background: rgba(27, 143, 69, 0.16); }
+
+.bhc-hstats-more {
+  display: inline-flex; flex: none; align-items: center; gap: 8px;
+  padding: 10px 24px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(27, 143, 69, 0.22);
+  font-size: 14.5px; font-weight: 600; color: var(--brand-ink, #146b34); text-decoration: none;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+.bhc-hstats-more span {
+  display: inline-block;
+  font-size: 17px; line-height: 1;
+  transition: transform 220ms ease;
+}
+.bhc-hstats-more:hover {
+  transform: translateY(-2px);
+  background: var(--brand-text, #1b8f45);
+  border-color: var(--brand-text, #1b8f45);
+  color: #ffffff;
+}
+.bhc-hstats-more:hover span { transform: translateX(3px); }
+.bhc-hstats-more:focus-visible { outline: 2px solid var(--brand-text, #1b8f45); outline-offset: 3px; }
+
+/* Lưới 3 cột × 2 hàng thoáng rộng, căn giữa đối xứng */
+.bhc-hstats-grid,
+.bhc-hstats-pinned .bhc-hstats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(28px, 4vw, 60px);
+  row-gap: clamp(36px, 4.5vw, 56px);
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.bhc-hstats-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 12px 10px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible;
+}
+.bhc-hstats-item::before,
+.bhc-hstats-item::after { display: none !important; content: none !important; }
+
+.bhc-hstats-text,
+.bhc-hstats-item.is-alt .bhc-hstats-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  text-align: center;
+}
+.bhc-hstats-num,
+.bhc-hstats-item.is-alt .bhc-hstats-num {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 7px;
+  row-gap: 2px;
+  max-width: 100%;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(48px, 4.8vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #1b8f45;
+  overflow-wrap: anywhere;
+  transition: transform 260ms cubic-bezier(.22, .85, .32, 1);
+}
+.bhc-hstats-num [data-count] {
+  white-space: nowrap;
+  background: linear-gradient(105deg, #16803c 0%, #2a963f 60%, #58a632 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bhc-hstats-unit {
+  display: inline-block;
+  max-width: 100%;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #248a40;
+}
+.bhc-hstats-label,
+.bhc-hstats-pinned .bhc-hstats-label {
+  max-width: 24ch;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #2f373f;
+  overflow-wrap: anywhere;
+}
+.bhc-hstats-dash,
+.bhc-hstats-art { display: none !important; }
+
+.bhc-hstats-cta { display: flex; justify-content: center; margin: 40px 0 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .bhc-hstats-item:hover .bhc-hstats-num { transform: translateY(-4px); }
+}
+
+@media (max-width: 991.98px) {
+  .bhc-hstats-grid,
+  .bhc-hstats-pinned .bhc-hstats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 36px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .home-numbers .title-main { margin-bottom: 28px !important; }
+  .bhc-hstats-grid,
+  .bhc-hstats-pinned .bhc-hstats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    row-gap: 30px;
+  }
+  .bhc-hstats-num,
+  .bhc-hstats-item.is-alt .bhc-hstats-num { font-size: 38px; }
+  .bhc-hstats-unit { font-size: 14px; }
+  .bhc-hstats-label,
+  .bhc-hstats-pinned .bhc-hstats-label { font-size: 13.5px; line-height: 1.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bhc-hstats-num, .bhc-hstats-more, .bhc-hstats-more span { transition: none; }
+}

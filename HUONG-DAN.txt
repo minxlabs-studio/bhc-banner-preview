@@ -1,0 +1,7 @@
+BHC — BẢN HTML TĨNH DESKTOP
+
+Mở index.html bằng Chrome, Edge hoặc Safari. Giữ nguyên thư mục assets và 6 ảnh PNG cạnh index.html.
+Dùng 3 nút ở góc dưới banner đầu trang để đổi mẫu. Không tự chạy hiệu ứng.
+Bản này phục vụ duyệt banner desktop, không kết nối biểu mẫu gửi dữ liệu và không cập nhật website thật.
+Ảnh người và bối cảnh mới là ảnh AI đề xuất; bao bì cần đối chiếu ảnh gốc trước khi xuất bản.
+Các trang con và chức năng tìm kiếm chưa được clone.
