@@ -35,3 +35,30 @@ body::before{background:radial-gradient(ellipse at 12% 5%,#99ca4544,transparent 
 .page-banner[data-product-banner=mom-cooks] .product-banner-art::after{left:57%;bottom:10%;width:9%}
 .page-banner[data-product-banner=cocoxim] .product-original{height:104%!important}
 .page-banner[data-product-banner=bien-hoa] h1.page-banner-title{max-width:410px}
+/* Ref product layering: original seven packages stand on staggered physical white plinths. */
+.page-banner[data-product-banner=cocoxim] .product-banner-art{height:calc((100vw - 40px)/3)!important;min-height:390px}
+.page-banner[data-product-banner=cocoxim] .product-context{object-position:center}
+.page-banner[data-product-banner=cocoxim] .product-banner-shade{background:linear-gradient(90deg,#0b482a77,#0b482a33 27%,transparent 43%)}
+.page-banner[data-product-banner=cocoxim] .text-center{max-width:33%!important}
+.page-banner[data-product-banner=cocoxim] h1.page-banner-title{max-width:330px}
+.cocoxim-family{position:absolute;inset:0;z-index:2;pointer-events:none}
+.page-banner .cocoxim-family .family-pack{position:absolute;width:auto!important;max-width:none!important;object-fit:contain!important;transform:translateX(-50%);filter:drop-shadow(3px 5px 3px #18362225)}
+.cocoxim-family .fp-1{left:53.7%;bottom:38.5%;height:44%;z-index:3}
+.cocoxim-family .fp-2{left:61.8%;bottom:7%;height:36%;z-index:5}
+.cocoxim-family .fp-3{left:64.7%;bottom:58.5%;height:28%;z-index:2}
+.cocoxim-family .fp-4{left:71.5%;bottom:58.5%;height:28%;z-index:2}
+.cocoxim-family .fp-5{left:78.3%;bottom:58.5%;height:28%;z-index:2}
+.cocoxim-family .fp-6{left:80.5%;bottom:7%;height:36%;z-index:5}
+.cocoxim-family .fp-7{left:88.8%;bottom:38.5%;height:44%;z-index:3}
+.header-top{background:#1b8f45!important}
+.product-preview-nav a[aria-current=page]{background:#1b8f45}
+.page-banner[data-product-banner=bien-hoa] .product-banner-shade,.page-banner[data-product-banner=mom-cooks] .product-banner-shade{background:linear-gradient(90deg,#0b482acc,#0b482a99 26%,#0b482a11 49%,transparent 65%)}
+.page-banner .cocoxim-family .family-pack{height:var(--pack-height)!important}
+.cocoxim-family .fp-1,.cocoxim-family .fp-7{--pack-height:44%}
+.cocoxim-family .fp-2,.cocoxim-family .fp-6{--pack-height:36%}
+.cocoxim-family .fp-3,.cocoxim-family .fp-4,.cocoxim-family .fp-5{--pack-height:28%}
+.page-banner[data-product-banner=cocoxim] h1.page-banner-title{max-width:280px}
+.page-banner[data-product-banner=cocoxim] .product-banner-art{min-height:0!important}
+.cocoxim-family .fp-1,.cocoxim-family .fp-7{--pack-height:50%}
+.cocoxim-family .fp-2,.cocoxim-family .fp-6{--pack-height:42%}
+.cocoxim-family .fp-3,.cocoxim-family .fp-4,.cocoxim-family .fp-5{--pack-height:33%}

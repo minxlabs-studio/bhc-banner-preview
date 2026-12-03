@@ -22,3 +22,6 @@ main.main #banner-side>.container>.banner-side .story-photo .story-image{positio
 .bhc-diag .scene-service-photo .story-service-image{object-position:90% 50%}
 .bhc-diag .service-domains{font:400 clamp(10px,1vw,15px)/1.4 SF-Pro,Arial,sans-serif;color:#fff;margin:6px 0 15px;text-shadow:0 1px 5px #0005}
 .bhc-diag .scene-service-photo .story-service-image{object-position:75% 50%}
+/* Customer-supplied actual BETRIMEX photo: no tint or AI retouch on the image. */
+main.main #banner-side>.container>.banner-side .scene-esg.story-photo .story-image{object-position:50% 40%!important;filter:none!important}
+#banner-side .scene-esg.story-photo::after{background:linear-gradient(90deg,#103f2ae6,#103f2a99 29%,#103f2a15 58%,transparent 75%)}

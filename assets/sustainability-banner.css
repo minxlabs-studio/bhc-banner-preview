@@ -1,0 +1,11 @@
+.page-banner.sustainability-factory{position:relative;margin:138px 20px 0!important;border-radius:28px;overflow:hidden}
+.sustainability-factory .img{height:clamp(390px,30vw,490px)!important;max-height:none!important;position:relative}
+.sustainability-factory .img img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 40%!important;filter:none}
+.sustainability-factory .img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103f2ae8,#103f2aaa 27%,#103f2a18 57%,transparent 72%)}
+.sustainability-factory .page-banner-container{position:absolute;inset:0;transform:none!important;display:flex;align-items:center}
+.sustainability-factory .page-banner-container>.container{max-width:none;width:100%;padding:0 6%}
+.sustainability-factory .text-center{text-align:left!important;max-width:38%}
+.sustainability-factory .nav{justify-content:flex-start!important}
+.sustainability-factory .breadcrumb{font-size:10px;margin-bottom:20px}
+.sustainability-factory .breadcrumb-item:nth-child(n+3){display:none}
+.sustainability-factory h1.page-banner-title{font:700 clamp(34px,3.8vw,60px)/1.08 SF-Pro-Bold,Arial,sans-serif!important;letter-spacing:-.03em;text-shadow:none;text-transform:none}

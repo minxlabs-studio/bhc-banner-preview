@@ -22,3 +22,10 @@ HIỆU CHỈNH DỊCH VỤ THEO UAT — 03/12/2026
 Nội dung chính thức: Dịch vụ gồm R&D (BIS: phát triển sản phẩm mới, nghiên cứu nâng cao, chuyển giao công nghệ, phân tích), Cung ứng (chuỗi cung ứng số, kho vận), Công nghệ (ERP/cloud, IoT, dữ liệu). Nguồn: /san-pham-dich-vu/dich-vu/thong-tin-chung và ba trang r-and-d, cung-ung, cong-nghe.
 Banner mới assets/story/service-integrated-v1.jpg thể hiện hợp tác phát triển mẫu sản phẩm, tablet, thiết bị sản xuất và khu cung ứng tách biệt sau kính; nhãn R&D · Cung ứng · Công nghệ bằng HTML. Dùng trên trang chủ và dich-vu.html. Không dùng ảnh café làm banner tổng quan Dịch vụ; ảnh café được giữ ở trang mẫu pha chế như minh họa ứng dụng nguyên liệu.
 Ảnh mới chỉnh AI từ Shutterstock2281340805 (metamorworks), đã cấp phép Standard; chỉ có tính minh họa, không phải tư liệu nhân sự hay nhà máy BHC.
+
+HIỆU CHỈNH THEO REF PRODUCT VÀ ẢNH THẬT — 03/12/2026
+- Phát triển bền vững: dùng ảnh nhà máy BETRIMEX trong Brief trên trang chủ, ben-vung.html và bo-banner.html. Chỉ tối ưu kích thước/JPEG, giữ màu tự nhiên, không dựng lại nhà máy hoặc đổi màu mái nhà. Nền tối cục bộ bằng HTML để đọc chữ; ảnh gốc không phủ màu.
+- Cocoxim: đủ 7 SKU nước dừa đúng trang UAT, ảnh PNG gốc trong Brief; bố trí lớp trước/sau trên 3 bục trắng cao thấp, theo ảnh Ref487167350_1070744615090277_3464661236578427257_n.jpg. Không dùng nội dung quảng cáo sữa dừa của Ref cho danh mục nước dừa.
+- Đường tinh luyện đặc biệt: bỏ cảnh rây đường bột; dùng đường hạt pha trà chanh. PNG bao bì gốc không chỉnh AI.
+- Sửa màu chi tiết vật lý từ olive sang xanh BHC, bổ sung #99CA45 ở kiến trúc. Header/trạng thái chọn dùng #1B8F45 chính xác. Giữ màu vật liệu và thức ăn tự nhiên. Mom Cooks cập nhật xanh trong tủ, tạp dề và gốm.
+- Ảnh nền mới: product-cocoxim-layer-v2.jpg, product-bien-hoa-v2.jpg, product-mom-cooks-cip-v2.jpg; ảnh thật: betrimex-factory-natural-v1.jpg.
