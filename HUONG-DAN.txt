@@ -5,3 +5,10 @@ Bố cục đã đối chiếu với UAT: header, sản phẩm, khung chia chéo
 Video mở đầu dùng tệp gốc AgriS từ UAT, chạy một lần mỗi phiên; có Bỏ qua và Xem lại intro.
 Bản đồ được dựng ở trạng thái tĩnh; các phần còn lại không tự chạy hiệu ứng.
 Ảnh banner mới là ảnh AI đề xuất. Website gốc không bị thay đổi.
+
+BA TRANG CON MẪU
+Giới thiệu BHC: gioi-thieu.html
+Sản phẩm & Dịch vụ: san-pham.html
+Phát triển bền vững: ben-vung.html
+Dùng nội dung, banner gốc UAT; menu nối giữa các trang mẫu và trang chủ. Các trang khác ngoài phạm vi vẫn trỏ UAT.
+Link video hồ sơ doanh nghiệp trong nguồn UAT trả 404; bản mẫu hiển thị trạng thái cập nhật. Video intro AgriS vẫn hoạt động riêng.
