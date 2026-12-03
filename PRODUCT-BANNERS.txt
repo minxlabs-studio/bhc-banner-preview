@@ -1,0 +1,14 @@
+BHC — Banner dùng hình ảnh sản phẩm
+
+Phạm vi: 6 banner trên trang chủ desktop; giữ nguyên kích thước và vị trí các khối UAT.
+
+1. Hệ sinh thái: Biên Hòa Pure, Cocoxim xiêm xanh, Mom Cooks, Cane Fresh.
+2. Net Zero 2035: đường Organic và Cocoxim Organic; giữ nội dung mục tiêu từ UAT.
+3. Chiến lược 5S: Mom Cooks, Cocoxim Barista, Cane Fresh; liên kết sản phẩm với giải pháp thực phẩm và đồ uống.
+4. Thương mại hàng hóa: đường Biên Hòa, thùng syrup mía, đường Organic.
+5. Dịch vụ: nguyên liệu pha chế và nấu ăn Cocoxim Barista, Mom Cooks, Cocoxim.
+6. Phát triển bền vững: danh mục Organic trên nền xanh BHC.
+
+Ảnh sản phẩm: lấy từ thư viện đang dùng trên https://uat.bhconsumer.com/bhc-vn, giữ nguyên hình bao bì; phiên bản nguồn cao 600px lưu tại assets/products/.
+Thiết kế: nền xanh/kem, sản phẩm lớn, chữ tách riêng, bóng đổ nhẹ; HTML/CSS tại assets/product-banners.css.
+Bộ ảnh chân dung/lifestyle cũ vẫn lưu trong thư mục gốc để tham khảo.

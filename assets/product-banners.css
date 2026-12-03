@@ -1,0 +1,76 @@
+/* Product-led BHC banner direction. Original pack photography from BHC UAT. */
+#main-slider .product-backdrop{background:linear-gradient(110deg,#f2f6e8 0%,#edf4db 53%,#cfdfac 100%)}
+#main-slider .theme-2{background:linear-gradient(110deg,#f4f1e5,#eef1dc 55%,#c5d6a6)}
+#main-slider .theme-3{background:linear-gradient(110deg,#f3f6ee,#e4f1ec 54%,#a9d5c7)}
+#main-slider .swiper-slide-content{top:28%;left:7%!important;right:auto!important;width:40%!important;max-width:40%!important}
+#main-slider .bhc-art-copy{font-family:SF-Pro,Arial,sans-serif}
+#main-slider .bhc-art-copy h2{color:#174d30;font-family:SF-Pro-Bold,Arial,sans-serif;font-size:clamp(38px,4.3vw,70px);line-height:1.06;letter-spacing:-.035em;margin-bottom:22px;max-width:none}
+#main-slider .bhc-art-copy p,#main-slider .bhc-art-copy li{color:#365840;font-size:clamp(14px,1.3vw,21px);line-height:1.55}
+#main-slider .bhc-art-copy .eyebrow{color:#427344;font-size:clamp(10px,.85vw,14px);font-weight:700;letter-spacing:.16em;margin-bottom:22px}
+#main-slider .copy-impact h2{font-size:clamp(38px,4.05vw,64px);margin-bottom:18px}
+#main-slider .copy-impact li{font-size:clamp(12px,1.03vw,17px);margin:7px 0;display:flex;align-items:baseline;gap:9px;line-height:1.35}
+#main-slider .copy-impact .big{font-family:SF-Pro-Bold,Arial,sans-serif;min-width:56px;font-size:1.6em;margin:0}
+#main-slider .copy-impact>p:last-child{font-size:10px;opacity:.7;margin-top:15px}
+#main-slider .swiper-slide-content:has(.copy-impact){top:24%}
+.product-pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;max-width:380px}
+.product-pillars span{border:1px solid #39745335;border-radius:30px;padding:7px 13px;color:#265b40;font-size:13px;background:#ffffff50}
+.product-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.product-pack{position:absolute!important;width:auto!important;height:58%;max-width:none!important;object-fit:contain!important;filter:drop-shadow(8px 15px 9px #27461d26);transform:translateX(-50%);z-index:3}
+.product-orbit{position:absolute;aspect-ratio:1;border:1px solid #ffffff80;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffffff75,#ffffff08 70%);width:85%;left:10%;top:6%;box-shadow:0 0 0 36px #ffffff12,0 0 0 72px #ffffff0b}
+.product-plinth{position:absolute;width:98%;height:19%;left:5%;bottom:9%;border-radius:50%;background:linear-gradient(#f7f7df,#c4d198);box-shadow:0 15px 28px #24441d18;z-index:1}
+.product-caption{position:absolute;bottom:6%;left:0;width:100%;text-align:center;color:#3f6646;font:600 clamp(8px,.7vw,12px) SF-Pro,Arial,sans-serif;letter-spacing:.12em;z-index:4}
+#main-slider .product-scene{left:46%;top:16%;bottom:2%;right:1%}
+#main-slider .product-pack{bottom:20%}
+.scene-portfolio .pack-1{left:16%;height:49%;bottom:22%!important;transform:translateX(-50%) rotate(-8deg)}
+.scene-portfolio .pack-2{left:43%;height:67%;z-index:5}
+.scene-portfolio .pack-3{left:72%;height:57%;bottom:22%!important;transform:translateX(-50%) rotate(6deg)}
+.scene-portfolio .pack-4{left:91%;height:48%;bottom:22%!important;transform:translateX(-50%) rotate(9deg)}
+.scene-organic .pack-1{left:18%;height:51%;bottom:23%!important;transform:translateX(-50%) rotate(-8deg)}
+.scene-organic .pack-2{left:48%;height:67%;z-index:5}
+.scene-organic .pack-3{left:81%;height:48%;bottom:22%!important;transform:translateX(-50%) rotate(7deg)}
+.scene-foodtech .pack-1{left:20%;height:58%;transform:translateX(-50%) rotate(-8deg)}
+.scene-foodtech .pack-2{left:52%;height:68%;z-index:5}
+.scene-foodtech .pack-3{left:82%;height:54%;transform:translateX(-50%) rotate(8deg)}
+.bhc-diag .product-scene{background:linear-gradient(135deg,#f5eacb,#e8daa8)}
+.bhc-diag .scene-service{background:linear-gradient(135deg,#d6ebe0,#b9d9cb)}
+.bhc-diag .product-scene .product-orbit{width:40%;top:-15%;left:4%}
+.bhc-diag .product-scene .product-plinth{width:42%;left:3%;bottom:27%;height:14%}
+.bhc-diag .product-scene .product-pack{bottom:34%;height:53%}
+.scene-trade .pack-1{left:12%;height:47%!important;transform:translateX(-50%) rotate(-7deg)}
+.scene-trade .pack-2{left:27%;height:33%!important;z-index:5;bottom:30%!important}
+.scene-trade .pack-3{left:39%;height:48%!important;transform:translateX(-50%) rotate(5deg)}
+.bhc-diag .scene-service .product-orbit{left:56%}
+.bhc-diag .scene-service .product-plinth{left:56%}
+.scene-service .pack-1{left:63%;height:48%!important;transform:translateX(-50%) rotate(-7deg)}
+.scene-service .pack-2{left:77%;height:55%!important;z-index:5}
+.scene-service .pack-3{left:90%;height:45%!important;transform:translateX(-50%) rotate(7deg)}
+.bhc-diag .product-caption{display:none}
+.bhc-diag .bhc-diag-scrim{background:linear-gradient(to top,#123f2ce8 0%,#123f2cbd 17%,#123f2c00 42%)}
+.bhc-diag-pane:hover .product-pack{filter:drop-shadow(8px 15px 9px #27461d26)}
+#banner-side .banner-side{position:relative;overflow:hidden;background:#e7eed9}
+.product-esg-backdrop{position:absolute;inset:0;background:linear-gradient(100deg,#123f2d 0%,#245c3a 48%,#d6dfb4 48.1%,#edf1d9 100%)}
+#banner-side .scene-esg{left:50%;right:0}
+.scene-esg .product-orbit{width:75%;left:13%;top:-20%}
+.scene-esg .product-plinth{width:90%;left:4%;bottom:13%;height:17%}
+.scene-esg .product-pack{bottom:22%;height:65%}
+.scene-esg .pack-1{left:19%;height:54%;transform:translateX(-50%) rotate(-7deg)}
+.scene-esg .pack-2{left:48%;height:75%;z-index:5}
+.scene-esg .pack-3{left:80%;height:55%;transform:translateX(-50%) rotate(6deg)}
+.scene-esg .product-caption{bottom:6%;font-size:8px;letter-spacing:.08em}
+#banner-side .banner-side-content{position:absolute;inset:0 auto 0 5%;width:43%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left!important;transform:none!important;padding:0!important}
+#banner-side .banner-side-content h3{font-family:SF-Pro-Bold,Arial,sans-serif;font-size:clamp(28px,3.4vw,52px);line-height:1.1;letter-spacing:-.03em;max-width:380px;margin:0}
+.product-esg-eyebrow{font-size:10px;letter-spacing:.16em;color:#e0eaca;margin-bottom:18px}
+#main-slider .bhc-static-controls button{border-color:#174d3030;box-shadow:none}
+#main-slider .product-caption{bottom:12%;font-size:8px}
+main.main #banner-side .banner-side .scene-esg .product-pack{height:65%!important}
+main.main #banner-side .banner-side .scene-esg .pack-1{height:54%!important}
+main.main #banner-side .banner-side .scene-esg .pack-2{height:75%!important}
+main.main #banner-side .banner-side .scene-esg .pack-3{height:55%!important}
+#banner-side .banner-side::before,#banner-side .banner-side::after{display:none!important}
+#banner-side .banner-side-content a{opacity:1!important;visibility:visible!important;color:#e4efcf;display:inline-flex;align-items:center;gap:14px;font-size:14px}
+#banner-side .banner-side-content a svg path{fill:#e4efcf}
+.bhc-diag .bhc-diag-pane.is-left{clip-path:polygon(0 0,56% 0,44% 100%,0 100%)!important}
+.bhc-diag .bhc-diag-pane.is-right{clip-path:polygon(56.45% 0,100% 0,100% 100%,44.45% 100%)!important}
+.bhc-diag .bhc-diag-content{opacity:1!important;transform:none!important}
+main.main #banner-side .banner-side-content a{color:#e4efcf!important;text-decoration:none}
+main.main #banner-side .banner-side-content h3{text-shadow:none}
