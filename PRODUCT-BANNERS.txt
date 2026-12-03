@@ -11,3 +11,9 @@ Phạm vi: 6 banner trang chủ desktop; giữ bố cục UAT, intro và trang c
 6. Phát triển bền vững: Hợp tác lựa chọn vật liệu, phát triển bao bì có trách nhiệm. Nguồn Shutterstock 2637217809, ultramansk. Thành phẩm assets/story/05-esg-packaging-v1.jpg.
 
 Ảnh Shutterstock cấp phép Standard trong gói Unlimited, không dùng nâng cấp trả thêm. Nguồn gốc giữ riêng ngoài kho công khai. Ảnh chỉnh AI có tính minh họa, không đại diện tư liệu nhà máy/nhân sự BHC. Hình bao bì tham chiếu từ thư viện sản phẩm UAT. CSS mới assets/story-banners.css; trang duyệt bo-banner.html.
+
+TRANG SẢN PHẨM — BẢN THỬ 03/12/2026
+3 trang tiêu biểu: san-pham-cocoxim.html, san-pham-mom-cooks.html, san-pham-bien-hoa.html. Giữ nội dung và danh mục từ các trang UAT tương ứng. Banner sản phẩm dùng PNG nguyên bản trong Brief/bhc-vn-products (Cocoxim xiêm xanh mẫu mới, Mom Cooks1L PNG gốc, Biên Hòa Pure1kg bao bì mới) đặt trên ảnh bối cảnh stock chỉnh AI. Không tạo lại logo/chữ nhãn bằng AI.
+Ảnh nền: product-cocoxim-v1.jpg (pha matcha nước dừa, nguồn stock2570537121); product-mom-cooks-v1.jpg (ứng dụng cốt dừa vào xôi xoài, nguồn2281340805); product-bien-hoa-v1.jpg (ứng dụng đường trong làm bánh, nguồn2296085913). Các ảnh nguồn đã cấp phép Standard từ gói Unlimited.
+Tham khảo bố cục: 28 hình Banner Product Reference, đặc biệt hình matcha số26. Màu CIP trong chi tiết không gian thực tế, không đổi nền thành màu xanh phẳng.
+CSS: assets/product-category-banners.css. Ảnh PNG gốc: assets/product-pages/*-original.png.
