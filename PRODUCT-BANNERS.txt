@@ -34,3 +34,8 @@ HIỆU CHỈNH BỐI CẢNH ĐỜI SỐNG — BẢN v16
 Bộ banner sản phẩm đặt sản phẩm trong sinh hoạt có con người sử dụng: Cocoxim trong không gian bữa sáng gia đình (đủ 7 mẫu nước dừa), đường trong bếp/pha trà chanh (Biên Hòa Pure1kg, Pure Đặc Biệt800g, Sticksu300g), Mom Cooks cạnh món xôi xoài có thao tác hoàn thiện món (1L, lon400ml, hộp200ml).
 Bố cục Cocoxim giữ phân lớp bục trắng từ Ref487167350_1070744615090277_3464661236578427257_n.jpg; bối cảnh chuyển thành bếp gia đình, gương mặt giữ rõ phía trên cụm sản phẩm. Ảnh nền mới product-cocoxim-life-v4.jpg và product-bien-hoa-life-v3.jpg, chỉnh AI tích hợp từ bản stock đã cấp phép. Bao bì PNG gốc thêm từ Brief, chỉ giảm kích thước cho web, không dựng lại bằng AI. Màu CIP trong kiến trúc, tủ bếp, trang phục và chi tiết; ánh sáng, thức ăn và da tự nhiên.
 Ảnh nhà máy BETRIMEX giữ nguyên ở banner Phát triển bền vững như đã được duyệt, đã xuất bản từ bản v15.
+
+PHÁT TRIỂN BỀN VỮNG — INFOGRAPHIC v17
+Theo mẫu infographic xanh AgriS do người dùng gửi: địa cầu xanh-vàng, các vòng kết nối, icon và cụm số liệu. Ảnh nhà máy BETRIMEX được giữ làm lớp nền mờ; địa cầu là minh họa AI, không có huy hiệu giải thưởng hay chữ số tạo AI. Phần chữ/số bằng HTML.
+Ba chỉ số hiển thị được đối chiếu từ BTM_SR2025_VN.pdf, trang PDF10 (trang in18-19): 100% nước thải xử lý đạt chuẩn trước khi xả thải; 20.718 nông hộ liên kết bền vững; 3,5 tỷ VNĐ đầu tư cho cộng đồng địa phương. Gắn nhãn BETRIMEX · DẤU ẤN2025 rõ trên banner. Không chuyển các chỉ số AgriS2025-2026 trong ảnh mẫu sang BETRIMEX; không gắn mục tiêu Net Zero2035 của AgriS vào báo cáo BETRIMEX (báo cáo nêu2040, PDF77/trang in152-153).
+Áp dụng trên index.html, ben-vung.html, bo-banner.html. Style assets/esg-infographic.css; minh họa assets/story/esg-globe-v1.png.
