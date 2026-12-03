@@ -21,3 +21,6 @@ Khối Dịch vụ dùng ảnh Shutterstock 2570537121, Buntovskikh Olga, đã c
 Ảnh thành phẩm: assets/story/barista-latte-bhc.jpg. Trang xem riêng: banner-pha-che.html.
 
 Hiệu chỉnh mẫu pha chế: bỏ khăn vải, đổi mặt nền sang gradient BHC #99CA45 → #1B8F45, giữ màu sản phẩm và ánh sáng tự nhiên. Phiên bản hiện hành: assets/story/barista-latte-bhc-cip-v2.jpg.
+
+ĐỊNH HƯỚNG HIỆN HÀNH — MẪU CAFÉ
+Ưu tiên bối cảnh thực tế, sinh động, cao cấp. Sắc xanh CIP xuất hiện tự nhiên ở không gian, cây và trang phục; không phủ màu xanh toàn bộ nền ảnh. Không dùng khăn vải. Phiên bản hiện hành: assets/story/barista-latte-bhc-cafe-v3.jpg.
