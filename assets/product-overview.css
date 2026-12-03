@@ -23,3 +23,16 @@
 .overview-life-banner~.product-banner-try-links a{background:#1B8F45!important}
 #banner-side .trade-wide-card .banner-side-content a{color:#1B8F45!important}
 #banner-side .trade-wide-card .banner-side-content a svg path{fill:#1B8F45!important}
+
+/* v22: real licensed Shutterstock photograph. No generative edit or photo recoloring. */
+.overview-life-banner{background:linear-gradient(135deg,#99CA45 0%,#5A9E33 26%,#1B8F45 60%)!important}
+.overview-life-banner .overview-context{left:35%!important;width:65%!important;object-position:50% 65%!important;filter:none!important}
+.overview-life-banner .page-banner-container .text-center{max-width:30%!important}
+.overview-life-banner .breadcrumb{font-weight:600;text-shadow:0 1px 3px #123d2644}
+.overview-life-banner h1.page-banner-title{font-size:clamp(34px,4.2vw,64px)!important;max-width:330px}
+.overview-life-banner .op-1{--left:51%;--height:27%;--bottom:2%}
+.overview-life-banner .op-2{--left:59%;--height:22%;--bottom:2%}
+.overview-life-banner .op-3{--left:67%;--height:27%;--bottom:2%}
+.overview-life-banner .op-4{--left:75%;--height:20%;--bottom:2%}
+.overview-life-banner .op-5{--left:84%;--height:26%;--bottom:2%}
+.overview-life-banner .op-6{--left:92%;--height:22%;--bottom:2%}
