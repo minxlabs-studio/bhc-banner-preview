@@ -19,3 +19,5 @@ Bộ ảnh chân dung/lifestyle cũ vẫn lưu trong thư mục gốc để tham
 BẢN MẪU PHA CHẾ — 03/12/2026
 Khối Dịch vụ dùng ảnh Shutterstock 2570537121, Buntovskikh Olga, đã cấp phép Standard qua gói Unlimited. Ảnh được mở rộng bằng AI và ghép Cocoxim Barista để minh họa ngữ cảnh sử dụng sản phẩm. Bản gốc và thông tin tải được giữ riêng, không đưa lên kho công khai.
 Ảnh thành phẩm: assets/story/barista-latte-bhc.jpg. Trang xem riêng: banner-pha-che.html.
+
+Hiệu chỉnh mẫu pha chế: bỏ khăn vải, đổi mặt nền sang gradient BHC #99CA45 → #1B8F45, giữ màu sản phẩm và ánh sáng tự nhiên. Phiên bản hiện hành: assets/story/barista-latte-bhc-cip-v2.jpg.
