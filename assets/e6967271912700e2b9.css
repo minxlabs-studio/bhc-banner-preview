@@ -944,6 +944,21 @@ footer.footer .contact-block-footer { padding-bottom: 1.5rem !important; }
 .contact-block .bhc-cr-open { min-width: 200px; min-height: 48px; padding: 0 32px; border-radius: 999px; font-weight: 700; color: var(--brand-text); }
 .contact-block .bhc-cr-open:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .bhc-cr .modal-content { border: 0; border-radius: 20px; overflow: hidden; }
+/* 2026-12-26: <form> boc ca dau / than / chan hop thoai, nen than form khong co lai (modal-dialog-scrollable chi co con truc tiep cua .modal-content):
+   form vuot khung bi cat, lan chuot khong cuon duoc, nut Gui yeu cau bi day khuat. Form thanh cot flex, than form tu cuon ben trong, chan form luon hien. */
+.bhc-cr .bhc-cr-form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; max-height: 100%; overflow: hidden; }
+.bhc-cr .modal-header, .bhc-cr .modal-footer { flex: 0 0 auto; }
+.bhc-cr .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (max-width: 575.98px) {
+  /* Dien thoai: hop thoai phu kin man hinh (modal-fullscreen-sm-down), o nhap mot cot, hai nut chia deu ngang. */
+  .bhc-cr .modal-content { border-radius: 0; }
+  .bhc-cr .modal-header { padding: 14px 16px; }
+  .bhc-cr .modal-body { padding: 14px 16px 8px; }
+  .bhc-cr .modal-footer { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); flex-wrap: nowrap; }
+  .bhc-cr .modal-footer > .btn { flex: 1 1 0; margin: 0; }
+  .bhc-cr-row { grid-template-columns: 1fr; }
+  .bhc-cr .bhc-cr-title { font-size: 18px; }
+}
 .bhc-cr .modal-header { border-bottom: 1px solid var(--brand-line); padding: 18px 24px; }
 .bhc-cr .bhc-cr-title { font-size: 20px; font-weight: 700; color: var(--brand-ink); margin: 0; }
 .bhc-cr .modal-body { padding: 18px 24px 8px; }
@@ -2273,7 +2288,7 @@ body:has(.search-modal.show) .handheld-toolbar, body:has(.search-modal.show) #ch
    khong ve vach mau. Bong do theo hinh hai nua (filter drop-shadow), khong phai mot khoi chu nhat.
    Dien thoai: moi o vuong 1:1, xep doc. */
 .bhc-diag { --diag-gap: 10px; height: auto; aspect-ratio: 2 / 1; max-height: 640px; background: transparent; box-shadow: none; filter: drop-shadow(0 18px 30px rgba(8, 43, 21, .14)); }
-.bhc-diag-pane .bhc-diag-img { z-index: 1; object-fit: cover; object-position: 50% 0% !important; transform: none !important; }
+.bhc-diag-pane .bhc-diag-img { z-index: 1; object-fit: cover; object-position: 50% 50%; }
 .bhc-diag-pane .bhc-diag-scrim { z-index: 2; }
 @media (min-width: 768px) {
   .bhc-diag-pane.is-left { clip-path: polygon(0 0, calc(56% - calc(var(--diag-gap) / 2)) 0, calc(44% - calc(var(--diag-gap) / 2)) 100%, 0 100%); }
@@ -2387,7 +2402,7 @@ footer .footer-top .row > [class*="col"]:first-child p:has(> img.w-100) { displa
 /* 2026-12-26: chan trang GON (it khoang trang), Layout.liquid gan lop:
    - Mot hang: thong tin lien he | lien ket nhanh | Lien he voi chung toi (.bhc-ft3-cta chua khoi ContactToUs, chu canh trai, nut nho).
    - Dau chan trang: logo BHC can giua (.bhc-ft-logo). Logo Bo Cong Thuong ngay duoi thong tin lien he (.bhc-ft3-bctline).
-   - Thanh ban quyen: chu ban quyen can giua (.bhc-ft-bar), vach mong phia tren. */
+   - Thanh ban quyen: chu ban quyen can giua (.bhc-ft-bar), KHONG co vach ke phia tren. */
 footer.footer .footer-top { padding-top: 40px !important; padding-bottom: 24px !important; }
 .footer .footer-top .row.bhc-ft3.no-bct-col { --ft-gap: clamp(24px, 4vw, 64px); }
 @media (min-width: 992px) {
@@ -2399,6 +2414,12 @@ footer.footer .footer-top { padding-top: 40px !important; padding-bottom: 24px !
   .footer .footer-top > .container > .row.bhc-ft3.no-bct-col > .bhc-ft3-cta { grid-column: 1 / -1; }
 }
 .footer .footer-top .row.bhc-ft3 > [class*="col"] { margin-top: 0 !important; }
+/* 2026-12-26: chan trang da co cot "Lien he voi chung toi" (nut Gui yeu cau) thi AN muc "Lien he chung toi" trong Lien ket nhanh (trung, de roi).
+   Trang Lien he van con o menu dau trang; muc menu chan trang trong admin giu nguyen (khong co cot lien he thi muc hien lai). */
+.footer .footer-top .row.bhc-ft3.has-cta .footer-link li:has(> a[href$="/lien-he"]),
+.footer .footer-top .row.bhc-ft3.has-cta .footer-link li:has(> a[href$="/lien-he/"]),
+.footer .footer-top .row.bhc-ft3.has-cta .footer-link li:has(> a[href$="/contact"]),
+.footer .footer-top .row.bhc-ft3.has-cta .footer-link li:has(> a[href$="/contact-us"]) { display: none; }
 @media (max-width: 767.98px) { .footer .footer-top .row.bhc-ft3 { row-gap: 26px; } .footer .footer-top .row.bhc-ft3 .footer-link ul { columns: 2; column-gap: 20px; } .footer .footer-top .row.bhc-ft3 .footer-link li { break-inside: avoid; } }
 .footer .footer-top .row.bhc-ft3 .bhc-ft3-info .footer-info { padding-top: 0 !important; }
 .footer .footer-top .row.bhc-ft3 .footer-link ul { margin-bottom: 0; }
@@ -2417,7 +2438,7 @@ footer.footer .bhc-ft3-cta .contact-block p { margin: 0 0 14px; text-align: left
 footer.footer .bhc-ft3-cta .contact-block .text-center { text-align: left !important; }
 footer.footer .bhc-ft3-cta .bhc-cr-open { min-height: 44px; padding: 0 24px !important; font-size: 14px !important; box-shadow: none !important; }
 /* Thanh ban quyen: chu CAN GIUA (2026-12-26, nguoi dung yeu cau; logo Bo Cong Thuong da chuyen len duoi thong tin lien he) */
-footer.footer .footer-bottom { padding-top: 12px !important; padding-bottom: 12px !important; border-top: 1px solid var(--brand-line, #cfe3d6) !important; }
+footer.footer .footer-bottom { padding-top: 12px !important; padding-bottom: 12px !important; border-top: 0 !important; } /* 2026-12-26: bo vach ke phan chia tren dong ban quyen (nguoi dung yeu cau) */
 footer.footer .footer-bottom .bhc-ft-bar { display: block; text-align: center !important; }
 footer.footer .footer-bottom .bhc-ft-bar p { margin: 0; text-align: center !important; }
 /* Logo Bo Cong Thuong ngay duoi thong tin lien he (cuoi cot thong tin, .bhc-ft3-bctline) */
@@ -2510,3 +2531,185 @@ main.main #news-hot .title-main-news h3 {
   .numbers-page .bhc-scard-ic { width: 38px; height: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { .numbers-page .bhc-scard { transition: none; } }
+/* 2026-12-26: the THAP VA RONG HON (nguoi dung: "tang chieu dai, giam chieu cao"): bieu tuong dat BEN TRAI (cot rieng), so / tieu de / nguon
+   xep ben phai; dem trong nho hon, chu nho lai mot bac. Luoi cho the rong toi 620px (Content-ThongKeNoiBat.liquid data-min/max). */
+/* 2026-12-26 (sua lai): theo mau nguoi dung gui - bieu tuong LON O TREN (56px), roi so lon, tieu de, mo ta xep doc, can trai;
+   the van rong (toi da 3 the/hang, khung 1320px) nen khong cao qua. Bo kieu bieu tuong ben trai. */
+.numbers-page .bhc-scard { display: flex; flex-direction: column; gap: 8px; padding: 26px 30px 28px 32px; border-radius: 24px; }
+.numbers-page .bhc-scard-head { margin: 0 0 10px; }
+.numbers-page .bhc-scard-ic { width: 56px; height: 56px; }
+.numbers-page .bhc-scard-img { width: 56px; height: 56px; }
+.numbers-page .bhc-scard-val { font-size: clamp(30px, 2.6vw, 38px); line-height: 1.1; }
+.numbers-page .bhc-scard-unit { font-size: 16px; }
+.numbers-page .bhc-scard-title { margin: 2px 0 0; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.3; text-wrap: balance; }
+.numbers-page .bhc-scard-text { font-size: 16px; line-height: 1.55; }
+@media (min-width: 1200px) { section.numbers-page > .container { max-width: min(1320px, calc(100% - 48px)); } } /* khung rong hon: the rong ra, thap xuong */
+@media (max-width: 575.98px) {
+  .numbers-page .bhc-scard { padding: 22px 22px 24px 24px; border-radius: 20px; }
+  .numbers-page .bhc-scard-ic, .numbers-page .bhc-scard-img { width: 46px; height: 46px; }
+}
+
+/* 2026-12-26: thanh menu dau trang = KINH MO that (nguoi dung yeu cau "hieu ung nen mo"): nen trang 62% + blur 18px + tang bao hoa,
+   noi dung/banner phia sau nhin xuyen thay nhung bi lam nhoe. Chu menu --brand-ink tren nen nay van >= 4.5:1.
+   Trinh duyet khong ho tro backdrop-filter, hoac nguoi dung bat "giam do trong suot": giu nen trang dac 92% nhu cu. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #header .navbar-elixir,
+  #header .navbar-elixir.active,
+  #header .navbar-elixir:hover {
+    background: rgba(255, 255, 255, 0.62) !important;
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 28px rgba(8, 43, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #header .navbar-elixir, #header .navbar-elixir.active, #header .navbar-elixir:hover { background: rgba(255, 255, 255, 0.96) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* 2026-12-26: bieu tuong mang xa hoi (dau trang "Follow us", chan trang) DUNG SAT NHAU: it bieu tuong thi khong dan rong.
+   Bo margin rieng tung link (style.css: 0 8px / margin-left 16px), dung gap nho; vung bam van >= 28px (dau trang) / 32px (chan trang). */
+.header-social { gap: 2px; }
+.header-social > span { margin-right: 6px; }
+.header-social a { display: inline-flex !important; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; margin: 0 !important; border-radius: 6px; }
+.header-social a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.footer-social a { margin: 0 !important; }
+.footer-social a:not(.footer-bct) { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; }
+/* 2026-12-26: bieu tuong mang xa hoi mau (imgs/social/*.svg) = hinh tron phang mot mau --brand-text, chu trang (bo khung chiec la chuyen mau). Re chuot: nhac nhe + dam hon. */
+.footer-social a:not(.footer-bct) img { width: 28px !important; height: 28px !important; border-radius: 50%; box-shadow: none !important; filter: none; transition: transform 180ms ease, filter 180ms ease; }
+.footer-social a:not(.footer-bct):hover img { transform: translateY(-2px); filter: brightness(.85); }
+.footer-social a:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 2px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .footer-social a img { transition: none; } }
+
+/* 2026-12-26: dien thoai / may tinh bang: bieu tuong mang xa hoi hai ben logo dau trang (Layout.liquid tao .bhc-msoc). Logo can giua, nut tim kiem van o mep phai.
+   Vi tri tinh tu tam: nua be rong logo (--lw) + khoang cach. Vung bam 40px. May tinh (>= 990px) an: da co "Follow us" o thanh tren cung. */
+.bhc-msoc { display: none; }
+@media (max-width: 989.98px) {
+  #header .navbar-elixir .navbar { --lw: 133px; position: relative; } /* = be rong khung .navbar-brand (site.min.css width 133px) */
+  .bhc-msoc { position: absolute; top: 50%; z-index: 2; display: flex; align-items: center; gap: 2px; transform: translateY(-50%); }
+  .bhc-msoc.is-left { right: calc(50% + var(--lw) / 2 + 10px); }
+  .bhc-msoc.is-right { left: calc(50% + var(--lw) / 2 + 10px); }
+  .bhc-msoc a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; }
+  .bhc-msoc img { display: block; width: 30px; height: 30px; }
+  .bhc-msoc a:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: -2px; }
+}
+@media (max-width: 380px) {
+  .bhc-msoc.is-left { right: calc(50% + var(--lw) / 2 + 4px); }
+  .bhc-msoc.is-right { left: calc(50% + var(--lw) / 2 + 4px); }
+  .bhc-msoc img { width: 26px; height: 26px; }
+  .bhc-msoc a { width: 36px; height: 36px; }
+}
+
+/* 2026-12-26: Khach hang - Doi tac chien luoc (Content-HomePage.liquid .bhc-ptn) theo mau "A World of Beverages":
+   3 hang o logo bo goc 18px nen trang; hang 1 chay trai, hang 3 chay phai (transform), hang giua dung yen: tieu de giua, o logo hai ben tran mep.
+   Re chuot / focus vao hang thi dung. Dien thoai: hang giua chi con tieu de. Giam chuyen dong: khong chay, cuon ngang bang tay. */
+.bhc-ptn { --tw: clamp(150px, 15vw, 250px); --th: calc(var(--tw) * .62); --g: clamp(10px, 1.2vw, 16px); display: flex; flex-direction: column; gap: var(--g); padding: 8px 0 clamp(32px, 4vw, 56px); overflow: hidden; }
+.bhc-ptn ul { margin: 0; padding: 0; list-style: none; }
+.bhc-ptn-row { overflow: hidden; }
+.bhc-ptn-track { display: flex; gap: var(--g); width: max-content; will-change: transform; }
+.bhc-ptn-row.is-left .bhc-ptn-track { animation: bhc-ptn-left 70s linear infinite; }
+.bhc-ptn-row.is-right .bhc-ptn-track { animation: bhc-ptn-right 76s linear infinite; }
+.bhc-ptn-row:hover .bhc-ptn-track, .bhc-ptn-row:focus-within .bhc-ptn-track { animation-play-state: paused; }
+@keyframes bhc-ptn-left { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes bhc-ptn-right { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+.bhc-ptn-tile {
+  flex: 0 0 var(--tw); width: var(--tw); height: var(--th);
+  display: flex; align-items: center; justify-content: center; padding: calc(var(--th) * .16) calc(var(--tw) * .12);
+  background: #fff; border: 0; border-radius: 18px; box-shadow: none; /* 2026-12-26: khong vien, khong bong (nguoi dung yeu cau) */
+  transition: transform 220ms ease;
+}
+.bhc-ptn-tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (hover: hover) and (pointer: fine) { .bhc-ptn-tile:hover { transform: translateY(-3px); } }
+.bhc-ptn-mid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--g); min-height: var(--th); }
+.bhc-ptn-side { display: flex; gap: var(--g); overflow: hidden; min-width: 0; }
+.bhc-ptn-side.is-l { justify-content: flex-end; }
+.bhc-ptn-side.is-l { flex-direction: row-reverse; justify-content: flex-start; }
+/* Hang giua: moi ben 2 o, logo khac nhau (ben trai o 3-4, ben phai o 5-6 cua danh sach); it hon 6 doi tac thi dung o 1-2. */
+.bhc-ptn-side .bhc-ptn-tile { display: none; }
+.bhc-ptn-side.is-l .bhc-ptn-tile:nth-child(3), .bhc-ptn-side.is-l .bhc-ptn-tile:nth-child(4),
+.bhc-ptn-side.is-r .bhc-ptn-tile:nth-child(5), .bhc-ptn-side.is-r .bhc-ptn-tile:nth-child(6) { display: flex; }
+.bhc-ptn-side:not(:has(.bhc-ptn-tile:nth-child(6))) .bhc-ptn-tile:nth-child(-n+2) { display: flex; }
+.bhc-ptn-title { margin: 0 !important; padding: 0 clamp(8px, 2vw, 28px); text-align: center; }
+.bhc-ptn-title h3 { margin: 0; max-width: 17ch; font-size: clamp(30px, 3.6vw, 54px) !important; line-height: 1.12 !important; text-wrap: balance; }
+@media (max-width: 991.98px) {
+  .bhc-ptn { --tw: clamp(130px, 30vw, 190px); }
+  .bhc-ptn-mid { grid-template-columns: 1fr; min-height: 0; padding: 10px 0; }
+  .bhc-ptn-side { display: none; }
+  .bhc-ptn-title h3 { max-width: none; font-size: clamp(26px, 6vw, 36px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhc-ptn-row .bhc-ptn-track { animation: none !important; }
+  .bhc-ptn-row { overflow-x: auto; }
+  .bhc-ptn-tile { transition: none; }
+}
+
+/* 2026-12-03 (sua lan 2): hang giua chia 2 nua chay NGUOC CHIEU, cung chay VAO tieu de: nua trai chay sang phai, nua phai chay sang trai.
+   Moi nua mo dan vao tieu de bang mask nhieu nac (khong con mep cat thang 10px nhu ban truoc, nguoi dung thay "vien che khuat ro qua").
+   Chi animate transform + mask tinh, khong blur/backdrop-filter de khong giat. --fd = be rong vung mo, --hg = khoang cach toi chu. */
+.bhc-ptn-mid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--hg); min-height: var(--th);
+  --hg: clamp(10px, 1.4vw, 22px); --fd: clamp(90px, 11vw, 190px); }
+.bhc-ptn-row.is-mid-l, .bhc-ptn-row.is-mid-r { min-width: 0; overflow: hidden; }
+.bhc-ptn-row.is-mid-l {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--fd)), rgba(0, 0, 0, .86) calc(100% - var(--fd) * .78), rgba(0, 0, 0, .58) calc(100% - var(--fd) * .55), rgba(0, 0, 0, .26) calc(100% - var(--fd) * .3), rgba(0, 0, 0, .07) calc(100% - var(--fd) * .1), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--fd)), rgba(0, 0, 0, .86) calc(100% - var(--fd) * .78), rgba(0, 0, 0, .58) calc(100% - var(--fd) * .55), rgba(0, 0, 0, .26) calc(100% - var(--fd) * .3), rgba(0, 0, 0, .07) calc(100% - var(--fd) * .1), transparent 100%); }
+.bhc-ptn-row.is-mid-r {
+  -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - var(--fd)), rgba(0, 0, 0, .86) calc(100% - var(--fd) * .78), rgba(0, 0, 0, .58) calc(100% - var(--fd) * .55), rgba(0, 0, 0, .26) calc(100% - var(--fd) * .3), rgba(0, 0, 0, .07) calc(100% - var(--fd) * .1), transparent 100%);
+  mask-image: linear-gradient(to left, #000 0, #000 calc(100% - var(--fd)), rgba(0, 0, 0, .86) calc(100% - var(--fd) * .78), rgba(0, 0, 0, .58) calc(100% - var(--fd) * .55), rgba(0, 0, 0, .26) calc(100% - var(--fd) * .3), rgba(0, 0, 0, .07) calc(100% - var(--fd) * .1), transparent 100%); }
+.bhc-ptn-row.is-mid-l .bhc-ptn-track { animation: bhc-ptn-right 70s linear infinite; }
+.bhc-ptn-row.is-mid-r .bhc-ptn-track { animation: bhc-ptn-left 70s linear infinite; animation-delay: -31s; }
+.bhc-ptn-mid .bhc-ptn-title { position: relative; z-index: 1; width: max-content; max-width: 100%; padding: 0; }
+.bhc-ptn-mid .bhc-ptn-title h3 { max-width: none; white-space: normal; }
+.bhc-ptn-side { display: none !important; }
+/* Tieu de 2 dong so le (mau "A World of / Beverages"): dong 1 canh trai, dong 2 thut vao ~2 chu, khong con dau gach ngang. */
+.bhc-ptn-title h3.bhc-ptn-stagger { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.bhc-ptn-l1, .bhc-ptn-l2 { display: block; white-space: nowrap; }
+.bhc-ptn-l2 { margin-left: 1.9em; }
+@media (max-width: 991.98px) {
+  .bhc-ptn-l2 { margin-left: 1.4em; }
+  .bhc-ptn-mid { display: flex; justify-content: center; }
+  .bhc-ptn-row.is-mid-l, .bhc-ptn-row.is-mid-r { display: none; }
+  .bhc-ptn-mid .bhc-ptn-title { width: auto; }
+  .bhc-ptn-br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bhc-ptn-row.is-mid-l .bhc-ptn-track, .bhc-ptn-row.is-mid-r .bhc-ptn-track { animation: none !important; } .bhc-ptn-row.is-mid-l, .bhc-ptn-row.is-mid-r { overflow: hidden; } }
+
+/* 2026-12-26: KHOANG CACH TIEU DE DONG DEU o trang chu, lay khoi "Hien dien toan cau" lam chuan (do o 1366px: tren 129px, duoi 72px):
+   --hs-above = tu noi dung khoi truoc toi tieu de (hoac hang logo dau cua khoi doi tac), --hs-below = tu khoi tieu de (ca cau phu, nut) toi noi dung.
+   Cac so tru (40px, 48px...) bu phan dem san ben trong tung khoi (bang chuyen san pham, the tin tuc...) da do bang trinh duyet. */
+main.main { --hs-above: clamp(64px, 9.4vw, 128px); --hs-below: clamp(36px, 5.3vw, 72px); }
+main.main section.bhc-home-products { padding-top: var(--hs-above) !important; padding-bottom: 0 !important; }
+main.main section.bhc-home-products .title-main { margin-bottom: calc(var(--hs-below) - 40px) !important; }
+main.main section.home-numbers, main.main section.home-numbers:has(.bhc-hstats) { padding-top: calc(var(--hs-above) - 9px) !important; padding-bottom: 0 !important; }
+main.main section.home-numbers .bhc-hstats-heading, main.main section.home-numbers .title-main { margin-bottom: calc(var(--hs-below) - 8px) !important; }
+main.main section.home-numbers .bhc-hstats { margin-bottom: 0; }
+main.main section.home-numbers section.bhc-hstats-group { padding: 0 !important; } /* the section con bi theme dem 75px tren/duoi */
+main.main section.bhc-ptn-section { padding-top: calc(var(--hs-above) - 8px) !important; padding-bottom: 0 !important; }
+main.main section.bhc-ptn-section .bhc-ptn { padding-top: 0; padding-bottom: 0; }
+main.main section.map-home { padding-top: var(--hs-above) !important; }
+main.main section.map-home .title-main { margin-bottom: calc(var(--hs-below) - 8px) !important; }
+main.main section#news-hot { padding-top: calc(var(--hs-above) - 24px) !important; }
+main.main section#news-hot .title-main { margin-bottom: calc(var(--hs-below) - 6px) !important; }
+@media (max-width: 575.98px) { /* dien thoai: phan dem ben trong cac khoi khac may tinh, bu lai de duoi tieu de deu --hs-below */
+  main.main section.bhc-home-products .title-main { margin-bottom: calc(var(--hs-below) - 14px) !important; }
+  main.main section.home-numbers .bhc-hstats-heading, main.main section.home-numbers .title-main { margin-bottom: var(--hs-below) !important; }
+  main.main section#news-hot .title-main { margin-bottom: calc(var(--hs-below) - 18px) !important; }
+}
+
+/* 2026-12-26: Doan gioi thieu ngan BHC duoi banner (Content-HomePage.liquid .bhc-intro, js/home-intro.js) theo mau nguoi dung gui:
+   chu lon dam can giua; ban dau xam nhat, khi cuon toi tung chu chuyen xanh --brand-text lan luot trai -> phai, tren -> duoi.
+   Khong JS / giam chuyen dong: chu xanh san (lop .is-js chi gan khi JS chay). Khoang cach theo chuan --hs-above. */
+main.main section.bhc-intro { padding: var(--hs-above, 96px) 0 0 !important; }
+.bhc-intro-text { max-width: 1040px; margin: 0 auto; text-align: center; }
+.bhc-intro-text p {
+  margin: 0; font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-weight: 700;
+  font-size: clamp(21px, 2.35vw, 34px); line-height: 1.38; letter-spacing: -0.012em; text-wrap: pretty;
+  color: var(--brand-text, #167237);
+}
+.bhc-intro-text p + p { margin-top: clamp(14px, 1.6vw, 24px); }
+.bhc-intro-text.is-js .bhc-intro-w { color: #c3ccc6; transition: color 260ms ease; }
+.bhc-intro-text.is-js .bhc-intro-w.is-on { color: var(--brand-text, #167237); }
+@media (max-width: 575.98px) { .bhc-intro-text { text-align: left; } .bhc-intro-text p { line-height: 1.42; } }
+@media (prefers-reduced-motion: reduce) { .bhc-intro-text .bhc-intro-w { transition: none; } }
+/* Keep generated split-banner portraits inside the frame in every hover state. */
+.bhc-diag-pane .bhc-diag-img{object-position:50% 0%!important;transform:none!important}
