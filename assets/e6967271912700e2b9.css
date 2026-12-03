@@ -2273,7 +2273,7 @@ body:has(.search-modal.show) .handheld-toolbar, body:has(.search-modal.show) #ch
    khong ve vach mau. Bong do theo hinh hai nua (filter drop-shadow), khong phai mot khoi chu nhat.
    Dien thoai: moi o vuong 1:1, xep doc. */
 .bhc-diag { --diag-gap: 10px; height: auto; aspect-ratio: 2 / 1; max-height: 640px; background: transparent; box-shadow: none; filter: drop-shadow(0 18px 30px rgba(8, 43, 21, .14)); }
-.bhc-diag-pane .bhc-diag-img { z-index: 1; object-fit: cover; object-position: 50% 50%; }
+.bhc-diag-pane .bhc-diag-img { z-index: 1; object-fit: cover; object-position: 50% 0% !important; transform: none !important; }
 .bhc-diag-pane .bhc-diag-scrim { z-index: 2; }
 @media (min-width: 768px) {
   .bhc-diag-pane.is-left { clip-path: polygon(0 0, calc(56% - calc(var(--diag-gap) / 2)) 0, calc(44% - calc(var(--diag-gap) / 2)) 100%, 0 100%); }
