@@ -1,26 +1,13 @@
-BHC — Banner dùng hình ảnh sản phẩm
+BHC — Bộ banner bối cảnh thực tế, 03/12/2026
 
-Phạm vi: 6 banner trên trang chủ desktop; giữ nguyên kích thước và vị trí các khối UAT.
+Phạm vi: 6 banner trang chủ desktop; giữ bố cục UAT, intro và trang con tiêu biểu.
+Định hướng: cách kể chuyện hình ảnh của The Coca-Cola Company, dùng nhận diện BHC; màu CIP #99CA45, #5A9E33, #1B8F45 qua chi tiết tự nhiên trong cảnh. Không phủ màu xanh nền ảnh; hạn chế đồng ruộng.
 
-1. Hệ sinh thái: Biên Hòa Pure, Cocoxim xiêm xanh, Mom Cooks, Cane Fresh.
-2. Net Zero 2035: đường Organic và Cocoxim Organic; giữ nội dung mục tiêu từ UAT.
-3. Chiến lược 5S: Mom Cooks, Cocoxim Barista, Cane Fresh; liên kết sản phẩm với giải pháp thực phẩm và đồ uống.
-4. Thương mại hàng hóa: đường Biên Hòa, thùng syrup mía, đường Organic.
-5. Dịch vụ: nguyên liệu pha chế và nấu ăn Cocoxim Barista, Mom Cooks, Cocoxim.
-6. Phát triển bền vững: danh mục Organic trên nền xanh BHC.
+1. Hệ sinh thái nông nghiệp tích hợp: Sản phẩm BHC trong bữa ăn hằng ngày: kết nối nguyên liệu, chế biến và tiêu dùng. Nguồn Shutterstock 2296085913, CandyRetriever. Thành phẩm assets/story/01-ecosystem-meal-v1.jpg.
+2. Hướng đến Net Zero 2035: Năng lượng tái tạo và sản xuất sử dụng tài nguyên hiệu quả. Nguồn Shutterstock 2517264391, Fahroni. Thành phẩm assets/story/02-netzero-production-v1.jpg.
+3. Chiến lược 5S · Giải pháp: Nghiên cứu ứng dụng nguyên liệu vào giải pháp thực phẩm và đồ uống. Nguồn Shutterstock 2281340805, metamorworks. Thành phẩm assets/story/03-foodtech-solutions-v2.jpg.
+4. Thương mại hàng hóa: Kiểm kê, kho vận và phân phối đường, syrup cùng nguyên liệu Biên Hòa. Nguồn Shutterstock 2226956685, metamorworks. Thành phẩm assets/story/04-trade-distribution-v1.jpg.
+5. Dịch vụ: Ứng dụng Cocoxim Barista trong pha chế tại quán café. Nguồn Shutterstock 2570537121, Buntovskikh Olga. Thành phẩm assets/story/barista-latte-bhc-cafe-v3.jpg.
+6. Phát triển bền vững: Hợp tác lựa chọn vật liệu, phát triển bao bì có trách nhiệm. Nguồn Shutterstock 2637217809, ultramansk. Thành phẩm assets/story/05-esg-packaging-v1.jpg.
 
-Ảnh sản phẩm: lấy từ thư viện đang dùng trên https://uat.bhconsumer.com/bhc-vn, giữ nguyên hình bao bì; phiên bản nguồn cao 600px lưu tại assets/products/.
-Thiết kế: theo cách trình bày danh mục sản phẩm của The Coca-Cola Company; sản phẩm thật sắp xếp nghiêng trên nền gradient xanh BHC, khung bo góc lớn, chữ gọn và nhiều khoảng trống.
-Gradient theo BHC_CIP_FA.pdf trang 10: #99CA45 đến #1B8F45; giữ nguyên logo.
-Tham chiếu chính: ảnh imgi_80_width3840.png trong bộ The Coca-Cola Company do khách hàng cung cấp và trang https://www.coca-colacompany.com/brands.
-HTML/CSS tại assets/product-banners.css và assets/cocacola-banners.css.
-Bộ ảnh chân dung/lifestyle cũ vẫn lưu trong thư mục gốc để tham khảo.
-
-BẢN MẪU PHA CHẾ — 03/12/2026
-Khối Dịch vụ dùng ảnh Shutterstock 2570537121, Buntovskikh Olga, đã cấp phép Standard qua gói Unlimited. Ảnh được mở rộng bằng AI và ghép Cocoxim Barista để minh họa ngữ cảnh sử dụng sản phẩm. Bản gốc và thông tin tải được giữ riêng, không đưa lên kho công khai.
-Ảnh thành phẩm: assets/story/barista-latte-bhc.jpg. Trang xem riêng: banner-pha-che.html.
-
-Hiệu chỉnh mẫu pha chế: bỏ khăn vải, đổi mặt nền sang gradient BHC #99CA45 → #1B8F45, giữ màu sản phẩm và ánh sáng tự nhiên. Phiên bản hiện hành: assets/story/barista-latte-bhc-cip-v2.jpg.
-
-ĐỊNH HƯỚNG HIỆN HÀNH — MẪU CAFÉ
-Ưu tiên bối cảnh thực tế, sinh động, cao cấp. Sắc xanh CIP xuất hiện tự nhiên ở không gian, cây và trang phục; không phủ màu xanh toàn bộ nền ảnh. Không dùng khăn vải. Phiên bản hiện hành: assets/story/barista-latte-bhc-cafe-v3.jpg.
+Ảnh Shutterstock cấp phép Standard trong gói Unlimited, không dùng nâng cấp trả thêm. Nguồn gốc giữ riêng ngoài kho công khai. Ảnh chỉnh AI có tính minh họa, không đại diện tư liệu nhà máy/nhân sự BHC. Hình bao bì tham chiếu từ thư viện sản phẩm UAT. CSS mới assets/story-banners.css; trang duyệt bo-banner.html.

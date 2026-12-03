@@ -1,0 +1,20 @@
+/* Licensed stock + AI context edits. Photography stays natural; CIP belongs to real details. */
+#main-slider .product-scene.story-photo{inset:138px 20px 28px!important;border-radius:28px;isolation:isolate}
+#main-slider .story-photo .story-image{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;object-fit:cover;object-position:center;transform:none!important;filter:none}
+#main-slider .story-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,19,.77),rgba(13,27,19,.56) 30%,rgba(13,27,19,.13) 55%,transparent 72%)}
+#main-slider .swiper-slide:has(.scene-portfolio) .swiper-slide-content{left:8%!important;width:38%!important;max-width:38%!important;top:33%;text-align:left}
+#main-slider .swiper-slide:has(.scene-portfolio) .bhc-art-copy h2{font-size:clamp(34px,3.8vw,61px)}
+#main-slider .swiper-slide:has(.scene-foodtech) .swiper-slide-content{left:8%!important;width:39%!important;max-width:39%!important;top:31%}
+#main-slider .swiper-slide:has(.scene-organic) .swiper-slide-content{left:8%!important;width:40%!important;max-width:40%!important;top:24%}
+#main-slider .scene-organic.story-photo::after{background:linear-gradient(90deg,#0d2017ed,#0d2017bb 33%,#0d201735 58%,transparent 80%)}
+#main-slider .bhc-art-copy h2,#main-slider .bhc-art-copy p{text-shadow:0 2px 12px #0002}
+.bhc-diag .scene-trade.story-photo{background:#edeae1}
+.bhc-diag .scene-trade.story-photo .story-image{position:absolute;left:0;top:0;width:56%;height:100%;max-width:none;object-fit:cover;object-position:center 42%;transform:none!important;filter:none}
+.bhc-diag .is-left .bhc-diag-scrim{background:linear-gradient(to top,#10291be8 0%,#10291b80 22%,transparent 55%)}
+#banner-side .scene-esg.story-photo{inset:0!important}
+main.main #banner-side>.container>.banner-side .story-photo .story-image{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;transform:none!important;filter:none}
+#banner-side .scene-esg.story-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#13241be8,#13241bb8 30%,#13241b22 60%,transparent 80%)}
+/* Keep ecosystem copy in the quiet left wall, clear of faces. */
+#main-slider .swiper-slide:has(.scene-portfolio) .swiper-slide-content{left:6%!important;width:28%!important;max-width:28%!important;padding:0!important;top:33%}
+#main-slider .swiper-slide:has(.scene-portfolio) .bhc-art-copy h2{font-size:clamp(34px,3.4vw,54px)}
+#main-slider .swiper-slide:has(.scene-portfolio) .swiper-slide-content{left:2%!important}
