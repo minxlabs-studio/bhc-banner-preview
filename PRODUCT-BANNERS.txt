@@ -10,5 +10,8 @@ Phạm vi: 6 banner trên trang chủ desktop; giữ nguyên kích thước và 
 6. Phát triển bền vững: danh mục Organic trên nền xanh BHC.
 
 Ảnh sản phẩm: lấy từ thư viện đang dùng trên https://uat.bhconsumer.com/bhc-vn, giữ nguyên hình bao bì; phiên bản nguồn cao 600px lưu tại assets/products/.
-Thiết kế: nền xanh/kem, sản phẩm lớn, chữ tách riêng, bóng đổ nhẹ; HTML/CSS tại assets/product-banners.css.
+Thiết kế: theo cách trình bày danh mục sản phẩm của The Coca-Cola Company; sản phẩm thật sắp xếp nghiêng trên nền gradient xanh BHC, khung bo góc lớn, chữ gọn và nhiều khoảng trống.
+Gradient theo BHC_CIP_FA.pdf trang 10: #99CA45 đến #1B8F45; giữ nguyên logo.
+Tham chiếu chính: ảnh imgi_80_width3840.png trong bộ The Coca-Cola Company do khách hàng cung cấp và trang https://www.coca-colacompany.com/brands.
+HTML/CSS tại assets/product-banners.css và assets/cocacola-banners.css.
 Bộ ảnh chân dung/lifestyle cũ vẫn lưu trong thư mục gốc để tham khảo.

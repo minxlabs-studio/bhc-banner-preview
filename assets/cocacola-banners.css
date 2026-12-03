@@ -1,0 +1,87 @@
+/* Coca-Cola Company reference: portfolio flat lays, warm editorial cards, generous space.
+   Adapted to BHC's own identity: #99CA45 -> #1B8F45. All packaging is BHC UAT photography. */
+#main-slider .product-backdrop{inset:138px 20px 28px!important;border-radius:28px;background:radial-gradient(ellipse at 50% 50%,#146b3480,transparent 65%),linear-gradient(115deg,#99ca45,#4aaa47 45%,#1b8f45)!important}
+#main-slider .theme-2{background:linear-gradient(115deg,#155c33 0%,#1b8f45 46%,#99ca45 100%)!important}
+#main-slider .theme-3{background:linear-gradient(110deg,#146b34 0%,#1b8f45 48%,#99ca45 100%)!important}
+#main-slider .product-plinth,#main-slider .product-orbit{display:none}
+#main-slider .product-scene{inset:138px 20px 28px!important;border-radius:28px;overflow:hidden}
+.product-pack{filter:drop-shadow(9px 15px 10px #153b232e)!important}
+#main-slider .swiper-slide-content{top:32%;left:8%!important;width:42%!important;max-width:42%!important}
+#main-slider .swiper-slide-content:has(.scene-portfolio){top:32%}
+#main-slider .bhc-art-copy.copy-left h2{font-family:SF-Pro-Bold,Arial,sans-serif;color:#fff;font-size:clamp(36px,4.3vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.03em;text-transform:none;max-width:none!important;text-shadow:none}
+#main-slider .bhc-art-copy p,#main-slider .bhc-art-copy li{color:#fff;font-size:clamp(13px,1.2vw,19px)}
+#main-slider .bhc-art-copy .eyebrow{color:#fff;font-size:10px;letter-spacing:.13em;font-weight:600;margin-bottom:20px}
+/* Portfolio: a floating flat lay around the message, following the supplied portfolio reference. */
+#main-slider .swiper-slide:has(.scene-portfolio) .swiper-slide-content{left:30%!important;width:40%!important;max-width:40%!important;top:36%;text-align:center}
+#main-slider .swiper-slide:has(.scene-portfolio) .bhc-art-copy h2{font-size:clamp(34px,4.2vw,66px)}
+#main-slider .swiper-slide:has(.scene-portfolio) .bhc-art-copy .eyebrow{font-size:9px;letter-spacing:.1em}
+#main-slider .scene-portfolio .product-pack{bottom:auto!important}
+.scene-portfolio .pack-1{left:9%;top:7%;height:42%;transform:translateX(-50%) rotate(-16deg)}
+.scene-portfolio .pack-2{left:24%;top:6%;height:44%;transform:translateX(-50%) rotate(12deg)}
+.scene-portfolio .pack-3{left:80%;top:6%;height:44%;transform:translateX(-50%) rotate(-13deg)}
+.scene-portfolio .pack-4{left:93%;top:41%;height:45%;transform:translateX(-50%) rotate(16deg)}
+.scene-portfolio .pack-5{left:12%;top:58%;height:36%;transform:translateX(-50%) rotate(-17deg)}
+.scene-portfolio .pack-6{left:79%;top:60%;height:35%;transform:translateX(-50%) rotate(12deg)}
+#main-slider .product-caption{display:none}
+#main-slider .scene-organic,#main-slider .scene-foodtech{left:47%!important;top:152px!important;right:30px!important;bottom:52px!important;border-radius:0}
+#main-slider .scene-organic .product-pack,#main-slider .scene-foodtech .product-pack{bottom:13%!important}
+.scene-organic .pack-1{left:16%;height:57%;transform:translateX(-50%) rotate(-10deg)}
+.scene-organic .pack-2{left:48%;height:76%;transform:translateX(-50%) rotate(4deg)}
+.scene-organic .pack-3{left:81%;height:55%;transform:translateX(-50%) rotate(10deg)}
+#main-slider .swiper-slide-content:has(.copy-impact){top:25%;width:42%!important;max-width:42%!important}
+#main-slider .bhc-art-copy.copy-impact h2{font-size:clamp(36px,3.8vw,60px);margin-bottom:18px}
+#main-slider .copy-impact li{font-size:clamp(12px,.97vw,16px);margin:7px 0;line-height:1.35}
+#main-slider .copy-impact .big{font-family:SF-Pro-Bold,Arial,sans-serif;color:#fff;font-size:1.6em;min-width:60px}
+#main-slider .copy-impact>p:last-child{font-size:9px;color:#f0f6e8}
+.scene-foodtech .pack-1{left:19%;height:63%;transform:translateX(-50%) rotate(-11deg)}
+.scene-foodtech .pack-2{left:50%;height:76%;transform:translateX(-50%) rotate(4deg)}
+.scene-foodtech .pack-3{left:81%;height:59%;transform:translateX(-50%) rotate(10deg)}
+#main-slider .bhc-art-copy.copy-foodtech h2{font-size:clamp(34px,3.9vw,62px)}
+.product-pillars{max-width:395px;gap:8px;margin-top:24px}
+.product-pillars span{background:#ffffff14;border:1px solid #ffffff66;color:#fff;font-size:11px;font-weight:600;border-radius:30px;padding:7px 12px}
+#main-slider .bhc-static-controls{right:44px;bottom:43px;gap:7px}
+#main-slider .bhc-static-controls button{border-radius:30px;background:#ffffffdc;color:#155733;border:1px solid #fff;font-size:10px;padding:10px 15px;font-weight:700}
+#main-slider .bhc-static-controls button[aria-pressed=true]{background:#fff;color:#164a2b;box-shadow:0 2px 8px #16372126}
+#main-slider .bhc-static-controls button[aria-pressed=false]{background:#146b3477;color:#fff;border-color:#ffffff77}
+/* Category artwork keeps the existing diagonal BHC layout and adds the same green identity. */
+.bhc-diag{border-radius:28px;box-shadow:0 10px 30px #123d1714}
+.bhc-diag .product-scene{background:linear-gradient(130deg,#a3cf58,#5da53d 53%,#1b8f45)}
+.bhc-diag .scene-service{background:linear-gradient(120deg,#1b8f45,#78b94c 70%,#b8d96f)}
+.bhc-diag .product-orbit,.bhc-diag .product-plinth{display:none}
+.bhc-diag .product-scene .product-pack{bottom:32%;height:53%}
+.scene-trade .pack-1{left:12%;transform:translateX(-50%) rotate(-10deg)}
+.scene-trade .pack-2{left:27%;transform:translateX(-50%) rotate(4deg)}
+.scene-trade .pack-3{left:39%;transform:translateX(-50%) rotate(10deg)}
+.scene-service .pack-1{transform:translateX(-50%) rotate(-10deg)}
+.scene-service .pack-2{transform:translateX(-50%) rotate(4deg)}
+.scene-service .pack-3{transform:translateX(-50%) rotate(11deg)}
+.bhc-diag .bhc-diag-scrim{background:linear-gradient(to top,#0c482ddb,transparent 43%)}
+.bhc-diag .bhc-diag-title{font-family:SF-Pro-Bold,Arial,sans-serif;text-transform:none;font-size:clamp(22px,2.3vw,34px);letter-spacing:-.02em}
+.bhc-diag .bhc-diag-cta{background:#fff;color:#164b2a;border-radius:30px;border:0;padding:9px 17px;font-size:12px}
+.product-esg-backdrop{background:linear-gradient(110deg,#166e39,#1b8f45 50%,#99ca45)}
+#banner-side .banner-side{border-radius:28px}
+#banner-side .product-orbit,#banner-side .product-plinth{display:none}
+#banner-side .scene-esg .product-caption{display:none}
+#banner-side .banner-side-content{left:5%;width:42%}
+main.main #banner-side .banner-side-content h3{font-family:SF-Pro-Bold,Arial,sans-serif;font-size:clamp(30px,3.8vw,60px);text-transform:none;letter-spacing:-.025em;line-height:1.08;max-width:410px;color:#fff}
+.product-esg-eyebrow{color:#fff;font-size:10px;letter-spacing:.13em}
+main.main #banner-side .banner-side-content a{background:#fff;color:#155733!important;border-radius:30px;padding:10px 18px;font-size:12px;margin-top:22px!important}
+#banner-side .banner-side-content a svg path{fill:#155733}
+/* Static, soft CIP backdrop, as in the corporate reference; no extra animation. */
+body::before{background:radial-gradient(ellipse at 12% 5%,#99ca4544,transparent 47%),radial-gradient(ellipse at 92% 35%,#1b8f4530,transparent 55%),radial-gradient(ellipse at 35% 80%,#99ca4538,transparent 53%)!important}
+/* CIP page 10: the exact approved gradient endpoints. */
+#main-slider .product-backdrop{width:auto!important;background:linear-gradient(110deg,#99ca45 0%,#1b8f45 100%)!important}
+#main-slider .theme-2,#main-slider .theme-3{background:linear-gradient(250deg,#99ca45 0%,#1b8f45 100%)!important}
+#main-slider .product-backdrop::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 50%,#0e512d33,transparent 64%)}
+#main-slider .theme-2::after,#main-slider .theme-3::after{background:linear-gradient(90deg,#0e512d33,transparent 60%)}
+.bhc-diag .product-scene,.bhc-diag .scene-service{background:linear-gradient(110deg,#99ca45,#1b8f45)}
+.product-esg-backdrop{background:linear-gradient(250deg,#99ca45,#1b8f45)}
+#main-slider .swiper-slide:has(.scene-portfolio) .swiper-slide-content{width:45%!important;max-width:45%!important;left:27.5%!important}
+#main-slider .swiper-slide:has(.scene-portfolio) .bhc-art-copy h2{font-size:clamp(34px,3.8vw,61px)}
+#main-slider .bhc-art-copy p{text-shadow:0 1px 4px #103d2040}
+#main-slider .scene-portfolio .pack-6{left:80%;top:56%;height:32%}
+#main-slider .product-backdrop{height:auto!important}
+#main-slider .swiper-slide{overflow:hidden}
+#main-slider .product-backdrop{min-height:0!important}
+html,body,#main-slider{overflow-anchor:none}
+main.main #banner-side>.container>.banner-side{border-radius:28px!important;width:calc(100% - 40px)!important;margin-left:20px!important;margin-right:20px!important}
