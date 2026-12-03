@@ -1,4 +1,4 @@
-/* Graphic style from the supplied reference; numbers belong to BETRIMEX 2025 only. */
+/* Visual reference only: BHC colors, globe and connection rings; no imported report content. */
 .esg-dashboard{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:#1b8f45;font-family:SF-Pro,Arial,sans-serif;color:#fff}
 .esg-dashboard .esg-base{position:absolute;inset:0;background:radial-gradient(ellipse at 12% 0%,#99ca45b3,transparent 65%),linear-gradient(112deg,#5a9e33 0%,#1b8f45 54%,#0a6138 100%);z-index:-3}
 .esg-dashboard .esg-factory-layer{position:absolute;inset:0;background:url(story/betrimex-factory-natural-v1.jpg) center 50%/cover;opacity:.1;mix-blend-mode:soft-light;z-index:-2}
@@ -9,22 +9,13 @@
 .esg-dashboard .esg-intro{color:#f4f6e6;font:400 clamp(11px,1.1vw,16px)/1.5 SF-Pro,Arial,sans-serif;margin:15px 0 19px;max-width:none}
 .esg-dashboard .esg-cta{display:inline-flex;gap:16px;align-items:center;color:#146331!important;background:#fff;border-radius:30px;padding:10px 18px;font:600 11px SF-Pro,Arial,sans-serif;text-decoration:none!important}
 .esg-dashboard .esg-orbit{position:absolute;left:36%;top:2%;width:38%;height:96%;background:url(story/esg-globe-v1.png) center/contain no-repeat;z-index:1}
-.esg-dashboard .esg-data{position:absolute;left:73.5%;top:11%;right:3.5%;bottom:8%;text-align:left;z-index:2}
-.esg-dashboard .esg-data-heading{font:600 9px/1.4 SF-Pro,Arial,sans-serif;letter-spacing:.08em;margin:0 0 9px;color:#f2e8b3;max-width:none}
-.esg-dashboard .esg-metric{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #eadb9759}
-.esg-dashboard .esg-metric-symbol{width:27px;flex:0 0 27px;color:#e9dda4}
-.esg-dashboard .esg-metric-symbol svg{width:27px;height:27px}
-.esg-dashboard .esg-metric strong{font:700 clamp(23px,2.4vw,39px)/1 SF-Pro-Bold,Arial,sans-serif;color:#f4edba;letter-spacing:-.02em}
-.esg-dashboard .esg-metric strong span{font-size:.48em;letter-spacing:0}
-.esg-dashboard .esg-metric p{font:400 clamp(9px,.85vw,13px)/1.35 SF-Pro,Arial,sans-serif;color:#fff;margin:4px 0 0;max-width:none}
-.esg-dashboard .esg-data-source{font:400 7px/1.4 SF-Pro,Arial,sans-serif;color:#e0ebd0;margin:7px 0 0;max-width:none}
 main.main .esg-dashboard-page{margin:138px 20px 0!important;height:clamp(390px,30vw,490px)!important}
 .esg-dashboard-page .esg-copy{top:18%}
-.esg-dashboard-page .esg-data{top:14%;right:5%;left:74%;bottom:10%}
-.esg-dashboard-page .esg-metric{padding:12px 0}
-.esg-report-context{max-width:1110px;margin:30px auto 0;padding:18px 24px;border-left:3px solid #99ca45;background:#ffffffb0;font-family:SF-Pro,Arial,sans-serif;border-radius:0 14px 14px 0}
-.esg-report-context>span{font-size:10px;font-weight:600;letter-spacing:.08em;color:#1b8f45}.esg-report-context>p{font-size:13px;line-height:1.6;color:#4b6553;margin:8px 0 0}
 .esg-dashboard-gallery{height:380px;width:100%}
 .esg-dashboard-gallery .esg-copy h3{font-size:43px!important}
 /* The photographic page template adds a black veil; remove it for exact CIP infographic colors. */
 .page-banner.esg-dashboard::before,.page-banner.esg-dashboard::after{display:none!important}
+/* Reference is visual direction only: no imported report statistics or report labels. */
+.esg-dashboard .esg-copy{width:40%;top:18%}
+.esg-dashboard .esg-orbit{left:46%;width:50%;height:98%;top:1%}
+.esg-dashboard .esg-fine-lines{background:repeating-radial-gradient(circle at 72% 50%,transparent 0,transparent 63px,#e8dfa61f 64px,transparent 65px)}
