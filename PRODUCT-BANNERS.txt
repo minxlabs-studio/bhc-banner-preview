@@ -29,3 +29,8 @@ HIỆU CHỈNH THEO REF PRODUCT VÀ ẢNH THẬT — 03/12/2026
 - Đường tinh luyện đặc biệt: bỏ cảnh rây đường bột; dùng đường hạt pha trà chanh. PNG bao bì gốc không chỉnh AI.
 - Sửa màu chi tiết vật lý từ olive sang xanh BHC, bổ sung #99CA45 ở kiến trúc. Header/trạng thái chọn dùng #1B8F45 chính xác. Giữ màu vật liệu và thức ăn tự nhiên. Mom Cooks cập nhật xanh trong tủ, tạp dề và gốm.
 - Ảnh nền mới: product-cocoxim-layer-v2.jpg, product-bien-hoa-v2.jpg, product-mom-cooks-cip-v2.jpg; ảnh thật: betrimex-factory-natural-v1.jpg.
+
+HIỆU CHỈNH BỐI CẢNH ĐỜI SỐNG — BẢN v16
+Bộ banner sản phẩm đặt sản phẩm trong sinh hoạt có con người sử dụng: Cocoxim trong không gian bữa sáng gia đình (đủ 7 mẫu nước dừa), đường trong bếp/pha trà chanh (Biên Hòa Pure1kg, Pure Đặc Biệt800g, Sticksu300g), Mom Cooks cạnh món xôi xoài có thao tác hoàn thiện món (1L, lon400ml, hộp200ml).
+Bố cục Cocoxim giữ phân lớp bục trắng từ Ref487167350_1070744615090277_3464661236578427257_n.jpg; bối cảnh chuyển thành bếp gia đình, gương mặt giữ rõ phía trên cụm sản phẩm. Ảnh nền mới product-cocoxim-life-v4.jpg và product-bien-hoa-life-v3.jpg, chỉnh AI tích hợp từ bản stock đã cấp phép. Bao bì PNG gốc thêm từ Brief, chỉ giảm kích thước cho web, không dựng lại bằng AI. Màu CIP trong kiến trúc, tủ bếp, trang phục và chi tiết; ánh sáng, thức ăn và da tự nhiên.
+Ảnh nhà máy BETRIMEX giữ nguyên ở banner Phát triển bền vững như đã được duyệt, đã xuất bản từ bản v15.

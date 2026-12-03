@@ -62,3 +62,17 @@ body::before{background:radial-gradient(ellipse at 12% 5%,#99ca4544,transparent 
 .cocoxim-family .fp-1,.cocoxim-family .fp-7{--pack-height:50%}
 .cocoxim-family .fp-2,.cocoxim-family .fp-6{--pack-height:42%}
 .cocoxim-family .fp-3,.cocoxim-family .fp-4,.cocoxim-family .fp-5{--pack-height:33%}
+/* Consumer formats are grouped on the kitchen worktop, tied to real food preparation. */
+.page-banner[data-product-banner=mom-cooks] .product-original{left:44%}
+.page-banner .mom-extra,.page-banner .sugar-extra{position:absolute;z-index:3;max-width:none!important;width:auto!important;object-fit:contain!important;transform:translateX(-50%);filter:drop-shadow(3px 6px 4px #27352226)}
+.page-banner .mom-400{left:61%;bottom:7%;height:52%!important}
+.page-banner .mom-200{left:70%;bottom:7%;height:44%!important}
+.page-banner[data-product-banner=bien-hoa] .product-original{left:42%}
+.page-banner .sugar-jar{left:62%;bottom:-3%;height:60%!important}
+.page-banner .sugar-sticks{left:72%;bottom:0;height:63%!important}
+.page-banner[data-product-banner=bien-hoa] .product-banner-art::after{left:51.5%}
+.page-banner[data-product-banner=mom-cooks] .product-banner-art::after{left:52%}
+/* The layered display now belongs to a real breakfast kitchen, with faces clear above products. */
+.cocoxim-family .fp-1,.cocoxim-family .fp-7{bottom:27%;--pack-height:50%}
+.cocoxim-family .fp-3,.cocoxim-family .fp-4,.cocoxim-family .fp-5{bottom:37%;--pack-height:33%}
+.cocoxim-family .fp-2,.cocoxim-family .fp-6{bottom:3%;--pack-height:33%}
