@@ -15,3 +15,7 @@ Gradient theo BHC_CIP_FA.pdf trang 10: #99CA45 đến #1B8F45; giữ nguyên log
 Tham chiếu chính: ảnh imgi_80_width3840.png trong bộ The Coca-Cola Company do khách hàng cung cấp và trang https://www.coca-colacompany.com/brands.
 HTML/CSS tại assets/product-banners.css và assets/cocacola-banners.css.
 Bộ ảnh chân dung/lifestyle cũ vẫn lưu trong thư mục gốc để tham khảo.
+
+BẢN MẪU PHA CHẾ — 03/12/2026
+Khối Dịch vụ dùng ảnh Shutterstock 2570537121, Buntovskikh Olga, đã cấp phép Standard qua gói Unlimited. Ảnh được mở rộng bằng AI và ghép Cocoxim Barista để minh họa ngữ cảnh sử dụng sản phẩm. Bản gốc và thông tin tải được giữ riêng, không đưa lên kho công khai.
+Ảnh thành phẩm: assets/story/barista-latte-bhc.jpg. Trang xem riêng: banner-pha-che.html.

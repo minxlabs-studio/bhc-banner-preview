@@ -85,3 +85,8 @@ body::before{background:radial-gradient(ellipse at 12% 5%,#99ca4544,transparent 
 #main-slider .product-backdrop{min-height:0!important}
 html,body,#main-slider{overflow-anchor:none}
 main.main #banner-side>.container>.banner-side{border-radius:28px!important;width:calc(100% - 40px)!important;margin-left:20px!important;margin-right:20px!important}
+/* Licensed stock derivative: product in use, with no additional floating pack graphics. */
+.bhc-diag .scene-service-photo{background:#eeeae3}
+.bhc-diag .scene-service-photo .story-service-image{position:absolute;left:44%;top:0;width:56%;height:100%;max-width:none;object-fit:cover;object-position:50% 43%;transform:none!important;filter:none}
+.bhc-diag .is-right:has(.scene-service-photo) .bhc-diag-scrim{background:linear-gradient(to top,#123b2ce0 0%,#123b2c80 21%,transparent 47%)}
+#bhc-services-preview{scroll-margin-top:140px}
