@@ -18,3 +18,7 @@ main.main #banner-side>.container>.banner-side .story-photo .story-image{positio
 #main-slider .swiper-slide:has(.scene-portfolio) .swiper-slide-content{left:6%!important;width:28%!important;max-width:28%!important;padding:0!important;top:33%}
 #main-slider .swiper-slide:has(.scene-portfolio) .bhc-art-copy h2{font-size:clamp(34px,3.4vw,54px)}
 #main-slider .swiper-slide:has(.scene-portfolio) .swiper-slide-content{left:2%!important}
+/* Service scope is B2B R&D, supply and technology, per the service overview. */
+.bhc-diag .scene-service-photo .story-service-image{object-position:90% 50%}
+.bhc-diag .service-domains{font:400 clamp(10px,1vw,15px)/1.4 SF-Pro,Arial,sans-serif;color:#fff;margin:6px 0 15px;text-shadow:0 1px 5px #0005}
+.bhc-diag .scene-service-photo .story-service-image{object-position:75% 50%}

@@ -1,0 +1,6 @@
+.service-banner-pillars{display:flex;gap:8px;margin-top:22px}
+.service-banner-pillars span{font:600 11px SF-Pro,Arial,sans-serif;color:#fff;border:1px solid #ffffff80;border-radius:30px;padding:8px 13px;background:#ffffff12}
+.page-banner[data-product-banner=service] .product-context{object-position:70% 20%}
+.page-banner[data-product-banner=service] .product-banner-tagline{font-size:18px;max-width:360px}
+.page-banner[data-product-banner=service] .page-banner-container .text-center{max-width:39%}
+.page-banner[data-product-banner=service] .product-banner-shade{background:linear-gradient(90deg,#18291ee8,#18291eaa 31%,#18291e15 53%,transparent 65%)}
