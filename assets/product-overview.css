@@ -20,3 +20,6 @@
 #banner-side .trade-wide-card::after{display:none!important}
 #banner-side .trade-wide-card .banner-side-content h3{font-size:clamp(28px,3vw,48px);line-height:1.12;white-space:normal;text-shadow:none}
 #banner-side .trade-wide-card .banner-side-content a{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#155733!important;padding:10px 18px;border-radius:30px}
+.overview-life-banner~.product-banner-try-links a{background:#1B8F45!important}
+#banner-side .trade-wide-card .banner-side-content a{color:#1B8F45!important}
+#banner-side .trade-wide-card .banner-side-content a svg path{fill:#1B8F45!important}
