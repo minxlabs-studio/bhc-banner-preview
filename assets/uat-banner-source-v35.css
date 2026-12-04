@@ -1,0 +1,6 @@
+/* Banner rules copied from UAT site.min.css. Source snapshot is in handoff. */
+.page-banner{padding:0;position:relative}.page-banner-container{position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%}.page-banner:before{position:absolute;content:"";background:rgb(0 0 0 / 40%);top:0;bottom:0;left:0;right:0}.page-banner .breadcrumb-item.active{color:#fff}.page-banner .breadcrumb-item+.breadcrumb-item::before{color:#fff}
+.page-banner-title{font-size:60px;outline-offset:1.1;line-height:1.2;text-shadow:0 4px 8px rgba(0,0,0,.6)}
+@media (min-width:1921px){.page-banner .img{margin:auto;max-height:500px;overflow:hidden}.page-banner .img img{width:100%}}
+@media (max-width:2560px){.page-banner-title{font-size:45px}}
+@media (max-width:1440px){.page-banner-title{font-size:46px}}
