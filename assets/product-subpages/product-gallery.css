@@ -1,0 +1,503 @@
+/*
+ * Trang danh mục sản phẩm (Sản phẩm Đường, Dinh dưỡng, ...): lưới thẻ sản phẩm kiểu trang bán hàng.
+ * Chỉ dùng token của theme (--c-main, --c-main2, --c-bold). Màu trung tính #f4f7fb / #e9ecf5 / #042e1d đã có trong style.css.
+ * Tiền tố .bhc-p để không đụng .product-item / .product-list cũ (vẫn dùng ở trang Phân bón, Thiết bị cơ giới).
+ * Nạp từ Views/Product_Pager.liquid qua {% style name:"Product-Gallery" %}. Tăng SetVersion trong ResourceManifestOptionsConfiguration.cs khi sửa.
+ */
+
+/* ---------- Nhóm sản phẩm ---------- */
+.bhc-pgroup + .bhc-pgroup { margin-top: 48px; }
+
+/* Tiêu đề nhóm: giữ hình dạng của .page-title-icon h3 nhưng là h2 (không nhảy cấp tiêu đề, không còn là nút xổ). */
+.page-title-icon h2 {
+  margin-bottom: 5px;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--c-bold);
+  text-transform: uppercase;
+}
+
+/* ---------- Lưới ---------- */
+.bhc-pgrid {
+  /* Số cột --cols do js/product-grid.js chọn theo bề rộng và số thẻ (hàng cuối không lẻ loi). Chưa có JS thì dùng mặc định theo màn hình. */
+  --gap: 24px;
+  --cols: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  margin: 24px 0 0;
+  padding: 0;
+}
+.bhc-pgrid > .bhc-pcard { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); max-width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); }
+@media (min-width: 768px) { .bhc-pgrid { --cols: 3; } }
+@media (min-width: 1100px) { .bhc-pgrid { --cols: 4; } }
+@media (max-width: 559px) { .bhc-pgrid { --gap: 14px; } }
+/* Đoạn "Thông tin chung" (Admin soạn ở trường Giới thiệu chung của Nhóm sản phẩm), nằm trên các ô sản phẩm. */
+.bhc-pintro { margin: 0 0 8px; padding: 8px 0 0; }
+.bhc-pintro h2 {
+  margin: 0 0 16px;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--c-bold);
+}
+.bhc-pintro-body { font-size: 16px; line-height: 1.75; color: var(--c-bold); }
+.bhc-pintro-body > :last-child { margin-bottom: 0; }
+.bhc-pintro-body img { max-width: 100%; height: auto; }
+@media (max-width: 575px) { .bhc-pintro h2 { font-size: 24px; } }
+/* ---------- Thẻ sản phẩm ---------- */
+.bhc-pcard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #e9ecf5;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.bhc-pcard-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f4f7fb;
+}
+/* Ảnh phủ kín khung (không viền thừa). Ảnh bao bì dựng đứng muốn thấy đủ thì đổi object-fit thành contain. */
+.bhc-pcard-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.bhc-pcard-media img.is-empty { position: static; width: 38%; height: auto; object-fit: contain; opacity: 0.4; }
+
+/* Sản phẩm chưa có ảnh: để trống khung ảnh (chỉ còn nền nhạt), không dùng ảnh thay thế. */
+.bhc-pcard-media.is-empty { background: #f4f7fb; }
+
+/* Đích của liên kết trong menu (#p-<mã sản phẩm>): chừa chỗ cho thanh menu cố định và làm nổi thẻ được chọn. */
+.bhc-pcard { scroll-margin-top: 120px; }
+.bhc-pcard:target { border-color: var(--c-main); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-main) 30%, transparent); }
+
+.bhc-pcard-body { flex: 1 1 auto; padding: 16px 18px 8px; }
+.bhc-pcard-name {
+  margin: 0;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #042e1d;
+  overflow-wrap: anywhere;
+}
+.bhc-pcard-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--c-bold);
+  display: -webkit-box;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bhc-pcard-cta { padding: 12px 18px 18px; }
+
+/* ---------- Nút Mua ngay ---------- */
+.bhc-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-main);
+  color: #fff;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+.bhc-buy:hover { background: color-mix(in srgb, var(--c-main) 84%, #000); color: #fff; text-decoration: none; }
+.bhc-buy:focus-visible { outline: 3px solid var(--c-main2); outline-offset: 2px; }
+.bhc-buy i { font-size: 12px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .bhc-pcard:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--c-main) 35%, #e9ecf5); box-shadow: 0 12px 28px rgba(4, 46, 29, 0.12); }
+  .bhc-pcard:hover .bhc-pcard-media img:not(.is-empty) { transform: scale(1.04); }
+}
+
+/* ---------- Trạng thái rỗng ---------- */
+.bhc-pempty {
+  margin: 24px 0 0;
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--c-bold);
+  background: #f4f7fb;
+  border-radius: 16px;
+}
+
+/* ---------- Panel "Vui lòng liên hệ" ---------- */
+.bhc-pmodal .modal-dialog { max-width: 440px; }
+.bhc-pmodal .modal-content { border: 0; border-radius: 20px; overflow: hidden; }
+.bhc-pmodal .modal-header { padding: 22px 24px 8px; border: 0; align-items: flex-start; }
+.bhc-pmodal .modal-title {
+  margin: 0;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1.35;
+  color: #042e1d;
+}
+.bhc-pmodal .modal-body { padding: 4px 24px 8px; color: var(--c-bold); font-size: 15px; line-height: 1.6; }
+.bhc-pmodal .modal-body p { margin: 0 0 12px; }
+.bhc-pmodal-product { font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; color: var(--c-main); }
+.bhc-pmodal-contact { margin: 4px 0 0; padding: 0; list-style: none; }
+.bhc-pmodal-contact li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #e9ecf5; }
+.bhc-pmodal-contact img { flex: 0 0 auto; width: 22px; height: 22px; object-fit: contain; }
+.bhc-pmodal-contact a { color: #042e1d; font-size: 16px; text-decoration: none; overflow-wrap: anywhere; }
+.bhc-pmodal-contact a:hover { color: var(--c-main); text-decoration: underline; }
+.bhc-pmodal .modal-footer { padding: 12px 24px 24px; border: 0; }
+.bhc-pmodal .modal-footer .bhc-buy { width: 100%; }
+
+/* ---------- Màn hình hẹp (mốc 580 của theme) ---------- */
+@media (max-width: 580px) {
+  .page-title-icon h2 { font-size: 18px; line-height: 1.4; }
+  .bhc-pgroup + .bhc-pgroup { margin-top: 32px; }
+  .bhc-pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .bhc-pcard { border-radius: 12px; }
+  .bhc-pcard-body { padding: 12px 12px 4px; }
+  .bhc-pcard-name { font-size: 15px; }
+  .bhc-pcard-desc { font-size: 13px; -webkit-line-clamp: 5; line-clamp: 5; }
+  .bhc-pcard-cta { padding: 8px 12px 12px; }
+  .bhc-buy { font-size: 14px; padding: 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bhc-pcard, .bhc-pcard-media img, .bhc-buy { transition: none; }
+  .bhc-pcard:hover { transform: none; }
+  .bhc-pcard:hover .bhc-pcard-media img { transform: none; }
+}
+
+/* ---------- Trang nhóm "mỗi loại một khối" (Dừa): khối từng loại, đổi loại bằng menu ---------- */
+/* Markup: Views/Content-ProductGroupPage.liquid (khung), Views/Content-Product.Tab.liquid (khối). JS: js/product-tabs.js. */
+.bhc-ptabs { margin: 8px 0 0; }
+.bhc-ptab-panel {
+  padding: 24px 24px 28px;
+  background: #f4f7fb;
+  border: 1px solid #e9ecf5;
+  border-radius: 20px;
+  scroll-margin-top: 120px;
+}
+.bhc-ptab-panel + .bhc-ptab-panel { margin-top: 28px; }
+/* Có JS: chỉ hiện khối đang chọn */
+.bhc-ptabs.is-ready .bhc-ptab-panel { display: none; margin-top: 0; }
+.bhc-ptabs.is-ready .bhc-ptab-panel.is-active { display: block; animation: bhc-ptab-in 200ms ease-out; }
+@keyframes bhc-ptab-in { from { opacity: 0; } to { opacity: 1; } }
+/* Tiêu đề: số thứ tự trong vòng tròn, tên loại, đường kẻ kéo dài sang phải (như trang AgriS) */
+.bhc-ptab-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--c-main2);
+}
+.bhc-ptab-heading[data-n]::before {
+  content: attr(data-n);
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--c-main2);
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.bhc-ptab-heading::after { content: ""; flex: 1 1 auto; min-width: 24px; height: 2px; background: var(--c-main2); opacity: 0.25; }
+.bhc-ptab-heading span { overflow-wrap: anywhere; }
+/* Lưới: 4 ảnh một hàng; thông tin nằm ngay sau ảnh cuối */
+.bhc-ptab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (min-width: 768px) { .bhc-ptab-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+.bhc-ptab-item { margin: 0; min-width: 0; }
+.bhc-ptab-frame {
+  overflow: hidden;
+  background: #fff;
+  border: 6px solid #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(4, 46, 29, 0.1);
+}
+.bhc-ptab-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #f4f7fb; }
+.bhc-ptab-buy { margin: 12px 0 0; padding: 0 4px; }
+.bhc-buy--sm { min-height: 40px; padding: 0 14px; font-size: 14px; }
+/* Thông tin */
+.bhc-ptab-info { grid-column: 1 / -1; min-width: 0; padding-top: 4px; }
+@media (min-width: 768px) {
+  .bhc-ptab-info.is-span3 { grid-column: span 3; }
+  .bhc-ptab-info.is-span2 { grid-column: span 2; }
+}
+.bhc-ptab-lead { margin: 0 0 16px; font-size: 15px; line-height: 1.65; color: var(--c-bold); }
+.bhc-ptab-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+.bhc-ptab-row + .bhc-ptab-row { margin-top: 14px; }
+.bhc-ptab-label {
+  margin: 0;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #042e1d;
+}
+.bhc-ptab-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bhc-ptab-chips li {
+  padding: 4px 18px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgba(4, 46, 29, 0.12);
+  font-size: 14px;
+  line-height: 1.5;
+  color: #042e1d;
+}
+.bhc-ptab-list { margin: 0; padding: 0; list-style: none; }
+.bhc-ptab-list li { position: relative; padding: 0 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--c-bold); }
+.bhc-ptab-list li + li { margin-top: 6px; }
+.bhc-ptab-list li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--c-main); }
+.bhc-ptab-cta { margin-top: 20px; }
+.bhc-buy--inline { width: auto; min-width: 180px; padding: 0 32px; }
+@media (max-width: 767px) {
+  .bhc-ptab-panel { padding: 16px 14px 20px; border-radius: 16px; }
+  .bhc-ptab-heading { font-size: 14px; }
+  .bhc-ptab-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhc-ptabs.is-ready .bhc-ptab-panel.is-active { animation: none; }
+}
+/* Thẻ thông tin trong phần "Thông tin chung" (trường "Thẻ thông tin"), kiểu thẻ có hiệu ứng rê chuột (người dùng chọn 2026-12-21):
+   thẻ trắng bo góc, hình 2D nhiều màu (imgs/pinfo-2d) trong vòng tròn bên trái, vạch ngăn, tiêu đề bên phải.
+   Mọi thẻ cùng kích thước; hàng cuối thiếu thẻ được căn giữa. 4 cột máy tính lớn, 2 cột máy tính bảng, 1 cột điện thoại.
+   Cấu trúc: li.bhc-pinfo-card là ô trong hàng (flex, các ô cùng hàng tự kéo bằng nhau), div.bhc-pinfo-box là thẻ nhìn thấy (cao 100% ô).
+   Rê chuột (máy có chuột): nội dung mở ra trong thẻ, thẻ dài xuống đè lên hàng dưới; chiều cao hàng giữ nguyên nên rê từ thẻ này sang thẻ khác không giật. */
+.bhc-pinfo { --pg: 20px; --pc: 1; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: var(--pg); margin: 20px 0 8px; padding: 0; list-style: none; }
+.bhc-pinfo > .bhc-pinfo-card {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 calc((100% - (var(--pc) - 1) * var(--pg)) / var(--pc));
+  max-width: calc((100% - (var(--pc) - 1) * var(--pg)) / var(--pc));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 20px;
+}
+@media (min-width: 640px) { .bhc-pinfo { --pc: 2; } }
+@media (min-width: 1200px) { .bhc-pinfo { --pc: 4; } }
+.bhc-pinfo-card.is-wide { order: -1; }
+.bhc-pinfo-box {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+  min-width: 0;
+  padding: 20px 22px 20px 20px;
+  overflow: hidden;
+  border: 1px solid #e3efe7;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(4, 46, 29, 0.06);
+  color: #042e1d;
+  text-align: left;
+}
+.bhc-pinfo-box::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--pi-bg);
+  pointer-events: none;
+}
+.bhc-pinfo-art {
+  display: grid;
+  flex: 0 0 112px;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--pi-bg) 72%);
+}
+.bhc-pinfo-art img { width: 64px; height: 64px; object-fit: contain; }
+.bhc-pinfo-main { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding-left: 20px; border-left: 1px solid #e3efe7; }
+.bhc-pinfo-head { display: flex; align-items: center; gap: 8px; }
+.bhc-pinfo-title { margin: 0; font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3; color: #004d22; overflow-wrap: anywhere; }
+.bhc-pinfo-tin { margin: 0; }
+.bhc-pinfo-text { margin: 0; font-size: 15px; line-height: 1.65; color: #042e1d; overflow-wrap: anywhere; }
+@media (max-width: 479px) {
+  .bhc-pinfo-box { gap: 14px; padding: 16px; }
+  .bhc-pinfo-art { flex-basis: 76px; width: 76px; height: 76px; }
+  .bhc-pinfo-art img { width: 44px; height: 44px; }
+  .bhc-pinfo-main { padding-left: 14px; }
+}
+/* Bảng màu nền tròn theo biểu tượng (trang trí, aria-hidden). Đồng bộ TONE trong Sbt.Theme.Admin.Default/wwwroot/js/bhc-pinfo-icons.js. */
+.bhc-pinfo-card { --pi-c: #1b8f45; --pi-f: #bfe5c9; --pi-bg: #eaf6ee; }
+.bhc-pinfo-card:is([data-ic="huu-co"], [data-ic="nguyen-lieu"], [data-ic="mia"]) { --pi-c: #4f8a2a; --pi-f: #d6ecb3; --pi-bg: #f1f8e6; }
+.bhc-pinfo-card:is([data-ic="uu-diem"], [data-ic="gao"], [data-ic="chuoi"], [data-ic="dac-tinh"]) { --pi-c: #b7791f; --pi-f: #f6d58a; --pi-bg: #fdf4dc; }
+.bhc-pinfo-card:is([data-ic="dong-goi"], [data-ic="hop"], [data-ic="dua"]) { --pi-c: #9a5b2e; --pi-f: #e9c79f; --pi-bg: #f8ede1; }
+.bhc-pinfo-card:is([data-ic="tieu-chuan"], [data-ic="nuoc"], [data-ic="tinh-khiet"], [data-ic="nha-may"], [data-ic="phan-phoi"]) { --pi-c: #1f6fb2; --pi-f: #b9dbf5; --pi-bg: #e8f3fc; }
+.bhc-pinfo-card:is([data-ic="chieu-dai"], [data-ic="cong-nghe"], [data-ic="van-chuyen"], [data-ic="thong-tin"]) { --pi-c: #0f8a8a; --pi-f: #b3e6e3; --pi-bg: #e4f6f5; }
+.bhc-pinfo-card:is([data-ic="cong-dung"], [data-ic="suc-khoe"], [data-ic="bao-quan"]) { --pi-c: #c2453d; --pi-f: #f6c1bb; --pi-bg: #fdeceb; }
+.bhc-pinfo-card:is([data-ic="loai"], [data-ic="mau"], [data-ic="thoi-gian"]) { --pi-c: #6b4fb3; --pi-f: #d5cbf2; --pi-bg: #f1edfb; }
+/* Hiệu ứng rê chuột (chỉ máy có chuột). Bình thường: hình + tiêu đề. Rê chuột / Tab tới thẻ: hình thu nhỏ rồi ẩn, tiêu đề trượt sang trái,
+   nội dung mở ra (grid-template-rows 0fr -> 1fr); cả hàng cao theo, các thẻ cùng hàng bằng nhau.
+   Cảm ứng: luôn hiện đủ. Tắt chuyển động: không có hiệu ứng. 2026-12-26: rút ngắn 420ms -> 300ms cho mượt khi rê qua lại (js/pinfo-open.js 1.1.0 chờ chuột dừng). */
+@media (hover: hover) and (pointer: fine) {
+  .bhc-pinfo-box { min-height: 152px; cursor: default; transition: box-shadow 320ms ease, border-color 320ms ease; }
+  .bhc-pinfo-art { transition: flex-basis 300ms cubic-bezier(.65, 0, .35, 1), width 300ms cubic-bezier(.65, 0, .35, 1), margin 300ms cubic-bezier(.65, 0, .35, 1), opacity 180ms ease, transform 300ms cubic-bezier(.65, 0, .35, 1); }
+  .bhc-pinfo-main { gap: 0; transition: padding 300ms cubic-bezier(.65, 0, .35, 1), border-color 320ms ease; }
+  .bhc-pinfo-main > .bhc-pinfo-text { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 300ms cubic-bezier(.65, 0, .35, 1), opacity 220ms ease 60ms, margin 300ms cubic-bezier(.65, 0, .35, 1); }
+  .bhc-pinfo-main > .bhc-pinfo-text > .bhc-pinfo-tin { min-height: 0; overflow: hidden; }
+  .bhc-pinfo-title { transition: color 320ms ease; }
+  /* 2026-12-25: the MO bang lop .is-open do js/pinfo-open.js gan (khong dung :hover): re sang the khac moi dong the cu, re ra khoang trong giua cac the
+     khong dong -> het giat. The nam trong dong chay: ca hang cao theo the dang mo, cac the cung hang keo dai bang, hang duoi bi day xuong (khong de len anh phia sau). */
+  .bhc-pinfo-card:is(.is-open, :focus-within) .bhc-pinfo-box { border-color: color-mix(in srgb, var(--pi-c) 30%, #e3efe7); box-shadow: 0 18px 36px rgba(4, 46, 29, 0.16); }
+  .bhc-pinfo-card:is(.is-open, :focus-within) .bhc-pinfo-art { flex-basis: 0; width: 0; margin-right: -20px; opacity: 0; transform: scale(.6) translateX(-24px); }
+  .bhc-pinfo-card:is(.is-open, :focus-within) .bhc-pinfo-main { padding-left: 0; border-left-color: transparent; }
+  .bhc-pinfo-card:is(.is-open, :focus-within) .bhc-pinfo-main > .bhc-pinfo-text { grid-template-rows: 1fr; opacity: 1; margin-top: 10px; }
+  .bhc-pinfo-card:is(.is-open, :focus-within) .bhc-pinfo-title { color: var(--pi-c); }
+  .bhc-pinfo-card:focus-visible { outline: 3px solid color-mix(in srgb, var(--pi-c) 55%, transparent); outline-offset: 3px; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) {
+  .bhc-pinfo-box, .bhc-pinfo-art, .bhc-pinfo-main, .bhc-pinfo-main > .bhc-pinfo-text, .bhc-pinfo-title { transition: none; }
+}
+/* ===== Ke san pham (Nhom san pham bat "Hien thi dang ke san pham"), 2026-12-25 theo kieu Vinamilk =====
+   Ke go trung bay phoi canh 3D tu dong xuong hang chia nhieu tang theo be rong man hinh (Desktop 1-2 tang, Mobile 2-3 tang).
+   Moi tang co mot tam ke (.bhc-shelf-plank) do product-shelf.js can theo chan san pham cua tang do. */
+.bhc-shelf { --shelf-h: 240px; margin: 36px 0 12px; }
+.bhc-shelf-row {
+  position: relative;
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center;
+  row-gap: 92px; column-gap: clamp(18px, 2.6vw, 42px);
+  width: 100%;
+  list-style: none; margin: 0;
+  padding: 24px clamp(16px, 3vw, 40px) 48px;
+  overflow: visible;
+}
+.bhc-shelf-break {
+  flex: 0 0 100%;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.bhc-shelf-break.is-hidden-by-slot { display: none; }
+.bhc-shelf-slot {
+  flex: 0 0 100%;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  margin: -34px 0 -16px;
+  padding: 0;
+  list-style: none;
+}
+.bhc-shelf-slot[hidden] { display: none; }
+@media (max-width: 767.98px) {
+  .bhc-shelf-row { row-gap: 78px; }
+  .bhc-shelf-slot { margin: 28px 0 8px; }
+}
+.bhc-shelf-plank {
+  position: absolute;
+  height: 54px;
+  z-index: 0;
+  pointer-events: none;
+}
+.bhc-shelf-plank::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0; height: 28px;
+  background: linear-gradient(180deg, #cdb692 0%, #e6d5b8 38%, #f3e8d4 100%);
+  clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 100%, 0% 100%);
+}
+.bhc-shelf-plank::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 28px; height: 26px;
+  background:
+    linear-gradient(180deg, #f9f3e7 0%, #f9f3e7 1.5px, #cba876 2px, #b08952 9px, #8c6838 11px, transparent 11.5px),
+    radial-gradient(ellipse 96% 100% at 50% 11px, rgba(22, 16, 8, 0.28) 0%, rgba(22, 16, 8, 0.10) 48%, transparent 82%);
+}
+.bhc-shelf-item { position: relative; z-index: 1; flex: 0 0 auto; }
+.bhc-shelf-pick {
+  display: block; position: relative; padding: 0; border: 0; background: none; cursor: pointer;
+  transform-origin: 50% 100%; transition: transform .25s ease;
+}
+.bhc-shelf-pick img { display: block; height: var(--shelf-h); width: auto; max-width: min(300px, 70vw); object-fit: contain; object-position: 50% 100%; /* goi nam ngang (que syrup, hop Light) khong chiem ca ke */ filter: drop-shadow(0 6px 5px rgba(34, 22, 8, .28)); }
+.bhc-shelf-item.is-big .bhc-shelf-pick img, .bhc-shelf-item.is-big .bhc-shelf-noimg { height: calc(var(--shelf-h) * 1.22); }
+.bhc-shelf-item.is-small .bhc-shelf-pick img, .bhc-shelf-item.is-small .bhc-shelf-noimg { height: calc(var(--shelf-h) * .78); }
+.bhc-shelf-noimg { display: flex; align-items: center; justify-content: center; width: 120px; height: var(--shelf-h); padding: 12px; border-radius: 12px 12px 0 0; background: var(--brand-tint); color: var(--brand-ink); font-size: 14px; font-weight: 600; text-align: center; }
+.bhc-shelf-pick:focus-visible { outline: 3px solid var(--brand-text); outline-offset: 4px; border-radius: 6px; }
+.bhc-shelf-item.is-active .bhc-shelf-pick { transform: translateY(-10px); }
+/* Khung thong tin duoi ke (kieu Vinamilk: o mau nhat canh theo san pham dang chon) */
+.bhc-shelf-caption { padding-top: 14px; }
+.bhc-shelf-info { display: block; box-sizing: border-box; width: fit-content; max-width: min(560px, 100%); padding: 16px 22px; border-radius: 14px; background: var(--brand-tint); border: 1px solid var(--brand-line); }
+.bhc-shelf-info[hidden] { display: none; }
+.bhc-shelf-name.bhc-pcard-name { margin: 0; font-size: 18px; line-height: 1.35; color: var(--brand-ink); }
+.bhc-shelf-desc { margin: 0; font-size: 15px; line-height: 1.5; color: var(--c-bold, #333); }
+.bhc-shelf .bhc-shelf-buy { margin-top: 2px; width: auto; max-width: 100%; box-sizing: border-box; padding-left: 26px; padding-right: 26px; align-self: flex-start; }
+/* Chua co JS: ten + nut nam ngay duoi tung san pham */
+.bhc-shelf:not(.is-js) .bhc-shelf-info { display: flex; width: 180px; margin-top: 14px; padding: 10px 12px; }
+@media (max-width: 767.98px) {
+  .bhc-shelf { --shelf-h: 170px; margin-top: 24px; }
+  .bhc-shelf-row { gap: 14px; padding-left: 16px; padding-right: 16px; }
+  .bhc-shelf.is-js .bhc-shelf-info { width: fit-content; max-width: 100%; margin-left: 0 !important; /* ghi de canh le cua product-shelf.js tren man hep */ padding: 14px 16px; box-sizing: border-box; }
+  .bhc-shelf-name.bhc-pcard-name { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .bhc-shelf-pick, .bhc-shelf.is-js .bhc-shelf-info { transition: none; } }
+/* ===== 2026-12-25: bo nut Mua ngay; bam vao san pham de xem mo ta chi tiet ===== */
+.bhc-pcard-open { display: flex; flex-direction: column; flex: 1 1 auto; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.bhc-pcard-open:focus-visible { outline: 3px solid var(--brand-text); outline-offset: -3px; border-radius: 16px; }
+.bhc-pcard-body { display: block; padding-bottom: 16px; }
+.bhc-pcard-name, .bhc-pcard-desc { display: block; }
+.bhc-pcard-desc { display: -webkit-box; }
+.bhc-pcard-more { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--brand-text); }
+.bhc-pcard-open:hover .bhc-pcard-more { text-decoration: underline; }
+.bhc-pdetail-src[hidden] { display: none; }
+.bhc-shelf-hint { margin: 14px 0 0; text-align: center; font-size: 15px; color: var(--brand-gray); }
+.bhc-shelf-hint[hidden] { display: none; }
+/* Noi dung chi tiet (dung chung cho ke va hop chi tiet) */
+.bhc-pdetail-name { margin: 0 0 8px; font-size: 20px; line-height: 1.35; font-weight: 700; color: var(--brand-ink); }
+.bhc-pdetail-lead { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--c-bold, #333); }
+.bhc-pdetail-label { margin: 14px 0 6px; font-size: 15px; font-weight: 700; color: var(--brand-text); }
+.bhc-pdetail-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.bhc-pdetail-chips li { padding: 4px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--brand-line); font-size: 14px; }
+.bhc-pdetail-list { margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.bhc-pdetail-empty { margin: 0; font-size: 15px; color: var(--brand-gray); }
+/* Hop chi tiet (trang dang luoi) */
+.bhc-pdetail .modal-dialog { max-width: 860px; }
+.bhc-pdetail .modal-content { border: 0; border-radius: 20px; overflow: hidden; }
+.bhc-pdetail .modal-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; padding: 24px; }
+.bhc-pdetail .modal-body.is-noimg { grid-template-columns: 1fr; }
+.bhc-pdetail-img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; border-radius: 14px; background: #f4f7fb; }
+.bhc-pdetail .btn-close { position: absolute; top: 14px; right: 14px; z-index: 2; background-color: #fff; border-radius: 50%; padding: 10px; opacity: .9; }
+@media (max-width: 767.98px) { .bhc-pdetail .modal-body { grid-template-columns: 1fr; padding: 18px; } .bhc-pdetail-img { max-height: 40vh; } }
+/* Anh khac cua san pham (thung, goi khac) trong mo ta chi tiet */
+.bhc-pdetail-gallery { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.bhc-pdetail-gallery a { display: grid; place-items: center; width: 92px; height: 92px; padding: 6px; border-radius: 12px; background: #fff; border: 1px solid var(--brand-line); }
+.bhc-pdetail-gallery a:focus-visible { outline: 3px solid var(--brand-text); outline-offset: 2px; }
+.bhc-pdetail-gallery img { max-width: 100%; max-height: 100%; object-fit: contain; }
