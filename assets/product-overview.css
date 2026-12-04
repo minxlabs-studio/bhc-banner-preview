@@ -36,3 +36,15 @@
 .overview-life-banner .op-4{--left:75%;--height:20%;--bottom:2%}
 .overview-life-banner .op-5{--left:84%;--height:26%;--bottom:2%}
 .overview-life-banner .op-6{--left:92%;--height:22%;--bottom:2%}
+
+/* v23: restore CIP panel above legacy section backgrounds and align visible alpha bases. */
+#top>section.page-banner.overview-life-banner{background:linear-gradient(135deg,#99CA45 0%,#5A9E33 26%,#1B8F45 60%)!important}
+.overview-life-banner .op-1{--height:27.3%;--bottom:2.73%}
+.overview-life-banner .op-2{--height:22.36%;--bottom:3%}
+.overview-life-banner .op-3{--height:38.82%;--bottom:-2.93%}
+.overview-life-banner .op-4{--height:25.29%;--bottom:.38%}
+.overview-life-banner .op-5{--height:32.5%;--bottom:.04%}
+.overview-life-banner .op-6{--height:29.67%;--bottom:-2.19%}
+main.main #banner-side .trade-wide-card .banner-side-content{width:53%!important}
+main.main #banner-side .trade-wide-card .banner-side-content h3{font-size:clamp(28px,2.7vw,42px)!important;max-width:340px}
+main.main #banner-side .trade-wide-card .banner-side-content a{opacity:1!important;visibility:visible!important}
