@@ -1,0 +1,1 @@
+(()=>{const banner=document.querySelector('.sugar-uat-layout'),header=document.querySelector('.header');if(!banner||!header)return;const update=()=>banner.style.setProperty('--sugar-header-height',`${header.getBoundingClientRect().height}px`);update();new ResizeObserver(update).observe(header)})();

@@ -1,0 +1,21 @@
+/* Only the sugar category landing page: UAT banner ratio 1920:490. */
+main .page-banner.bhc-ref-header.sugar-uat-layout{margin:var(--sugar-header-height,118px) 0 0!important;width:100%!important;aspect-ratio:1920/490;height:auto!important;min-height:0!important;max-height:none!important;border-radius:0!important;background:#f1f3e8}
+.sugar-uat-layout .ref32-context{left:auto!important;right:0!important;width:51.020408%!important;height:100%!important;object-fit:contain!important}
+.sugar-uat-layout .ref32-packs{left:48.979592%;width:51.020408%}
+.sugar-uat-layout .ref32-shade{z-index:1;background:linear-gradient(90deg,#f1f3e8 0%,#f1f3e8 48.9%,#f1f3e800 64%)}
+.sugar-uat-layout .ref32-copy{left:0;top:54%;width:100%;transform:translateY(-50%);text-align:center}
+.sugar-uat-layout .ref32-copy nav{justify-content:center;gap:14px;margin:0 0 31px;font-size:15px;line-height:18px}
+.sugar-uat-layout .ref32-copy h1{font-size:45px!important;line-height:54px!important;letter-spacing:normal;margin:0!important}
+.sugar-uat-layout .ref32-kicker,.sugar-uat-layout .ref32-description{display:none}
+
+/* Self-contained placement so the UAT-sized header does not depend on an older cached layout. */
+main .page-banner.sugar-uat-layout{position:relative!important;padding:0!important;overflow:hidden!important;display:block}
+.sugar-uat-layout:before,.sugar-uat-layout:after{display:none!important}
+.sugar-uat-layout .ref32-context{position:absolute!important;top:0!important;bottom:0!important;display:block!important;max-width:none!important;filter:none!important;transform:none!important}
+.sugar-uat-layout .ref32-packs{position:absolute;top:0;bottom:0;right:0;z-index:2;pointer-events:none}
+.sugar-uat-layout .ref32-pack{position:absolute!important;max-width:none!important;width:auto!important;object-fit:contain!important;transform:translateX(-50%) rotate(var(--pack-angle))!important;filter:drop-shadow(2px 5px 4px #17351c40)!important}
+.sugar-uat-layout .ref32-shade{position:absolute;inset:0}
+.sugar-uat-layout .ref32-copy{position:absolute;z-index:3;color:#1B8F45}
+.sugar-uat-layout .ref32-copy nav{display:flex;align-items:center;font-family:SF-Pro,Arial,sans-serif}
+.sugar-uat-layout .ref32-copy a{color:inherit;text-decoration:none}
+.sugar-uat-layout .ref32-copy h1{font-family:SF-Pro-Bold,SF-Pro,Arial,sans-serif!important;font-weight:700!important;color:inherit!important;text-shadow:none!important}
