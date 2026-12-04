@@ -1,0 +1,21 @@
+/* Desktop UAT mega menus, shared by all representative preview pages. */
+@media(min-width:992px){
+.navbar-elixir{overflow:visible!important}
+#primaryNavbarCollapse .nav-item.dropdown{position:static}
+#primaryNavbarCollapse .nav-item>.mega-menu{position:fixed!important;top:var(--preview-menu-top,118px)!important;left:var(--preview-menu-left,16px)!important;right:auto!important;margin:0!important;transform:none!important;translate:none!important;scale:none!important;z-index:10020;max-width:calc(100vw - 32px)!important;max-height:var(--preview-menu-height,calc(100vh - 140px))!important;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#primaryNavbarCollapse .nav-item>.mega-menu.show{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+#primaryNavbarCollapse .nav-item>.mega-menu:not(.show){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#primaryNavbarCollapse .nav-item>.mega-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+#primaryNavbarCollapse .nav-item>.mega-menu .collapse:not(.show){display:none!important}
+#primaryNavbarCollapse .nav-item>.mega-menu .collapse.show{display:block!important;height:auto!important;visibility:visible!important}
+#primaryNavbarCollapse .nav-item>.mega-menu .collapsed-arrow{font-size:0!important;min-width:24px;min-height:24px;cursor:pointer}
+#primaryNavbarCollapse .nav-item>.mega-menu .collapsed-arrow::after{font-size:12px}
+#primaryNavbarCollapse a:focus-visible{outline:2px solid #1B8F45;outline-offset:3px;border-radius:3px}
+#primaryNavbarCollapse .nav-item.preview-menu-open>.nav-link{color:#1B8F45}
+}
+#primaryNavbarCollapse .mega-menu button[data-bs-toggle="collapse"]{border:0;background:none;color:inherit;font:inherit;padding:0;display:inline-flex;align-items:center;gap:7px;text-align:left;cursor:pointer;line-height:1.45}
+#primaryNavbarCollapse .mega-menu button[data-bs-toggle="collapse"]::after{content:"";display:inline-block;flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 3px}
+#primaryNavbarCollapse .mega-menu button[data-bs-toggle="collapse"][aria-expanded="true"]::after{transform:rotate(225deg);margin-top:6px}
+#primaryNavbarCollapse .mega-menu .collapsed-item>button.collapsed-arrow{flex:0 0 26px;width:26px;height:26px;justify-content:center;font-size:0!important}
+#primaryNavbarCollapse .mega-menu li.has-sub>button{width:100%;justify-content:space-between}
+#primaryNavbarCollapse .mega-menu button:focus-visible{outline:2px solid #1B8F45;outline-offset:3px}
