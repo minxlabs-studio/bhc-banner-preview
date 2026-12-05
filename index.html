@@ -1255,30 +1255,7 @@ body::after{opacity:.15!important;animation:none!important}
 <div class="swiper-slide new-hero graphic-hero" data-hero="technology"><div class="hero-v30-frame"><img src="assets/technology-v37/technology-1920x1080.jpg" alt="Công nghệ BHC: DigiRetails, quản lý vận tải TMS, quản lý kho WMS và truy xuất nguồn gốc"></div></div>
 <div class="swiper-slide new-hero graphic-hero" data-hero="distribution"><div class="hero-v30-frame"><img src="assets/hero-v31/distribution-real.svg" alt="Hệ thống phân phối BHC: B2B, B2C, thương mại, xuất khẩu và E-selling"></div></div>
 
-<div class="swiper-slide" data-zanim-timeline="{}" data-swiper-autoplay="11000,0">
 
-
-
-    <div class="bg-holder product-backdrop theme-3"></div><div class="product-scene scene-foodtech story-photo"><img class="story-image" src="assets/story/03-foodtech-solutions-v2.jpg" alt="Nghiên cứu giải pháp thực phẩm và đồ uống từ sản phẩm BHC" decoding="async"></div>
-
-  <div class="container">
-    <div class="row min-vh-100 py-8" data-inertia='{"weight":1.5}'>
-      <div class="col-sm-8 col-lg-8 col-xl-7 px-lg-5 px-3 mt-8 swiper-slide-content"><div class="bhc-art-copy copy-left copy-foodtech"><p class="eyebrow">AGRIS • CHIẾN LƯỢC 5S</p><h2>Giải pháp hôm nay.<br>Giá trị ngày mai.</h2><p>Đa dạng sản phẩm, kết nối giải pháp<br>từ nông nghiệp đến thực phẩm và đồ uống.</p><div class="product-pillars"><span>Solution</span><span>Sustainability</span><span>Smart</span><span>Service</span><span>Shape of Vietnam</span></div></div>
-        <div>
-
-
-        </div>
-
-          <div>
-            <p class="text-white desc" data-zanim-xs='{"delay":0.1}'>
-
-            </p>
-          </div>
-
-      </div>
-    </div>
-  </div>
-</div>
 
 
 
@@ -4298,7 +4275,7 @@ body::after{opacity:.15!important;animation:none!important}
 (()=> {
 const slides=[...document.querySelectorAll('#main-slider .swiper-wrapper > .swiper-slide')];
 const controls=document.createElement('div');controls.className='bhc-static-controls';
-const labels=['01 · Hệ sinh thái','02 · Technology','03 · Phân phối','04 · Chiến lược 5S'];
+const labels=['01 · Hệ sinh thái','02 · Technology','03 · Phân phối'];
 function select(i){slides.forEach((s,j)=>s.classList.toggle('is-static-active',i===j));controls.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}
 slides.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=labels[i];b.addEventListener('click',()=>select(i));controls.appendChild(b);});
 document.querySelector('#main-slider .main-slider').appendChild(controls);select(0);
