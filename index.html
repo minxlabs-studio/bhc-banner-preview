@@ -181,7 +181,7 @@ body::after{opacity:.15!important;animation:none!important}
 </style><style>.bhc-sample-links a{color:inherit}.page-banner{margin-top:0}.page-content img{max-width:100%;height:auto}.bhc-loading-intro video{object-fit:contain}</style><link href="assets/product-banners.css?v=6" rel="stylesheet"><link href="assets/cocacola-banners.css?v=11" rel="stylesheet"><link href="assets/story-banners.css?v=19" rel="stylesheet"><link rel="stylesheet" href="assets/esg-infographic.css?v=19"><link rel="stylesheet" href="assets/preview-menu.css?v=29"><link rel="stylesheet" href="assets/hero-v30.css?v=30"><style>/* UAT homepage fills the desktop viewport; preserve complete new artwork. */#main-slider .new-hero .hero-v30-frame{inset:0;border-radius:0}</style></head>
 
 
-    <body class="page-sub" dir="ltr"><div class="bhc-loading-intro" id="bhc-intro" hidden><video muted playsinline preload="auto" id="bhc-intro-video"><source src="assets/bhc-logo-intro-v24.mp4" type="video/mp4"></video><iframe id="bhc-portfolio-intro" title="Banner chờ 2 — danh mục sản phẩm BHC" hidden style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#1B8F45"></iframe><button class="bhc-intro-skip" type="button">Bỏ qua</button></div>
+    <body class="page-sub" dir="ltr"><div class="bhc-loading-intro" id="bhc-intro" hidden><iframe id="bhc-portfolio-intro" title="Banner chờ 2 — danh mục sản phẩm BHC" hidden style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#1B8F45"></iframe><button class="bhc-intro-skip" type="button">Bỏ qua</button></div>
       <div class="preloader" id="preloader">
         <div class="loader">
           <div class="line-scale">
@@ -4301,7 +4301,7 @@ body::after{opacity:.15!important;animation:none!important}
         </div>
     </div>
 
-    <div class="bhc-static-note">BHC · Bản duyệt banner desktop · Stock chỉnh sửa AI · Bối cảnh thực tế & sắc xanh CIP<span class="bhc-sample-links"> · <a href="hero-review-v30.html?v=30">3 hero mới</a> · <a href="bo-banner.html?v=12">Bộ banner</a> · <a href="index.html">Trang chủ</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="san-pham.html">Sản phẩm</a> · <a href="ben-vung.html">Bền vững</a></span><button class="bhc-replay-intro" type="button">Banner chờ 1</button><button class="bhc-replay-intro" id="bhc-replay-portfolio" type="button">Banner chờ 2</button></div><script>
+    <div class="bhc-static-note">BHC · Bản duyệt banner desktop · Stock chỉnh sửa AI · Bối cảnh thực tế & sắc xanh CIP<span class="bhc-sample-links"> · <a href="hero-review-v30.html?v=30">3 hero mới</a> · <a href="bo-banner.html?v=12">Bộ banner</a> · <a href="index.html">Trang chủ</a> · <a href="gioi-thieu.html">Giới thiệu</a> · <a href="san-pham.html">Sản phẩm</a> · <a href="ben-vung.html">Bền vững</a></span><button class="bhc-replay-intro" id="bhc-replay-portfolio" type="button">Banner chờ 2</button></div><script>
 (()=> {
 const slides=[...document.querySelectorAll('#main-slider .swiper-wrapper > .swiper-slide')];
 const controls=document.createElement('div');controls.className='bhc-static-controls';
@@ -4313,15 +4313,13 @@ document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>e.pr
 })();
 </script><script>
 (()=> {
-const overlay=document.getElementById('bhc-intro'),video=document.getElementById('bhc-intro-video'),portfolio=document.getElementById('bhc-portfolio-intro');
+const overlay=document.getElementById('bhc-intro'),portfolio=document.getElementById('bhc-portfolio-intro');
 let timeout;
-function hide(){overlay.hidden=true;document.body.classList.remove('bhc-intro-playing');video.pause();portfolio.hidden=true;portfolio.removeAttribute('src');clearTimeout(timeout);}
-function showPortfolio(){clearTimeout(timeout);video.pause();video.hidden=true;overlay.hidden=false;portfolio.hidden=false;document.body.classList.add('bhc-intro-playing');portfolio.src='banner-portfolio-animation.html?embed=1&v=31';timeout=setTimeout(hide,15000);}
-function show(){clearTimeout(timeout);portfolio.hidden=true;portfolio.removeAttribute('src');overlay.hidden=false;video.hidden=false;document.body.classList.add('bhc-intro-playing');video.currentTime=0;video.play().catch(showPortfolio);timeout=setTimeout(showPortfolio,20000);}
-video.addEventListener('ended',showPortfolio);video.addEventListener('error',showPortfolio);
+function hide(){overlay.hidden=true;document.body.classList.remove('bhc-intro-playing');portfolio.hidden=true;portfolio.removeAttribute('src');clearTimeout(timeout);}
+function showPortfolio(){clearTimeout(timeout);overlay.hidden=false;portfolio.hidden=false;document.body.classList.add('bhc-intro-playing');portfolio.src='banner-portfolio-animation.html?embed=1&v=31';timeout=setTimeout(hide,15000);}
+function show(){showPortfolio();}
 window.addEventListener('message',event=>{if(event.origin===location.origin&&event.source===portfolio.contentWindow&&event.data?.type==='bhc-portfolio-complete')hide();});
 document.querySelector('.bhc-intro-skip').addEventListener('click',hide);
-document.querySelector('.bhc-replay-intro').addEventListener('click',show);
 document.getElementById('bhc-replay-portfolio').addEventListener('click',showPortfolio);
 try{if(!sessionStorage.getItem('bhc-intro-seen-v31')){sessionStorage.setItem('bhc-intro-seen-v31','1');show();}}catch(e){show();}
 })();
