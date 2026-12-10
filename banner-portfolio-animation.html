@@ -51,5 +51,7 @@ const stage=document.getElementById('portfolio-motion');let completionTimer;
 function replay(){stage.classList.remove('is-playing');void stage.getBoundingClientRect();stage.classList.add('is-playing');clearTimeout(completionTimer);if(embedded)completionTimer=setTimeout(()=>parent.postMessage({type:'bhc-portfolio-complete'},location.origin),5500);}
 document.getElementById('replay').addEventListener('click',replay);
 const sources=[...new Set([...stage.querySelectorAll('image')].map(el=>el.getAttribute('href')))];
+/* Hiện sản phẩm ngay lập tức; preload chỉ tối ưu thêm, không được chặn animation. */
+replay();
 Promise.all(sources.map(src=>new Promise(resolve=>{const image=new Image();image.onload=resolve;image.onerror=resolve;image.src=src;}))).then(()=>requestAnimationFrame(()=>requestAnimationFrame(replay)));
 </script><script src="assets/site-v36/interactions.js?v=36"></script></body></html>
