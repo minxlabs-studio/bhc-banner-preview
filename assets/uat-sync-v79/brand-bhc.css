@@ -1,0 +1,3141 @@
+/* 2026-12-07: FONT WEB = Be Vietnam Pro (SIL Open Font License, Google Fonts; tu luu trong theme, khong goi CDN). Nguoi dung muon Averta (font thuong mai,
+   chua co giay phep) -> chon font mien phi gan giong nhat: sans hinh hoc, thiet ke cho tieng Viet (dau chuan). DINH NGHIA LAI ten "SF-Pro" va "SF-Pro-Bold"
+   (site.min.css / style.css / brand-bhc.css dung o ~96 cho) nen moi noi tu doi; cac @font-face nay dung SAU site.min.css nen thang. SF-Pro-Bold khai bao ca
+   400 va 700 (cung tep 700) de khong bi to dam gia. Tep: css/fonts/be-vietnam-pro/ (3 bo ky tu: vietnamese, latin-ext, latin; 400/500/600/700). */
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-400-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-500-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-500-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 500; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-600-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 600; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "SF-Pro"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "SF-Pro-Bold"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "SF-Pro-Bold"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "SF-Pro-Bold"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "SF-Pro-Bold"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "SF-Pro-Bold"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "SF-Pro-Bold"; font-style: normal; font-weight: 700; font-display: swap; src: url("./fonts/be-vietnam-pro/be-vietnam-pro-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/*
+  Bảng màu thương hiệu BHC (theo "Hệ thống màu quy định" của bộ nhận diện).
+
+    BHC Primary Green  #5A9E33   màu logo
+    BHC Light Green    #99CA45
+    BHC Dark Green     #1B8F45
+    BHC Gray           #6E6F72
+    BHC Gradient       #99CA45 -> #1B8F45
+
+  Bốn màu gốc đổi được trong Admin > Cấu hình > Màu sắc thương hiệu. Khi đó Layout.liquid
+  chèn thêm một thẻ <style> ngay sau file này để ghi đè bốn biến --brand-primary/-light/-dark/-gray.
+  Mọi màu còn lại (chữ xanh, nền chữ trắng, tiêu đề...) suy ra từ bốn màu này.
+
+  File nạp SAU style.css để đổi tông màu mà không sửa site.min.css.
+
+  Tương phản (chữ trên nền trắng cần >= 4.5:1): Primary #5A9E33 và Light #99CA45 CHỈ dùng cho nét,
+  viền, nền nhạt, chấm nhấn, không dùng làm màu chữ nhỏ hoặc nền có chữ trắng.
+  Chữ xanh và nền có chữ trắng dùng --brand-text (Dark Green pha thêm 20% đen).
+*/
+:root {
+  /* ---- Bốn màu gốc (mặc định theo bộ nhận diện; admin ghi đè được) ---- */
+  --brand-primary: #5a9e33;
+  --brand-light: #99ca45;
+  --brand-dark: #1b8f45;
+  --brand-gray: #6e6f72;
+
+  /* ---- Màu suy ra (giá trị dự phòng cho trình duyệt cũ, khối @supports bên dưới tính lại theo màu gốc) ---- */
+  --brand-text: #1b8f45;      /* chữ xanh trên nền trắng 5.5:1, nền nút có chữ trắng */
+  --brand-deep: #157438;      /* hover, tiêu đề phụ */
+  --brand-ink: #146b34;       /* tiêu đề, liên kết */
+  --brand-tint: #e8f3e3;      /* nền nhạt */
+  --brand-line: #cfe3d6;      /* viền nhạt */
+  --brand-gradient: linear-gradient(100deg, #99ca45 0%, #1b8f45 100%);   /* gradient chuẩn của nhận diện: dùng cho nét trang trí, KHÔNG đặt chữ trắng lên */
+  --brand-bar: linear-gradient(100deg, #167237 0%, #1b8f45 100%);         /* thanh có chữ trắng */
+
+  /* ---- Gán vào biến của theme cũ ---- */
+  --bg-main: var(--brand-text);
+  --c-main: var(--brand-text);
+  --c-main2: var(--brand-deep);
+  --bg-main2: var(--brand-primary);
+  --c-main3: var(--brand-primary);
+
+  /* Màu "primary" của bộ Bootstrap (elixir) vốn là xanh navy. */
+  --elixir-primary: var(--brand-text);
+  --elixir-primary-rgb: 22, 114, 55;
+  --elixir-blue: var(--brand-text);
+  --elixir-info: var(--brand-dark);
+  --elixir-info-rgb: 27, 143, 69;
+  --elixir-headings-color: var(--brand-ink);
+  --elixir-link-color: var(--brand-ink);
+  --elixir-btn-link-color: var(--brand-text);
+  --elixir-component-active-bg: var(--brand-text);
+  --elixir-pagination-active-bg: var(--brand-text);
+  --elixir-pagination-active-border-color: var(--brand-text);
+  --elixir-pagination-hover-bg: var(--brand-text);
+  --elixir-pagination-hover-border-color: var(--brand-text);
+  --elixir-form-check-input-checked-bg-color: var(--brand-text);
+  --elixir-form-check-input-checked-border-color: var(--brand-text);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --brand-text: var(--brand-dark);
+    --brand-deep: color-mix(in srgb, var(--brand-dark) 82%, #000);
+    --brand-ink: color-mix(in srgb, var(--brand-dark) 78%, #072613);
+    --brand-tint: color-mix(in srgb, var(--brand-primary) 14%, #fff);
+    --brand-line: color-mix(in srgb, var(--brand-primary) 30%, #fff);
+    --brand-gradient: linear-gradient(100deg, var(--brand-light) 0%, var(--brand-dark) 100%);
+    --brand-bar: linear-gradient(100deg, var(--brand-text) 0%, var(--brand-dark) 100%);
+  }
+}
+
+/* Gradient xanh dương -> xanh lá cũ (#1868b3) thành thanh xanh BHC */
+.btn-success-custom,
+.header-top,
+.footer-bottom,
+.contact-block,
+.quantri-item .title {
+  background: var(--brand-bar);
+}
+
+/* Viền / chữ xanh navy cũ */
+.page-share a {
+  border-color: var(--brand-text);
+}
+
+.box-group .box-item h5,
+.product-page-content {
+  color: var(--brand-deep);
+}
+
+.box-group .box-item {
+  border-left-color: var(--brand-line);
+}
+
+/* Nền và viền xanh dương nhạt của ô báo cáo */
+.rd-box .box-item-end {
+  border-color: var(--brand-line);
+}
+.rd-box .box-item-end-full {
+  border-color: var(--brand-line);
+  background: var(--brand-line);
+}
+
+/* Liên kết trong bảng */
+.table-custom ul li a {
+  color: var(--brand-text);
+}
+
+/* Chữ phụ: xám thương hiệu (5.0:1 trên nền trắng) */
+.text-muted {
+  color: var(--brand-gray) !important;
+}
+
+/* Menu cũ (menu-mobile.css) dùng xanh dương #174da3 khi rê chuột / đang mở */
+.navbar-default .navbar-nav .open > a,
+.navbar-default .navbar-nav > .current-menu-ancestor > a,
+.navbar-default .navbar-nav > .current-menu-ancestor > a:hover,
+.navbar-default .navbar-nav > .current-menu-parent > a,
+.navbar-default .navbar-nav > .current-menu-parent > a:hover,
+.navbar-default .navbar-nav .open .dropdown-menu > li > a:hover,
+.primary-nav > .megamenu > .dropdown-menu > li .dropdown-menu a:hover,
+.primary-nav .dropdown-menu a:hover,
+.primary-nav .dropdown-menu .open > a,
+.header-type-default .primary-nav > li > a .navicon,
+.primary-nav > li.current-menu-parent > a,
+.primary-nav > li.current-menu-parent > a:hover,
+.offcanvas-nav a:hover,
+.offcanvas-nav .dropdown-menu a:hover {
+  color: var(--brand-text);
+}
+
+/* Phần cứng màu navy #2a3855 trong site.min.css (không đi qua biến) */
+a {
+  color: var(--brand-ink);
+}
+hr {
+  color: var(--brand-ink);
+}
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--elixir-headings-color);
+}
+.btn-primary,
+.btn-primary.disabled,
+.btn-primary:disabled {
+  background-color: var(--brand-text);
+  border-color: var(--brand-text);
+}
+.btn-outline-primary {
+  color: var(--brand-text);
+  border-color: var(--brand-text);
+}
+.btn-outline-primary:hover {
+  color: #fff;
+  background-color: var(--brand-text);
+  border-color: var(--brand-text);
+}
+.form-check-input:checked,
+.form-check-input[type=checkbox]:indeterminate {
+  background-color: var(--brand-text);
+  border-color: var(--brand-text);
+}
+
+/* ===== Khối "Những con số nổi bật" (trang chủ) theo phong cách BHC =====
+   Thay thẻ khuyết góc kiểu AgriS (ảnh nền number-box-bg.png) bằng thẻ phẳng bo tròn: viền nhạt,
+   vạch gradient chuẩn của nhận diện ở đầu thẻ (nét trang trí, không có chữ trên đó), số lớn màu xanh chữ.
+   Chọn bằng .home-numbers để thắng quy tắc cũ trong style.css bất kể thứ tự nạp. */
+.home-numbers .box-number-list {
+  --bs-gutter-x: 1.25rem;
+  --bs-gutter-y: 1.25rem;
+}
+.home-numbers .box-number-list .box-number {
+  position: relative;
+  height: 100%;
+  padding: 28px 24px 24px;
+  background: #fff;
+  border: 1px solid var(--brand-line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(8, 43, 21, .04);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.home-numbers .box-number-list .box-number::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--brand-gradient);
+}
+.home-numbers .box-number-list .box-number:hover {
+  background: #fff;
+  border-color: var(--brand-primary);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(8, 43, 21, .10);
+}
+.home-numbers .box-number-list .box-number:hover * {
+  color: inherit;
+}
+.home-numbers .box-number-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--brand-line);
+}
+.home-numbers .box-number-top .ring-icon {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--brand-tint);
+  border: 0;
+}
+.home-numbers .box-number-top .ring-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  /* biểu tượng gốc màu xanh dương: xoay màu về họ xanh lá của BHC */
+  filter: hue-rotate(-70deg) saturate(1.15);
+}
+.home-numbers .number-text {
+  min-width: 0;
+}
+.home-numbers .number-text .num {
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--brand-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.home-numbers .number-text p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--brand-gray);
+}
+.home-numbers .box-number-bottom h5 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--brand-ink);
+}
+.home-numbers .box-number-bottom p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--brand-gray);
+}
+@media (max-width: 580px) {
+  .home-numbers .box-number-list .box-number {
+    padding: 22px 18px 18px;
+  }
+  .home-numbers .box-number-top .ring-icon {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+  }
+  .home-numbers .box-number-top .ring-icon img {
+    width: 30px;
+    height: 30px;
+  }
+  .home-numbers .number-text .num {
+    font-size: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-numbers .box-number-list .box-number { transition: none; }
+  .home-numbers .box-number-list .box-number:hover { transform: none; }
+}
+/* ----- Hình minh họa "đứng ngoài" thẻ số liệu -----
+   Mỗi thẻ có một hình (túi đường, đồng xu, biểu đồ, tòa nhà) nhô lên khỏi mép trên thẻ,
+   thay cho biểu tượng nét mảnh trong vòng tròn. Thẻ có hình thì không cắt phần nhô ra. */
+.home-numbers .box-number-list {
+  --bs-gutter-y: 3.25rem;
+  margin-top: 3.25rem;
+}
+.home-numbers .box-number-list .box-number:has(.num-art) {
+  overflow: visible;
+  padding-top: 26px;
+}
+.home-numbers .box-number-list .box-number:has(.num-art)::before {
+  border-radius: 16px 16px 0 0;
+}
+.home-numbers .box-number-top:has(.num-art) {
+  position: relative;
+  display: block;
+  padding-right: 96px;
+}
+.home-numbers .num-art {
+  position: absolute;
+  top: -58px;
+  right: -6px;
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px rgba(8, 43, 21, .22));
+  transition: transform .35s cubic-bezier(.2, .8, .3, 1.3);
+}
+.home-numbers .box-number:hover .num-art {
+  transform: translateY(-8px) rotate(-5deg) scale(1.05);
+}
+@media (max-width: 1199px) {
+  .home-numbers .number-text .num { font-size: 34px; }
+  .home-numbers .box-number-top:has(.num-art) { padding-right: 80px; }
+  .home-numbers .num-art { width: 88px; height: 88px; top: -50px; }
+}
+@media (max-width: 575px) {
+  .home-numbers .box-number-list { --bs-gutter-y: 3.5rem; }
+  .home-numbers .num-art { width: 96px; height: 96px; top: -54px; right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-numbers .num-art { transition: none; }
+  .home-numbers .box-number:hover .num-art { transform: none; }
+}
+/* Chỉnh sau khi xem: đơn vị (Tỷ đồng...) không bị bóp xuống nhiều dòng, số không đè lên hình. */
+.home-numbers .box-number-top:has(.num-art) {
+  padding-right: 0;
+}
+.home-numbers .box-number-top:has(.num-art) .num {
+  padding-right: 84px;
+  font-size: 34px;
+  white-space: nowrap;
+}
+.home-numbers .box-number-top:has(.num-art) .number-text p {
+  white-space: nowrap;
+}
+.home-numbers .num-art {
+  width: 92px;
+  height: 92px;
+  top: -54px;
+  right: -12px;
+}
+@media (max-width: 575px) {
+  .home-numbers .box-number-top:has(.num-art) .num { font-size: 32px; padding-right: 80px; }
+  .home-numbers .num-art { width: 92px; height: 92px; top: -52px; right: -4px; }
+}
+/* ----- Hình dáng thẻ "chiếc lá" (thay hình chữ nhật có vạch trên đầu) -----
+   Hai góc chéo bo lớn, hai góc còn lại gần vuông, giống nét lá/giọt nước trong logo BHC.
+   Bỏ vạch gradient ở đầu thẻ; hình minh họa ngồi trên một vầng sáng tròn nhô ra ở góc trên bên phải. */
+.home-numbers .box-number-list .box-number,
+.home-numbers .box-number-list .box-number:has(.num-art) {
+  border-radius: 44px 10px 44px 10px;
+  border: 1px solid var(--brand-line);
+  background: linear-gradient(155deg, #fff 52%, var(--brand-tint) 100%);
+  overflow: visible;
+  padding: 28px 28px 24px 30px;
+}
+.home-numbers .box-number-list .box-number::before,
+.home-numbers .box-number-list .box-number:has(.num-art)::before {
+  content: none;
+}
+/* vầng sáng tròn dưới hình minh họa */
+.home-numbers .box-number-list .box-number:has(.num-art)::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  right: -22px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fff 0, var(--brand-tint) 55%, rgba(153, 202, 69, .0) 72%);
+  z-index: 0;
+  pointer-events: none;
+}
+.home-numbers .box-number-top,
+.home-numbers .box-number-bottom {
+  position: relative;
+  z-index: 1;
+}
+.home-numbers .num-art {
+  z-index: 2;
+}
+.home-numbers .box-number-list .box-number:hover {
+  border-color: var(--brand-primary);
+  background: linear-gradient(155deg, #fff 40%, var(--brand-tint) 100%);
+}
+@media (max-width: 575px) {
+  .home-numbers .box-number-list .box-number,
+  .home-numbers .box-number-list .box-number:has(.num-art) {
+    border-radius: 36px 10px 36px 10px;
+    padding: 24px 22px 20px 24px;
+  }
+}
+/* Khoảng cách giữa các thẻ (bộ lưới của theme dùng biến riêng nên đặt trực tiếp) */
+.home-numbers .box-number-list {
+  margin-left: -12px;
+  margin-right: -12px;
+}
+.home-numbers .box-number-list > [class*="col-"] {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+@media (max-width: 575px) {
+  /* halo không tràn ra ngoài mép màn hình điện thoại */
+  .home-numbers .box-number-list .box-number:has(.num-art)::after { right: -6px; }
+}
+
+/* Khoi "Lien he voi chung toi" nam ngay tren thanh ban quyen o chan trang: dung cung mot dai mau ngang (90deg) cho ca hai
+   de hai khoi noi lien nhau, khong hien vach chuyen mau (gradient 100deg lam hai khoi lech tong mau khi khoi cao tren dien thoai). */
+footer.footer .contact-block-footer,
+footer.footer .contact-block-footer + .widget-container .footer-bottom {
+  background: linear-gradient(90deg, var(--brand-text, #1b6a34) 0%, var(--brand-dark, #1B8F45) 100%);
+}
+footer.footer .contact-block-footer { padding-bottom: 1.5rem !important; }
+/* Cac o cuoi trang chu xep cap doi: hai o luon bang nhau (chia deu chieu ngang, cung chieu cao), anh phu kin o. */
+@media (min-width: 992px) {
+  #banner-side > .d-lg-flex { height: clamp(220px, 21vw, 340px); }
+  #banner-side > .d-lg-flex > .banner-side { flex: 1 1 0; min-width: 0; height: 100%; }
+  #banner-side > .d-lg-flex > .banner-side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+
+/* ===== Lưới thẻ tự cân bằng (.bhc-balance) =====
+   Không đặt cứng col-lg-3: số cột do js/balance-grid.js chọn theo số thẻ đang hiện, nên gỡ/ẩn một thẻ thì các thẻ còn lại dàn đều,
+   không để ô trống. Hàng cuối thiếu thẻ được căn giữa. Khoảng cách dùng gap (không dùng gutter Bootstrap): --gx giữa các cột, --gy giữa các hàng.
+   Khối có hình minh họa nhô lên khỏi thẻ (.home-numbers) cần --gy lớn hơn phần nhô ra để hình không đè lên hàng trên.
+   Chưa chạy JS thì dùng số cột mặc định bên dưới (1 / 2 / 3 / 4 cột). */
+.bhc-balance { --cols: 1; --gx: 20px; --gy: 24px; display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--gx); row-gap: var(--gy); margin: 0; }
+.bhc-balance > .bhc-balance-item {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols));
+  max-width: calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols));
+  margin: 0; padding: 0; min-width: 0;
+}
+@media (min-width: 576px) { .bhc-balance { --cols: 2; } }
+@media (min-width: 992px) { .bhc-balance { --cols: 3; } }
+@media (min-width: 1200px) { .bhc-balance { --cols: 4; } }
+.home-numbers .bhc-balance { --gx: 22px; --gy: 4.5rem; }
+/* Trang "Những con số nổi bật": dùng chung kiểu thẻ với khối số liệu ở trang chủ (.home-numbers), nên chỉ thêm khoảng cách giữa các cụm. */
+.numbers-page .page-title-icon { margin-top: 2.25rem; }
+.numbers-page .box-number-list { margin-bottom: 1.5rem; }
+/* Trang Những con số nổi bật: hình minh họa nhỏ hơn một chút và chừa chỗ cho số, số dài thì thu nhỏ và được phép xuống dòng (không đè lên hình). */
+.numbers-page .num-art { width: 78px; height: 78px; top: -46px; right: -8px; }
+.numbers-page .box-number-top:has(.num-art) .num { padding-right: 62px; white-space: normal; overflow-wrap: anywhere; }
+.numbers-page .box-number-top:has(.num-art) .number-text p { white-space: normal; }
+.numbers-page .number-text .num.num-long { font-size: 26px; }
+.numbers-page .number-text .num.num-xl { font-size: 20px; line-height: 1.2; }/*
+  Bảng màu thương hiệu BHC (theo "Hệ thống màu quy định" của bộ nhận diện).
+
+    BHC Primary Green  #5A9E33   màu logo
+    BHC Light Green    #99CA45
+    BHC Dark Green     #1B8F45
+    BHC Gray           #6E6F72
+    BHC Gradient       #99CA45 -> #1B8F45
+
+  Bốn màu gốc đổi được trong Admin > Cấu hình > Màu sắc thương hiệu. Khi đó Layout.liquid
+  chèn thêm một thẻ <style> ngay sau file này để ghi đè bốn biến --brand-primary/-light/-dark/-gray.
+  Mọi màu còn lại (chữ xanh, nền chữ trắng, tiêu đề...) suy ra từ bốn màu này.
+
+  File nạp SAU style.css để đổi tông màu mà không sửa site.min.css.
+
+  Tương phản (chữ trên nền trắng cần >= 4.5:1): Primary #5A9E33 và Light #99CA45 CHỈ dùng cho nét,
+  viền, nền nhạt, chấm nhấn, không dùng làm màu chữ nhỏ hoặc nền có chữ trắng.
+  Chữ xanh và nền có chữ trắng dùng --brand-text (Dark Green pha thêm 20% đen).
+*/
+:root {
+  /* ---- Bốn màu gốc (mặc định theo bộ nhận diện; admin ghi đè được) ---- */
+  --brand-primary: #5a9e33;
+  --brand-light: #99ca45;
+  --brand-dark: #1b8f45;
+  --brand-gray: #6e6f72;
+
+  /* ---- Màu suy ra (giá trị dự phòng cho trình duyệt cũ, khối @supports bên dưới tính lại theo màu gốc) ---- */
+  --brand-text: #1b8f45;      /* chữ xanh trên nền trắng 5.5:1, nền nút có chữ trắng */
+  --brand-deep: #157438;      /* hover, tiêu đề phụ */
+  --brand-ink: #146b34;       /* tiêu đề, liên kết */
+  --brand-tint: #e8f3e3;      /* nền nhạt */
+  --brand-line: #cfe3d6;      /* viền nhạt */
+  --brand-gradient: linear-gradient(100deg, #99ca45 0%, #1b8f45 100%);   /* gradient chuẩn của nhận diện: dùng cho nét trang trí, KHÔNG đặt chữ trắng lên */
+  --brand-bar: linear-gradient(100deg, #167237 0%, #1b8f45 100%);         /* thanh có chữ trắng */
+
+  /* ---- Gán vào biến của theme cũ ---- */
+  --bg-main: var(--brand-text);
+  --c-main: var(--brand-text);
+  --c-main2: var(--brand-deep);
+  --bg-main2: var(--brand-primary);
+  --c-main3: var(--brand-primary);
+
+  /* Màu "primary" của bộ Bootstrap (elixir) vốn là xanh navy. */
+  --elixir-primary: var(--brand-text);
+  --elixir-primary-rgb: 22, 114, 55;
+  --elixir-blue: var(--brand-text);
+  --elixir-info: var(--brand-dark);
+  --elixir-info-rgb: 27, 143, 69;
+  --elixir-headings-color: var(--brand-ink);
+  --elixir-link-color: var(--brand-ink);
+  --elixir-btn-link-color: var(--brand-text);
+  --elixir-component-active-bg: var(--brand-text);
+  --elixir-pagination-active-bg: var(--brand-text);
+  --elixir-pagination-active-border-color: var(--brand-text);
+  --elixir-pagination-hover-bg: var(--brand-text);
+  --elixir-pagination-hover-border-color: var(--brand-text);
+  --elixir-form-check-input-checked-bg-color: var(--brand-text);
+  --elixir-form-check-input-checked-border-color: var(--brand-text);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --brand-text: var(--brand-dark);
+    --brand-deep: color-mix(in srgb, var(--brand-dark) 82%, #000);
+    --brand-ink: color-mix(in srgb, var(--brand-dark) 78%, #072613);
+    --brand-tint: color-mix(in srgb, var(--brand-primary) 14%, #fff);
+    --brand-line: color-mix(in srgb, var(--brand-primary) 30%, #fff);
+    --brand-gradient: linear-gradient(100deg, var(--brand-light) 0%, var(--brand-dark) 100%);
+    --brand-bar: linear-gradient(100deg, var(--brand-text) 0%, var(--brand-dark) 100%);
+  }
+}
+
+/* Gradient xanh dương -> xanh lá cũ (#1868b3) thành thanh xanh BHC */
+.btn-success-custom,
+.header-top,
+.footer-bottom,
+.contact-block,
+.quantri-item .title {
+  background: var(--brand-bar);
+}
+
+/* Viền / chữ xanh navy cũ */
+.page-share a {
+  border-color: var(--brand-text);
+}
+
+.box-group .box-item h5,
+.product-page-content {
+  color: var(--brand-deep);
+}
+
+.box-group .box-item {
+  border-left-color: var(--brand-line);
+}
+
+/* Nền và viền xanh dương nhạt của ô báo cáo */
+.rd-box .box-item-end {
+  border-color: var(--brand-line);
+}
+.rd-box .box-item-end-full {
+  border-color: var(--brand-line);
+  background: var(--brand-line);
+}
+
+/* Liên kết trong bảng */
+.table-custom ul li a {
+  color: var(--brand-text);
+}
+
+/* Chữ phụ: xám thương hiệu (5.0:1 trên nền trắng) */
+.text-muted {
+  color: var(--brand-gray) !important;
+}
+
+/* Menu cũ (menu-mobile.css) dùng xanh dương #174da3 khi rê chuột / đang mở */
+.navbar-default .navbar-nav .open > a,
+.navbar-default .navbar-nav > .current-menu-ancestor > a,
+.navbar-default .navbar-nav > .current-menu-ancestor > a:hover,
+.navbar-default .navbar-nav > .current-menu-parent > a,
+.navbar-default .navbar-nav > .current-menu-parent > a:hover,
+.navbar-default .navbar-nav .open .dropdown-menu > li > a:hover,
+.primary-nav > .megamenu > .dropdown-menu > li .dropdown-menu a:hover,
+.primary-nav .dropdown-menu a:hover,
+.primary-nav .dropdown-menu .open > a,
+.header-type-default .primary-nav > li > a .navicon,
+.primary-nav > li.current-menu-parent > a,
+.primary-nav > li.current-menu-parent > a:hover,
+.offcanvas-nav a:hover,
+.offcanvas-nav .dropdown-menu a:hover {
+  color: var(--brand-text);
+}
+
+/* Phần cứng màu navy #2a3855 trong site.min.css (không đi qua biến) */
+a {
+  color: var(--brand-ink);
+}
+hr {
+  color: var(--brand-ink);
+}
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--elixir-headings-color);
+}
+.btn-primary,
+.btn-primary.disabled,
+.btn-primary:disabled {
+  background-color: var(--brand-text);
+  border-color: var(--brand-text);
+}
+.btn-outline-primary {
+  color: var(--brand-text);
+  border-color: var(--brand-text);
+}
+.btn-outline-primary:hover {
+  color: #fff;
+  background-color: var(--brand-text);
+  border-color: var(--brand-text);
+}
+.form-check-input:checked,
+.form-check-input[type=checkbox]:indeterminate {
+  background-color: var(--brand-text);
+  border-color: var(--brand-text);
+}
+
+/* ===== Khối "Những con số nổi bật" (trang chủ) theo phong cách BHC =====
+   Thay thẻ khuyết góc kiểu AgriS (ảnh nền number-box-bg.png) bằng thẻ phẳng bo tròn: viền nhạt,
+   vạch gradient chuẩn của nhận diện ở đầu thẻ (nét trang trí, không có chữ trên đó), số lớn màu xanh chữ.
+   Chọn bằng .home-numbers để thắng quy tắc cũ trong style.css bất kể thứ tự nạp. */
+.home-numbers .box-number-list {
+  --bs-gutter-x: 1.25rem;
+  --bs-gutter-y: 1.25rem;
+}
+.home-numbers .box-number-list .box-number {
+  position: relative;
+  height: 100%;
+  padding: 28px 24px 24px;
+  background: #fff;
+  border: 1px solid var(--brand-line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(8, 43, 21, .04);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.home-numbers .box-number-list .box-number::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--brand-gradient);
+}
+.home-numbers .box-number-list .box-number:hover {
+  background: #fff;
+  border-color: var(--brand-primary);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(8, 43, 21, .10);
+}
+.home-numbers .box-number-list .box-number:hover * {
+  color: inherit;
+}
+.home-numbers .box-number-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--brand-line);
+}
+.home-numbers .box-number-top .ring-icon {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--brand-tint);
+  border: 0;
+}
+.home-numbers .box-number-top .ring-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  /* biểu tượng gốc màu xanh dương: xoay màu về họ xanh lá của BHC */
+  filter: hue-rotate(-70deg) saturate(1.15);
+}
+.home-numbers .number-text {
+  min-width: 0;
+}
+.home-numbers .number-text .num {
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--brand-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.home-numbers .number-text p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--brand-gray);
+}
+.home-numbers .box-number-bottom h5 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--brand-ink);
+}
+.home-numbers .box-number-bottom p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--brand-gray);
+}
+@media (max-width: 580px) {
+  .home-numbers .box-number-list .box-number {
+    padding: 22px 18px 18px;
+  }
+  .home-numbers .box-number-top .ring-icon {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+  }
+  .home-numbers .box-number-top .ring-icon img {
+    width: 30px;
+    height: 30px;
+  }
+  .home-numbers .number-text .num {
+    font-size: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-numbers .box-number-list .box-number { transition: none; }
+  .home-numbers .box-number-list .box-number:hover { transform: none; }
+}
+/* ----- Hình minh họa "đứng ngoài" thẻ số liệu -----
+   Mỗi thẻ có một hình (túi đường, đồng xu, biểu đồ, tòa nhà) nhô lên khỏi mép trên thẻ,
+   thay cho biểu tượng nét mảnh trong vòng tròn. Thẻ có hình thì không cắt phần nhô ra. */
+.home-numbers .box-number-list {
+  --bs-gutter-y: 3.25rem;
+  margin-top: 3.25rem;
+}
+.home-numbers .box-number-list .box-number:has(.num-art) {
+  overflow: visible;
+  padding-top: 26px;
+}
+.home-numbers .box-number-list .box-number:has(.num-art)::before {
+  border-radius: 16px 16px 0 0;
+}
+.home-numbers .box-number-top:has(.num-art) {
+  position: relative;
+  display: block;
+  padding-right: 96px;
+}
+.home-numbers .num-art {
+  position: absolute;
+  top: -58px;
+  right: -6px;
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px rgba(8, 43, 21, .22));
+  transition: transform .35s cubic-bezier(.2, .8, .3, 1.3);
+}
+.home-numbers .box-number:hover .num-art {
+  transform: translateY(-8px) rotate(-5deg) scale(1.05);
+}
+@media (max-width: 1199px) {
+  .home-numbers .number-text .num { font-size: 34px; }
+  .home-numbers .box-number-top:has(.num-art) { padding-right: 80px; }
+  .home-numbers .num-art { width: 88px; height: 88px; top: -50px; }
+}
+@media (max-width: 575px) {
+  .home-numbers .box-number-list { --bs-gutter-y: 3.5rem; }
+  .home-numbers .num-art { width: 96px; height: 96px; top: -54px; right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-numbers .num-art { transition: none; }
+  .home-numbers .box-number:hover .num-art { transform: none; }
+}
+/* ----- Thẻ số liệu phong cách hiện đại (KPI Bento Card) -----
+   Bỏ góc bo chéo "chiếc lá", bỏ nền gradient loang và bỏ icon nhô ra ngoài thẻ gây hở hàng lớn.
+   Số liệu lớn bên trái, icon thu gọn trong badge vuông bo nhẹ ở góc trên-phải, viền mảnh đồng bộ thương hiệu. */
+.home-numbers .box-number-list .box-number,
+.home-numbers .box-number-list .box-number:has(.num-art) {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 22px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--brand-line, #cfe3d6);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(8, 43, 21, .04);
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+.home-numbers .box-number-list .box-number::before,
+.home-numbers .box-number-list .box-number:has(.num-art)::before,
+.home-numbers .box-number-list .box-number:has(.num-art)::after {
+  content: none;
+}
+.home-numbers .box-number-top,
+.home-numbers .box-number-top:has(.num-art) {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brand-line, #cfe3d6) 65%, transparent);
+}
+.home-numbers .number-text {
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.home-numbers .number-text .num,
+.home-numbers .box-number-top:has(.num-art) .num {
+  padding-right: 0;
+  font-size: 36px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand-text, #167237);
+  white-space: nowrap;
+}
+.home-numbers .number-text p,
+.home-numbers .box-number-top:has(.num-art) .number-text p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--brand-gray, #6e6f72);
+  white-space: nowrap;
+}
+.home-numbers .num-art {
+  position: static;
+  order: 2;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--brand-tint, #e8f3e3);
+  border: 1px solid color-mix(in srgb, var(--brand-primary, #5a9e33) 18%, transparent);
+  object-fit: contain;
+  filter: saturate(0.92);
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+}
+.home-numbers .num-art.is-admin { padding: 4px; object-fit: cover; }
+.home-numbers .box-number-bottom {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+}
+.home-numbers .box-number-bottom h5 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--brand-ink, #082b15);
+}
+.home-numbers .box-number-bottom p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--brand-gray, #6e6f72);
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-numbers .box-number-list .box-number:hover,
+  .home-numbers .box-number-list .box-number:has(.num-art):hover {
+    transform: translateY(-3px);
+    border-color: var(--brand-primary, #5a9e33);
+    background: #fff;
+    box-shadow: 0 12px 26px rgba(8, 43, 21, .08);
+  }
+  .home-numbers .box-number:hover .num-art { transform: scale(1.06); }
+}
+@media (max-width: 575px) {
+  .home-numbers .box-number-list .box-number,
+  .home-numbers .box-number-list .box-number:has(.num-art) {
+    border-radius: 14px;
+    padding: 18px 16px 20px;
+  }
+  .home-numbers .number-text .num,
+  .home-numbers .box-number-top:has(.num-art) .num { font-size: 28px; padding-right: 0; }
+  .home-numbers .num-art { flex-basis: 38px; width: 38px; height: 38px; padding: 6px; border-radius: 10px; }
+}
+/* Khoảng cách giữa các thẻ */
+.home-numbers .box-number-list { margin-left: -10px; margin-right: -10px; }
+.home-numbers .box-number-list > [class*="col-"] { padding-left: 10px; padding-right: 10px; }
+
+/* Khoi "Lien he voi chung toi" nam ngay tren thanh ban quyen o chan trang: dung cung mot dai mau ngang (90deg) cho ca hai
+   de hai khoi noi lien nhau, khong hien vach chuyen mau (gradient 100deg lam hai khoi lech tong mau khi khoi cao tren dien thoai). */
+footer.footer .contact-block-footer,
+footer.footer .contact-block-footer + .widget-container .footer-bottom {
+  background: linear-gradient(90deg, var(--brand-text, #1b6a34) 0%, var(--brand-dark, #1B8F45) 100%);
+}
+footer.footer .contact-block-footer { padding-bottom: 1.5rem !important; }
+/* Cac o cuoi trang chu xep cap doi: hai o luon bang nhau (chia deu chieu ngang, cung chieu cao), anh phu kin o. */
+@media (min-width: 992px) {
+  #banner-side > .d-lg-flex { height: clamp(220px, 21vw, 340px); }
+  #banner-side > .d-lg-flex > .banner-side { flex: 1 1 0; min-width: 0; height: 100%; }
+  #banner-side > .d-lg-flex > .banner-side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+
+/* ===== Lưới thẻ tự cân bằng (.bhc-balance) =====
+   Không đặt cứng col-lg-3: số cột do js/balance-grid.js chọn theo số thẻ đang hiện, nên gỡ/ẩn một thẻ thì các thẻ còn lại dàn đều,
+   không để ô trống. Hàng cuối thiếu thẻ được căn giữa. Khoảng cách dùng gap (không dùng gutter Bootstrap): --gx giữa các cột, --gy giữa các hàng.
+   Khối có hình minh họa nhô lên khỏi thẻ (.home-numbers) cần --gy lớn hơn phần nhô ra để hình không đè lên hàng trên.
+   Chưa chạy JS thì dùng số cột mặc định bên dưới (1 / 2 / 3 / 4 cột). */
+.bhc-balance { --cols: 1; --gx: 20px; --gy: 24px; display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--gx); row-gap: var(--gy); margin: 0; }
+.bhc-balance > .bhc-balance-item {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols));
+  max-width: calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols));
+  margin: 0; padding: 0; min-width: 0;
+}
+@media (min-width: 576px) { .bhc-balance { --cols: 2; } }
+@media (min-width: 992px) { .bhc-balance { --cols: 3; } }
+@media (min-width: 1200px) { .bhc-balance { --cols: 4; } }
+.home-numbers .bhc-balance { --gx: 18px; --gy: 18px; }
+/* Trang "Những con số nổi bật": dùng chung kiểu thẻ với khối số liệu ở trang chủ (.home-numbers), nên chỉ thêm khoảng cách giữa các cụm. */
+.numbers-page .page-title-icon { margin-top: 2.25rem; }
+.numbers-page .box-number-list { margin-bottom: 1.5rem; }
+.numbers-page .number-text .num.num-long { font-size: 28px; }
+.numbers-page .number-text .num.num-xl { font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
+/* Vầng sáng/hình nhô ra mép thẻ không làm trang cuộn ngang (clip chỉ cắt theo chiều ngang, hình nhô lên trên vẫn hiện). */
+.home-numbers { overflow-x: clip; }
+/* Sửa tỉ lệ thẻ số liệu (2026-12-21, người dùng báo trên điện thoại/khung hẹp):
+   - Lưới tự cân bằng không dùng lề âm của bộ lưới cũ: thẻ không tràn ra mép container (bị .home-numbers cắt mất mép trái).
+   - Hàng quá rộng thì căn trái an toàn (safe center) thay vì tràn cả hai bên.
+   - Số / chữ dài (WeChoice Awards 2025, 1.300.000+, Asia's Excellent Taste Awards) được xuống dòng, không chui dưới biểu tượng. */
+.home-numbers .box-number-list.bhc-balance { margin-left: 0; margin-right: 0; }
+.bhc-balance { justify-content: safe center; }
+.home-numbers .box-number-list .box-number,
+.home-numbers .box-number-top,
+.home-numbers .box-number-top:has(.num-art) { min-width: 0; }
+.home-numbers .number-text .num,
+.home-numbers .box-number-top:has(.num-art) .num,
+.home-numbers .number-text p,
+.home-numbers .box-number-top:has(.num-art) .number-text p { white-space: normal; overflow-wrap: anywhere; }
+.home-numbers .number-text .num.num-long { font-size: 28px; }
+.home-numbers .number-text .num.num-xl { font-size: 22px; line-height: 1.2; }
+@media (max-width: 575px) {
+  .home-numbers .number-text .num.num-long { font-size: 24px; }
+  .home-numbers .number-text .num.num-xl { font-size: 20px; }
+}
+/* Ảnh minh họa đứng riêng trong nội dung trang con (ảnh do template in ra, hoặc đoạn chỉ có một ảnh ngay dưới .page-content): căn giữa, không tràn khung.
+   Không áp cho ảnh nằm trong đoạn chữ của ô soạn thảo (.field). Người dùng báo 2026-12-24 (trang Chuỗi giá trị thương mại). */
+/* 2026-12-25: van lech trai vi ".body-text-justify .page-content:not(.text-align-specific) *" (justify, manh hon) ghi de text-align.
+   Nay can giua bang khoi + le tu dong (khong phu thuoc text-align) va ap cho MOI anh dung rieng trong noi dung trang (ke ca trong o soan thao, cac khoi). */
+.page-content p.bhc-page-figure img,
+.page-content p:has(> img:only-child) > img,
+.page-content p:has(> a:only-child > img:only-child) img,
+.page-content figure > img,
+.bhc-blocks p:has(> img:only-child) > img,
+.bhc-blocks figure > img { display: block; margin-left: auto; margin-right: auto; max-width: 100%; height: auto; }
+.page-content figure, .bhc-blocks figure { margin-left: auto; margin-right: auto; }
+/* Form "Gửi yêu cầu" (ContactToUs.liquid + js/contact-request.js), 2026-12-25 */
+.contact-block .bhc-cr-open { min-width: 200px; min-height: 48px; padding: 0 32px; border-radius: 999px; font-weight: 700; color: var(--brand-text); }
+.contact-block .bhc-cr-open:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bhc-cr .modal-content { border: 0; border-radius: 20px; overflow: hidden; }
+/* 2026-12-26: <form> boc ca dau / than / chan hop thoai, nen than form khong co lai (modal-dialog-scrollable chi co con truc tiep cua .modal-content):
+   form vuot khung bi cat, lan chuot khong cuon duoc, nut Gui yeu cau bi day khuat. Form thanh cot flex, than form tu cuon ben trong, chan form luon hien. */
+.bhc-cr .bhc-cr-form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; max-height: 100%; overflow: hidden; }
+.bhc-cr .modal-header, .bhc-cr .modal-footer { flex: 0 0 auto; }
+.bhc-cr .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (max-width: 575.98px) {
+  /* Dien thoai: hop thoai phu kin man hinh (modal-fullscreen-sm-down), o nhap mot cot, hai nut chia deu ngang. */
+  .bhc-cr .modal-content { border-radius: 0; }
+  .bhc-cr .modal-header { padding: 14px 16px; }
+  .bhc-cr .modal-body { padding: 14px 16px 8px; }
+  .bhc-cr .modal-footer { padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); flex-wrap: nowrap; }
+  .bhc-cr .modal-footer > .btn { flex: 1 1 0; margin: 0; }
+  .bhc-cr-row { grid-template-columns: 1fr; }
+  .bhc-cr .bhc-cr-title { font-size: 18px; }
+}
+.bhc-cr .modal-header { border-bottom: 1px solid var(--brand-line); padding: 18px 24px; }
+.bhc-cr .bhc-cr-title { font-size: 20px; font-weight: 700; color: var(--brand-ink); margin: 0; }
+.bhc-cr .modal-body { padding: 18px 24px 8px; }
+.bhc-cr .modal-footer { border-top: 1px solid var(--brand-line); padding: 14px 24px; gap: 8px; }
+.bhc-cr-lead { margin: 0 0 14px; color: var(--brand-gray); font-size: 15px; }
+.bhc-cr-field { margin-bottom: 12px; }
+.bhc-cr-field label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 15px; color: var(--brand-ink); }
+.bhc-cr-field .form-control, .bhc-cr-field .form-select { font-size: 16px; min-height: 44px; border-radius: 10px; border-color: var(--brand-line); }
+.bhc-cr-field textarea.form-control { min-height: 120px; resize: vertical; }
+.bhc-cr-field .form-control:focus, .bhc-cr-field .form-select:focus { border-color: var(--brand-dark); box-shadow: 0 0 0 3px var(--brand-tint); }
+.bhc-cr-field [aria-invalid="true"] { border-color: #b3261e; }
+.bhc-cr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.bhc-cr-req { color: #b3261e; }
+.bhc-cr-err { margin: 4px 0 0; min-height: 0; font-size: 14px; color: #b3261e; }
+.bhc-cr-err:empty { display: none; }
+.bhc-cr-hint { margin: -6px 0 12px; font-size: 14px; color: var(--brand-gray); }
+.bhc-cr-alert { margin-bottom: 12px; padding: 10px 12px; border-radius: 10px; background: #fdecea; color: #8c1d18; font-size: 15px; }
+.bhc-cr-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.bhc-cr .bhc-cr-submit { min-height: 44px; padding: 0 24px; border-radius: 999px; background: var(--brand-text); border-color: var(--brand-text); font-weight: 700; }
+.bhc-cr .bhc-cr-submit:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+.bhc-cr .bhc-cr-submit[disabled] { opacity: .7; }
+.bhc-cr .btn-outline-secondary { min-height: 44px; border-radius: 999px; padding: 0 20px; }
+@media (max-width: 575.98px) { .bhc-cr-row { grid-template-columns: 1fr; } .bhc-cr .modal-body, .bhc-cr .modal-header, .bhc-cr .modal-footer { padding-left: 16px; padding-right: 16px; } }
+/* Chan trang (2026-12-25): widget co 4 cot col-lg-3, cot cuoi trong -> ben phai trong. An cot trong.
+   May tinh: LUOI dan trai het be ngang, khoang cach giua cac cot co dinh (khong de khoang trang lon):
+   cot anh 1 phan, cot thong tin 1,25 phan (chu tu xuong dong cho vua), cac cot sau (Lien ket nhanh...) rong theo noi dung va nam sat mep phai.
+   Admin them noi dung vao cot thu 4 thi cot do tu hien them o cuoi hang. */
+.footer .footer-top .row > [class*="col-"]:not(:has(*)) { display: none; }
+@media (min-width: 992px) {
+  .footer .footer-top > .container > .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+    column-gap: clamp(8px, 2vw, 32px);
+    align-items: start;
+  }
+  .footer .footer-top .row > [class*="col-lg-"] { width: auto; max-width: none; margin-top: 0 !important; }
+}
+
+/* ==========================================================================
+   Nền loang màu ngẫu hứng theo bảng màu BHC (khởi đầu trắng tinh -> loang vài giây -> tan về trắng tinh)
+   Dùng 2 lớp cố định (fixed) chạy chu kỳ số nguyên tố lệch pha (13s & 19s) để không tạo quy luật lặp đều
+   và xuyên suốt liền mạch từ nội dung trang tới khối "Liên hệ với chúng tôi" & Footer (không đường cắt ngang).
+   ========================================================================== */
+@keyframes bhc-bloom-a {
+  0%, 16% {
+    opacity: 0;
+    transform: translate3d(-12%, -10%, 0) scale(0.92);
+  }
+  28%, 40% {
+    opacity: 0.85;
+    transform: translate3d(14%, -4%, 0) scale(1.12);
+  }
+  52%, 68% {
+    opacity: 0;
+    transform: translate3d(20%, 10%, 0) scale(0.96);
+  }
+  80%, 90% {
+    opacity: 0.78;
+    transform: translate3d(-16%, 14%, 0) scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-12%, -10%, 0) scale(0.92);
+  }
+}
+@keyframes bhc-bloom-b {
+  0%, 26% {
+    opacity: 0;
+    transform: translate3d(16%, 16%, 0) scale(0.9);
+  }
+  42%, 56% {
+    opacity: 0.72;
+    transform: translate3d(-10%, 8%, 0) scale(1.18);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: translate3d(8%, -12%, 0) scale(0.94);
+  }
+}
+
+html,
+body {
+  background-color: #ffffff;
+}
+body {
+  position: relative;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+body::before {
+  background:
+    radial-gradient(ellipse 48% 42% at 78% 28%, rgba(153, 202, 69, 0.72) 0%, rgba(153, 202, 69, 0.28) 42%, transparent 72%),
+    radial-gradient(ellipse 46% 40% at 22% 76%, rgba(90, 158, 51, 0.64) 0%, rgba(90, 158, 51, 0.22) 44%, transparent 74%);
+  animation: bhc-bloom-a 13s ease-in-out infinite;
+}
+body::after {
+  background:
+    radial-gradient(ellipse 50% 44% at 72% 74%, rgba(27, 143, 69, 0.58) 0%, rgba(27, 143, 69, 0.20) 44%, transparent 74%),
+    radial-gradient(ellipse 42% 38% at 24% 24%, rgba(153, 202, 69, 0.55) 0%, rgba(90, 158, 51, 0.16) 46%, transparent 74%);
+  animation: bhc-bloom-b 19s ease-in-out -6s infinite;
+}
+@supports (color: color-mix(in srgb, red 50%, white)) {
+  body::before {
+    background:
+      radial-gradient(ellipse 48% 42% at 78% 28%, color-mix(in srgb, var(--brand-light, #99ca45) 76%, transparent) 0%, color-mix(in srgb, var(--brand-light, #99ca45) 30%, transparent) 42%, transparent 72%),
+      radial-gradient(ellipse 46% 40% at 22% 76%, color-mix(in srgb, var(--brand-primary, #5a9e33) 68%, transparent) 0%, color-mix(in srgb, var(--brand-primary, #5a9e33) 24%, transparent) 44%, transparent 74%);
+  }
+  body::after {
+    background:
+      radial-gradient(ellipse 50% 44% at 72% 74%, color-mix(in srgb, var(--brand-dark, #1b8f45) 62%, transparent) 0%, color-mix(in srgb, var(--brand-dark, #1b8f45) 22%, transparent) 44%, transparent 74%),
+      radial-gradient(ellipse 42% 38% at 24% 24%, color-mix(in srgb, var(--brand-light, #99ca45) 60%, transparent) 0%, color-mix(in srgb, var(--brand-primary, #5a9e33) 18%, transparent) 46%, transparent 74%);
+  }
+}
+
+/* Đưa nội dung trang lên trên lớp nền loang và cho toàn bộ các vùng nền (kể cả mọi lớp bọc trong Footer) trong suốt liền mạch */
+#wrapper {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+main.main,
+footer.footer,
+main.main > section:not(.banner-subpage):not(.bg-dark):not(.bg-primary),
+main.main .home-numbers,
+main.main .map-home,
+main.main #news-hot,
+main.main .about-page,
+main.main .numbers-page,
+section.contact-block,
+.contact-block,
+footer.footer .widget-container,
+footer.footer .footer-top,
+footer.footer .footer-main,
+footer.footer .bg-white,
+footer.footer .bg-light,
+footer.footer .contact-block,
+footer.footer .contact-block-footer,
+footer.footer .contact-block-footer + .widget-container .footer-bottom,
+footer.footer .footer-bottom {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Chữ & nút trên khối "Liên hệ với chúng tôi" và Copyright luôn đậm rõ nét trên nền trắng loang */
+section.contact-block,
+footer.footer section.contact-block,
+footer.footer .contact-block-footer,
+footer.footer .contact-block-footer h5,
+footer.footer .contact-block-footer h5.text-white,
+footer.footer .contact-block-footer .text-white,
+.contact-block h1,
+.contact-block h2,
+.contact-block h3,
+.contact-block h4,
+.contact-block h5,
+.contact-block h5.text-white,
+.contact-block .text-white,
+.contact-block p,
+.contact-block span {
+  color: var(--brand-ink, #082b15) !important;
+}
+.contact-block .bhc-cr-open,
+.contact-block .btn,
+footer.footer .contact-block-footer .bhc-cr-open {
+  background: var(--brand-ink, #082b15) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 22px rgba(8, 43, 21, 0.18);
+}
+.contact-block .bhc-cr-open:hover,
+.contact-block .btn:hover,
+footer.footer .contact-block-footer .bhc-cr-open:hover {
+  background: var(--brand-text, #167237) !important;
+  color: #ffffff !important;
+}
+footer.footer .contact-block-footer + .widget-container .footer-bottom,
+footer.footer .footer-bottom {
+  border-top: 0 !important;
+  color: var(--brand-ink, #082b15) !important;
+}
+footer.footer .footer-bottom *,
+footer.footer .contact-block-footer + .widget-container .footer-bottom * {
+  color: var(--brand-ink, #082b15) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; opacity: 0; }
+}
+
+/* ==========================================================================
+   Phong cách thiết kế Coca-Cola áp dụng cho hệ màu BHC
+   - Header nổi bo góc mềm (floating glass navbar)
+   - Tiêu đề mục cỡ lớn, thoáng (editorial display headings)
+   - Thẻ ảnh bo góc lớn 24px tràn viền + phủ tối đáy ảnh chữ trắng
+   - Nút bấm pill tương phản cao & Footer tối giản
+   ========================================================================== */
+
+/* 1. Header nổi bo góc mềm & kính mờ */
+#header .navbar-elixir {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(8, 43, 21, 0.07);
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 8px 28px rgba(8, 43, 21, 0.05);
+}
+#header .navbar-elixir .nav-link,
+#header .navbar-elixir .navbar-nav > li > a,
+#header .navbar-elixir .navbar-nav > .nav-item > .nav-link,
+#header .navbar-elixir .navbar-toggler,
+#header .navbar-elixir .header-search,
+#header .navbar-elixir .btn-search {
+  color: var(--brand-ink, #082b15) !important;
+}
+#header .navbar-elixir .nav-link:hover,
+#header .navbar-elixir .navbar-nav > li > a:hover,
+#header .navbar-elixir .navbar-nav > .nav-item > .nav-link:hover,
+#header .navbar-elixir .nav-link.active {
+  color: var(--brand-text, #167237) !important;
+}
+@media (max-width: 991.98px) {
+  #header .navbar-elixir { border-radius: 0 0 16px 16px; }
+}
+
+/* 2. Tiêu đề mục lớn, thoáng (Editorial Typography) */
+main.main .title-main h3,
+main.main .bhc-pintro h2 {
+  font-size: clamp(28px, 3.1vw, 44px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--brand-ink, #082b15);
+}
+main.main #news-hot .title-main-news h3 { color: #ffffff; }
+
+/* 3. Thẻ Danh mục sản phẩm trang chủ: bo góc 24px tràn ảnh + chữ trắng nổi ở đáy ảnh */
+main.main .card.card-product {
+  position: relative;
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #082b15;
+  box-shadow: 0 12px 32px rgba(8, 43, 21, 0.09);
+  transition: transform 320ms cubic-bezier(.2, .8, .2, 1), box-shadow 320ms ease;
+}
+main.main .card.card-product .dummy.dummy-square {
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+main.main .card.card-product .dummy img {
+  transition: transform 520ms cubic-bezier(.2, .8, .2, 1);
+}
+main.main .card.card-product .card-body {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: 44px 22px 20px;
+  background: linear-gradient(180deg, rgba(8, 43, 21, 0) 0%, rgba(8, 43, 21, 0.68) 58%, rgba(8, 43, 21, 0.88) 100%);
+  pointer-events: none;
+}
+main.main .card.card-product .card-body a {
+  pointer-events: auto;
+  text-decoration: none;
+}
+main.main .card.card-product .card-body h5 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  main.main .card.card-product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 44px rgba(8, 43, 21, 0.16);
+  }
+  main.main .card.card-product:hover .dummy img {
+    transform: scale(1.06);
+  }
+}
+
+/* 4. Banner Quy mô & Công nghệ + Banner đôi cuối trang: bo góc lớn 24px */
+main.main .banner-main .banner-box,
+main.main #banner-side .banner-side {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(8, 43, 21, 0.08);
+  transition: transform 320ms cubic-bezier(.2, .8, .2, 1), box-shadow 320ms ease;
+}
+main.main #banner-side {
+  padding: 24px 0 !important;
+}
+main.main #banner-side .banner-side {
+  height: auto !important;
+}
+main.main #banner-side .banner-side img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: contain !important;
+}
+main.main #banner-side .container > .d-lg-flex { gap: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  main.main .banner-main .banner-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 42px rgba(8, 43, 21, 0.14);
+  }
+}
+
+/* 5. Thẻ Tin tức nổi bật (#news-hot) kiểu Coca-Cola: nền sáng trong suốt, ảnh bo góc 24px có tag nổi,
+   pill ngày đăng & tiêu đề đậm đặt tự do dưới ảnh (không đóng khung hộp) */
+#news-hot {
+  background: transparent;
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+#news-hot > .bg-holder { display: none; }
+#news-hot .title-main-news h3,
+main.main #news-hot .title-main-news h3 {
+  color: var(--brand-ink, #082b15) !important;
+}
+#news-hot .news-view-more-m { color: var(--brand-text, #167237); }
+#news-hot .news-slider { padding-top: 18px; padding-bottom: 12px; }
+#news-hot .card.card-news, :is(.news-related .card, .card.bhc-news-card).card-news {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 300ms cubic-bezier(.2, .8, .2, 1);
+}
+#news-hot .card.card-news .dummy, :is(.news-related .card, .card.bhc-news-card).card-news .dummy {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding-top: 0 !important;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f3f7f4;
+  box-shadow: 0 12px 30px rgba(8, 43, 21, 0.08);
+  transition: box-shadow 300ms ease, transform 300ms cubic-bezier(.2, .8, .2, 1);
+}
+#news-hot .card.card-news .dummy::before, :is(.news-related .card, .card.bhc-news-card).card-news .dummy::before {
+  display: none !important;
+  content: none !important;
+  padding-top: 0 !important;
+}
+#news-hot .card.card-news .dummy::after, :is(.news-related .card, .card.bhc-news-card).card-news .dummy::after {
+  content: "Tin tức";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--brand-ink, #082b15);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+#news-hot .card.card-news .dummy a.img, :is(.news-related .card, .card.bhc-news-card).card-news .dummy a.img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#news-hot .card.card-news .dummy img, :is(.news-related .card, .card.bhc-news-card).card-news .dummy img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+}
+#news-hot .card.card-news:hover .dummy img, :is(.news-related .card, .card.bhc-news-card).card-news:hover .dummy img {
+  transform: none;
+}
+/* Nhịp điệu so le cao-thấp nhẹ trên desktop mà vẫn giữ nguyên tỷ lệ ảnh ngang 3:2 */
+@media (min-width: 992px) {
+  #news-hot .swiper-slide:nth-child(even) .card.card-news {
+    margin-top: -12px;
+  }
+}
+#news-hot .card.card-news .card-body, :is(.news-related .card, .card.bhc-news-card).card-news .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 4px 4px;
+  background: transparent;
+}
+#news-hot .card.card-news .card-body > .d-flex, :is(.news-related .card, .card.bhc-news-card).card-news .card-body > .d-flex {
+  order: -1;
+  margin-bottom: 2px;
+}
+#news-hot .card.card-news .card-date, :is(.news-related .card, .card.bhc-news-card).card-news .card-date {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(8, 43, 21, 0.1);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-ink, #082b15) !important;
+  box-shadow: 0 2px 6px rgba(8, 43, 21, 0.04);
+}
+#news-hot .card.card-news .brand-icon, :is(.news-related .card, .card.bhc-news-card).card-news .brand-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  border: 1px solid rgba(8, 43, 21, 0.12);
+  color: var(--brand-ink, #082b15);
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+#news-hot .card.card-news h5, :is(.news-related .card, .card.bhc-news-card).card-news h5 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--brand-ink, #082b15);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#news-hot .card.card-news .news-desc, :is(.news-related .card, .card.bhc-news-card).card-news .news-desc {
+  display: none;
+}
+#news-hot .swiper-nav .swiper-button-prev,
+#news-hot .swiper-nav .swiper-button-next {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(8, 43, 21, 0.12) !important;
+  box-shadow: 0 8px 22px rgba(8, 43, 21, 0.12);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+#news-hot .swiper-nav .swiper-button-prev::before,
+#news-hot .swiper-nav .swiper-button-next::before,
+#news-hot .swiper-nav .swiper-button-prev::after,
+#news-hot .swiper-nav .swiper-button-next::after {
+  content: none !important;
+  display: none !important;
+}
+#news-hot .swiper-nav svg { display: block; width: 20px; height: auto; margin: 0; }
+#news-hot .swiper-nav svg path { fill: var(--brand-ink, #082b15) !important; transition: fill 200ms ease; }
+#news-hot .swiper-pagination {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px auto 0 !important;
+  transform: none !important;
+}
+#news-hot .swiper-pagination .swiper-pagination-bullet {
+  width: 9px;
+  height: 9px;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px;
+  background: rgba(8, 43, 21, 0.22) !important;
+  opacity: 1 !important;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+#news-hot .swiper-pagination .swiper-pagination-bullet-active {
+  width: 24px;
+  background: var(--brand-ink, #082b15) !important;
+}
+@media (max-width: 991.98px) {
+  #news-hot .news-content-slider {
+    display: flex;
+    flex-direction: column;
+  }
+  #news-hot .swiper-nav {
+    position: static !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 14px;
+    transform: none !important;
+  }
+  #news-hot .swiper-nav .swiper-button-prev,
+  #news-hot .swiper-nav .swiper-button-next {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    width: 42px;
+    height: 42px;
+    transform: none !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  #news-hot .swiper-nav .swiper-button-prev:hover,
+  #news-hot .swiper-nav .swiper-button-next:hover {
+    background: var(--brand-text, #167237) !important;
+    border-color: var(--brand-text, #167237) !important;
+    transform: scale(1.06);
+    box-shadow: 0 12px 26px rgba(8, 43, 21, 0.2);
+  }
+  #news-hot .swiper-nav .swiper-button-prev:hover svg path,
+  #news-hot .swiper-nav .swiper-button-next:hover svg path {
+    fill: #ffffff !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  #news-hot .card.card-news:hover .dummy, :is(.news-related .card, .card.bhc-news-card).card-news:hover .dummy {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 42px rgba(8, 43, 21, 0.15);
+  }
+  #news-hot .card.card-news:hover .dummy img, :is(.news-related .card, .card.bhc-news-card).card-news:hover .dummy img { transform: scale(1.05); }
+  #news-hot .card.card-news:hover .brand-icon, :is(.news-related .card, .card.bhc-news-card).card-news:hover .brand-icon {
+    background: var(--brand-ink, #082b15);
+    border-color: var(--brand-ink, #082b15);
+    color: #ffffff;
+    transform: translateX(2px);
+  }
+  #news-hot .card.card-news:hover h5, :is(.news-related .card, .card.bhc-news-card).card-news:hover h5 { color: var(--brand-text, #167237); }
+}
+
+.home-numbers .box-number-list .box-number,
+.home-numbers .box-number-list .box-number:has(.num-art),
+.bhc-pcard,
+.bhc-pinfo-card {
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: rgba(8, 43, 21, 0.08);
+  box-shadow: 0 8px 26px rgba(8, 43, 21, 0.05);
+}
+.bhc-pinfo {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 6. Nút bấm dạng viên thuốc (Pill) tương phản cao */
+.btn.rounded-pill,
+.btn-sbt {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: filter 180ms ease, background-color 180ms ease;
+}
+/* 2026-12-26: nut PHANG - khong bong, khong vien sang (nguoi dung yeu cau). Ghi de .btn-sbt { box-shadow: ... } cua style.css. */
+.btn-sbt, .btn-sbt:hover, .btn-sbt:focus, .btn-sbt:active { box-shadow: none !important; }
+.btn-sbt { border-color: transparent !important; }
+@media (hover: hover) and (pointer: fine) {
+  .btn.rounded-pill:hover,
+  .btn-sbt:hover {
+    transform: none;
+    box-shadow: none;
+    filter: brightness(0.92);
+  }
+}
+.btn-sbt:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand-dark, #1b8f45) 55%, transparent); outline-offset: 3px; }
+
+/* 7. Footer tối giản thoáng mắt kiểu Coca-Cola */
+footer.footer .footer-top h5,
+footer.footer .footer-top h6,
+footer.footer .footer-top .footer-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brand-gray, #6e6f72);
+  margin-bottom: 14px;
+}
+footer.footer .footer-top a {
+  color: var(--brand-ink, #082b15);
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+footer.footer .footer-top a:hover { color: var(--brand-text, #167237); }
+
+@media (prefers-reduced-motion: reduce) {
+  main.main .card.card-product,
+  main.main .card.card-product .dummy img,
+  main.main .banner-main .banner-box,
+  #news-hot .card.card-news, :is(.news-related .card, .card.bhc-news-card).card-news,
+  #news-hot .card.card-news .dummy img, :is(.news-related .card, .card.bhc-news-card).card-news .dummy img,
+  .btn.rounded-pill,
+  .btn-sbt { transition: none; transform: none; }
+}
+
+/* ==========================================================================
+   Khối Sản phẩm & Dịch vụ trang chủ: 3 hàng ngang full-width
+   - Hàng 1 (Sản phẩm): 3 dòng marquee chạy ngược chiều nhau kiểu Coca-Cola
+   - Hàng 2 & 3: thẻ full ngang riêng
+   ========================================================================== */
+.bhc-sp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.bhc-sp-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.bhc-sp-row-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brand-ink, #082b15);
+  text-decoration: none;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(8, 43, 21, 0.08);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.bhc-sp-row-title:hover {
+  background: var(--brand-ink, #082b15);
+  color: #ffffff;
+}
+
+/* Marquee 3 dòng ngược chiều kiểu Coca-Cola */
+@keyframes bhc-mq-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes bhc-mq-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.bhc-pmq {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px 0 48px;
+  overflow: hidden;
+}
+.bhc-pmq-row {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+.bhc-pmq-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3vw, 44px);
+  width: max-content;
+  will-change: transform;
+}
+.bhc-pmq-row.is-left .bhc-pmq-track { animation: bhc-mq-left 115s linear infinite; }
+.bhc-pmq-row.is-right .bhc-pmq-track { animation: bhc-mq-right 128s linear infinite; }
+.bhc-pmq-row.is-left-slow .bhc-pmq-track { animation: bhc-mq-left 140s linear infinite; }
+.bhc-pmq-row:hover .bhc-pmq-track,
+.bhc-pmq-row:focus-within .bhc-pmq-track {
+  animation-play-state: paused;
+}
+
+.bhc-pmq-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 28px);
+  text-decoration: none;
+  flex: 0 0 auto;
+  padding: 6px 4px;
+}
+.bhc-pmq-name {
+  display: inline-block;
+  font-size: clamp(32px, 3.6vw, 54px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: rgba(8, 43, 21, 0.26);
+  white-space: nowrap;
+  transition: color 240ms ease, transform 240ms ease;
+}
+.bhc-pmq-thumb {
+  position: relative;
+  flex: 0 0 144px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 144px;
+  height: 144px;
+  padding: 0;
+  overflow: visible;
+  clip-path: circle(72px at 50% 50%);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transition: clip-path 260ms cubic-bezier(.2, .8, .2, 1);
+}
+.bhc-pmq-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: #e6e7e9;
+  transition: transform 280ms cubic-bezier(.2, .8, .2, 1), border-radius 280ms ease, background-color 240ms ease;
+}
+.bhc-pmq-thumb img {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  max-width: 108px;
+  height: 176px;
+  object-fit: contain;
+  object-position: 50% 50%;
+  transform: translateY(18px);
+  transition: transform 280ms cubic-bezier(.2, .8, .2, 1), filter 280ms ease;
+}
+.bhc-pmq-cta {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  transform: translate(-50%, -40%) scale(0.92);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--brand-ink, #082b15);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(8, 43, 21, 0.28);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bhc-pmq-item:hover,
+  .bhc-pmq-item:focus-visible { z-index: 6; }
+  .bhc-pmq-item:hover .bhc-pmq-name,
+  .bhc-pmq-item:focus-visible .bhc-pmq-name {
+    color: var(--brand-ink, #082b15);
+  }
+  .bhc-pmq-item:hover .bhc-pmq-thumb,
+  .bhc-pmq-item:focus-visible .bhc-pmq-thumb {
+    clip-path: inset(-72px -72px -72px -72px);
+  }
+  .bhc-pmq-item:hover .bhc-pmq-thumb::before,
+  .bhc-pmq-item:focus-visible .bhc-pmq-thumb::before {
+    border-radius: 22px;
+    background: rgba(214, 236, 206, 0.96);
+    transform: scale(1.26) rotate(-6deg);
+  }
+  .bhc-pmq-item:hover .bhc-pmq-thumb img,
+  .bhc-pmq-item:focus-visible .bhc-pmq-thumb img {
+    transform: translateY(-2px) scale(1.26);
+    filter: drop-shadow(0 12px 18px rgba(8, 43, 21, 0.24));
+  }
+  .bhc-pmq-item:hover .bhc-pmq-cta,
+  .bhc-pmq-item:focus-visible .bhc-pmq-cta {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+/* 2 hàng còn lại (Thương mại hàng hóa / Dịch vụ): full ngang riêng, giữ đúng tỷ lệ ảnh gốc (không crop) */
+main.main .card.card-product.card-product-full .dummy {
+  position: relative;
+  height: auto;
+  padding-top: 0 !important;
+}
+main.main .card.card-product.card-product-full .dummy::before {
+  display: none !important;
+  content: none !important;
+  padding-top: 0 !important;
+}
+main.main .card.card-product.card-product-full .dummy a.img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+main.main .card.card-product.card-product-full .dummy img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 767.98px) {
+  .bhc-pmq { gap: 18px; padding: 14px 0 18px; }
+  .bhc-pmq-name { font-size: 22px; }
+  .bhc-pmq-thumb { width: 102px; height: 102px; padding: 14px 12px 0; }
+  .bhc-pmq-thumb img { height: 124px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhc-pmq-track { animation: none !important; }
+  .bhc-pmq-row { overflow-x: auto; }
+}
+
+/* ==========================================================================
+   Khung AI Chatbox (.chat-window & .chat-trigger):
+   Đảm bảo luôn nằm trên Header (không bị thanh menu che) và tự giới hạn chiều cao
+   theo màn hình (100dvh) để không bao giờ bị cắt mất phần đầu trên Laptop/Mobile.
+   ========================================================================== */
+#chatbot-trigger.chat-trigger,
+#chatbot-window.chat-window {
+  z-index: 1045;
+}
+#chatbot-trigger.chat-trigger {
+  bottom: 24px;
+  right: 18px;
+  overflow: visible;
+}
+@keyframes bhc-chat-pulse {
+  0% { transform: scale(0.95); opacity: 0.72; }
+  70% { transform: scale(1.48); opacity: 0; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+@keyframes bhc-chat-bob {
+  0%, 72%, 100% { transform: translateY(0) scale(1); }
+  78% { transform: translateY(-5px) scale(1.06); }
+  84% { transform: translateY(0) scale(1); }
+  90% { transform: translateY(-3px) scale(1.03); }
+}
+#chatbot-trigger.chat-trigger::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: rgba(27, 143, 69, 0.36);
+  pointer-events: none;
+  z-index: -1;
+  animation: bhc-chat-pulse 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+#chatbot-trigger.chat-trigger #bot-img {
+  animation: bhc-chat-bob 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 6px 14px rgba(8, 43, 21, 0.22));
+}
+#chatbot-trigger.chat-trigger.is-dragging::before,
+#chatbot-trigger.chat-trigger.is-dragging #bot-img,
+#chatbot-trigger.chat-trigger:hover::before {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  #chatbot-trigger.chat-trigger::before,
+  #chatbot-trigger.chat-trigger #bot-img { animation: none !important; }
+}
+#chatbot-window.chat-window {
+  right: 18px;
+  bottom: 102px;
+  width: min(360px, calc(100vw - 24px));
+  height: min(520px, calc(100vh - 120px));
+  height: min(520px, calc(100dvh - 120px));
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
+  border-radius: 18px;
+}
+@media (max-width: 767.98px) {
+  #chatbot-trigger.chat-trigger {
+    bottom: 68px;
+    right: 14px;
+  }
+  #chatbot-window.chat-window {
+    right: 12px;
+    bottom: 136px;
+    width: calc(100vw - 24px);
+    height: min(500px, calc(100vh - 154px));
+    height: min(500px, calc(100dvh - 154px));
+    max-height: calc(100vh - 154px);
+    max-height: calc(100dvh - 154px);
+  }
+}
+
+/* ==========================================================================
+   Hiệu ứng icon rơi theo dịp lễ lớn (seasonal-effects.js)
+   ========================================================================== */
+@keyframes bhc-fest-fall {
+  0% { transform: translate3d(0, -12vh, 0); opacity: 0; }
+  8% { opacity: var(--bhc-alpha, 0.85); }
+  90% { opacity: var(--bhc-alpha, 0.85); }
+  100% { transform: translate3d(var(--bhc-drift, 30px), 112vh, 0); opacity: 0; }
+}
+@keyframes bhc-fest-flutter {
+  0% { transform: translate3d(calc(var(--bhc-sway, 16px) * -1), 0, 0) rotate3d(1, 0.6, 0.2, 0deg) rotate(-18deg); }
+  50% { transform: translate3d(var(--bhc-sway, 16px), 0, 0) rotate3d(0.6, 1, 0.3, 180deg) rotate(24deg); }
+  100% { transform: translate3d(calc(var(--bhc-sway, 16px) * -1), 0, 0) rotate3d(1, 0.6, 0.2, 360deg) rotate(-18deg); }
+}
+@keyframes bhc-fest-spin {
+  0% { transform: translate3d(calc(var(--bhc-sway, 14px) * -1), 0, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--bhc-sway, 14px), 0, 0) rotate(180deg); }
+  100% { transform: translate3d(calc(var(--bhc-sway, 14px) * -1), 0, 0) rotate(360deg); }
+}
+@keyframes bhc-fest-pendulum {
+  0%, 100% { transform: translate3d(calc(var(--bhc-sway, 14px) * -1), 0, 0) rotate(-12deg); }
+  50% { transform: translate3d(var(--bhc-sway, 14px), 0, 0) rotate(12deg); }
+}
+.bhc-fest-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1035;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 600px;
+}
+.bhc-fest-flake {
+  position: absolute;
+  top: -48px;
+  display: block;
+  will-change: transform, opacity;
+  animation: bhc-fest-fall 11s linear infinite;
+}
+.bhc-fest-flake.is-depth-0 { filter: blur(0.45px); }
+.bhc-fest-flake.is-depth-2 { filter: drop-shadow(0 4px 8px rgba(8, 43, 21, 0.18)); }
+.bhc-fest-inner {
+  display: block;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+.bhc-fest-inner.is-flutter { animation: bhc-fest-flutter 3.8s ease-in-out infinite; }
+.bhc-fest-inner.is-spin { animation: bhc-fest-spin 5.5s linear infinite; }
+.bhc-fest-inner.is-pendulum { animation: bhc-fest-pendulum 3.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .bhc-fest-layer { display: none !important; }
+}
+
+/* Form Gửi yêu cầu trên trang Liên hệ (Content-LienHePage.liquid, js/contact-inline.js), thay 3 thẻ phòng ban (2026-12-25) */
+.bhc-cri { margin: 40px auto 24px; max-width: 920px; padding: clamp(20px, 4vw, 40px); border-radius: 24px; background: #fff; border: 1px solid var(--brand-line); box-shadow: 0 18px 40px rgba(8, 43, 21, .08); }
+.bhc-cri[hidden] { display: none; }
+.bhc-cri-head { margin-bottom: 20px; text-align: center; }
+.bhc-cri-title { margin: 0 0 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; color: var(--brand-ink); }
+.bhc-cri-lead { margin: 0; font-size: 16px; color: var(--brand-gray); }
+.bhc-cri-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px; }
+.bhc-cri-field { margin-bottom: 10px; }
+.bhc-cri-field.is-wide { grid-column: 1 / -1; }
+.bhc-cri-field label { display: block; margin-bottom: 5px; font-size: 15px; font-weight: 600; color: var(--brand-ink); text-align: left; }
+.bhc-cri-field .form-control, .bhc-cri-field .form-select { min-height: 46px; font-size: 16px; border-radius: 12px; border-color: var(--brand-line); }
+.bhc-cri-field textarea.form-control { min-height: 130px; resize: vertical; }
+.bhc-cri-field .form-control:focus, .bhc-cri-field .form-select:focus { border-color: var(--brand-dark); box-shadow: 0 0 0 3px var(--brand-tint); }
+.bhc-cri-field [aria-invalid="true"] { border-color: #b3261e; }
+.bhc-cri-req { color: #b3261e; }
+.bhc-cri-err { margin: 4px 0 0; font-size: 14px; color: #b3261e; text-align: left; }
+.bhc-cri-err:empty { display: none; }
+.bhc-cri-alert { margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: #fdecea; color: #8c1d18; font-size: 15px; }
+.bhc-cri-ok { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: var(--brand-tint); color: var(--brand-ink); font-size: 15px; font-weight: 600; }
+.bhc-cri-alert[hidden], .bhc-cri-ok[hidden] { display: none; }
+.bhc-cri-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.bhc-cri-actions { margin-top: 8px; text-align: center; }
+.bhc-cri-submit { min-width: 200px; min-height: 48px; padding: 0 32px; border: 0; border-radius: 999px; background: var(--brand-text); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; transition: background-color .2s ease; }
+.bhc-cri-submit:hover { background: var(--brand-deep); }
+.bhc-cri-submit:focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 3px; }
+.bhc-cri-submit[disabled] { opacity: .7; cursor: default; }
+@media (max-width: 575.98px) { .bhc-cri-grid { grid-template-columns: 1fr; } .bhc-cri { border-radius: 18px; } }
+@media (prefers-reduced-motion: reduce) { .bhc-cri-submit { transition: none; } }
+/* Xóa nền trắng inline bị dính khi copy-paste văn bản từ Word/Docs vào nội dung trang */
+.page-content :is(p, span, font, strong, em, b, i)[style*="background"],
+.bhc-blocks :is(p, span, font, strong, em, b, i)[style*="background"],
+.bhc-pdetail-text :is(p, span, font, strong, em, b, i)[style*="background"] {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* 2026-12-25 LOI DIEN THOAI: .news-content-slider la flex column -> Swiper (min-width:auto cua flex item) tu keo rong toi 33.554.432px, trang tran ngang va dai 22 trieu px. Ghim be ngang slider theo khung. */
+#news-hot .news-content-slider > .news-slider { flex: 1 1 auto; min-width: 0; width: 100%; max-width: 100%; overflow: hidden; }
+
+/* 2026-12-25: logo chi la chu BHC, KHONG co khung tam khien trang phia sau (anh nen logo-bg.png cua theme cu, ro nhat tren dien thoai). */
+.navbar-elixir .navbar-brand { background: none !important; /* ghi de site.min.css */ padding-bottom: 0; height: auto; min-height: 56px; }
+
+/* 2026-12-25: logo doi tac tren dien thoai chay lien tuc nhu may tinh (2 hang Splide) */
+@media (max-width: 767.98px) { .partner-slider .bhc-partner-rows #auto-scroll { margin-bottom: 10px !important; } .partner-slider .bhc-partner-rows .splide__slide .img img { max-width: 100%; height: auto; } }
+
+/* 2026-12-25: dong chu nho "Mot thanh vien cua AgriS" duoi logo dau trang (moi trang, may tinh + dien thoai).
+   Chu mau theo logo: chuyen tu xanh dam sang xanh logo (trai -> phai nhu logo), ca hai dau >= 4.5:1 tren nen trang cua header.
+   Dat bang CSS vi khoi HTML dau trang nam trong noi dung admin; ban tieng Anh theo html[lang]. */
+#header .navbar-elixir .navbar-brand { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; }
+#header .navbar-elixir .navbar-brand > img { margin-bottom: 0 !important; /* ghi de style inline margin 7px 0 cua anh logo */ }
+#header .navbar-elixir .navbar-brand::after {
+  content: none; /* 2026-12-25: logo moi da co san dong "Mot thanh vien cua AgriS" trong anh -> bo dong chu CSS */
+  display: block; margin-bottom: 6px;
+  font-family: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.3; letter-spacing: .02em; white-space: nowrap;
+  color: var(--brand-text, #167237);
+  background: linear-gradient(90deg, var(--brand-text, #167237) 0%, color-mix(in srgb, var(--brand-dark, #1b8f45) 85%, #000) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+html[lang^="en"] #header .navbar-elixir .navbar-brand::after { content: none; }
+@media (forced-colors: active) { #header .navbar-elixir .navbar-brand::after { -webkit-text-fill-color: currentColor; background: none; } }
+@media (max-width: 991.98px) { #header .navbar-elixir .navbar-brand::after { font-size: 10.5px; margin-bottom: 4px; } }
+/* 2026-12-25 DIEN THOAI / KHUNG HEP (<= 990px): dau trang (logo BHC + nut lien he/hop tac) KHONG con an/hien theo chieu cuon.
+   Truoc day .header la position:fixed, site.min.js (menuScroll) doi style.top 0 / -100px moi lan cuon len/xuong kem transition 0.3s
+   nen logo va nut "thoat an thoat hien" giua trang. Nay dau trang nam co dinh o DAU TRANG (tren banner chinh) va cuon di cung noi dung;
+   dieu huong khi da cuon xuong dung thanh cong cu duoi (Danh muc) va menu offcanvas (nam ngoai #header nen khong bi anh huong).
+   !important de thang style inline do JS gan (top, position). May tinh (>= 991px) giu nguyen. */
+@media (max-width: 990.98px) {
+  #header.header, .header-block #header.header {
+    position: absolute !important;
+    top: 0 !important; left: 0; right: 0;
+    transition: none !important;
+  }
+}
+
+/* 2026-12-25: "Co the ban quan tam" (cuoi trang chi tiet tin tuc, Content.Related.liquid) dung chung kieu the tin tuc trang chu
+   (cac quy tac #news-hot .card.card-news o tren da gop them .news-related). Tieu de la lien ket: giu mau tieu de, khong gach chan. */
+:is(.news-related .card, .card.bhc-news-card).card-news h5 a { color: inherit; text-decoration: none; }
+:is(.news-related .card, .card.bhc-news-card).card-news h5 a:focus-visible, :is(.news-related .card, .card.bhc-news-card).card-news .card-body > .d-flex a:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 3px; border-radius: 6px; }
+.news-related .bhc-balance { row-gap: 2rem; }
+/* 2026-12-25: thong bao nho khi bam EN luc ban tieng Anh chua co (Layout.liquid, #bhc-en-soon). */
+.bhc-toast { position: fixed; left: 50%; top: 88px; z-index: 2000; display: grid; gap: 2px; max-width: min(92vw, 420px); padding: 12px 18px; border-radius: 14px; background: var(--brand-ink, #082b15); color: #fff; font-size: 14px; line-height: 1.45; box-shadow: 0 16px 40px -12px rgba(8, 43, 21, .45); opacity: 0; translate: -50% -8px; transition: opacity 220ms ease, translate 260ms cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.bhc-toast.is-on { opacity: 1; translate: -50% 0; }
+.bhc-toast strong { font-weight: 700; }
+.bhc-toast span { color: rgba(255, 255, 255, .85); font-size: 13px; }
+@media (max-width: 990.98px) { .bhc-toast { top: auto; bottom: 84px; } }
+@media (prefers-reduced-motion: reduce) { .bhc-toast { transition: opacity 120ms linear; translate: -50% 0; } }
+/* Hiệu ứng đồng bộ cho bộ icon mạng xã hội chiếc lá độc quyền BHC (imgs/social/*.svg) */
+footer a:has(img[src*="/imgs/social/"]),
+.header a:has(img[src*="/imgs/social/"]),
+.page-share a:has(img[src*="/imgs/social/"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 240ms cubic-bezier(.2, .8, .2, 1), filter 240ms ease;
+}
+footer a:has(img[src*="/imgs/social/"]) img,
+.header a:has(img[src*="/imgs/social/"]) img,
+.page-share a:has(img[src*="/imgs/social/"]) img {
+  filter: drop-shadow(0 6px 12px rgba(8, 43, 21, 0.16));
+  transition: transform 240ms cubic-bezier(.2, .8, .2, 1), filter 240ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  footer a:has(img[src*="/imgs/social/"]):hover,
+  .header a:has(img[src*="/imgs/social/"]):hover,
+  .page-share a:has(img[src*="/imgs/social/"]):hover {
+    transform: translateY(-3px) scale(1.08);
+  }
+  footer a:has(img[src*="/imgs/social/"]):hover img,
+  .header a:has(img[src*="/imgs/social/"]):hover img,
+  .page-share a:has(img[src*="/imgs/social/"]):hover img {
+    filter: drop-shadow(0 10px 18px rgba(22, 114, 55, 0.34));
+  }
+}
+/* Khối chia đôi đường chéo tương tác (Diagonal Split Showcase) cho Thương mại hàng hóa & Dịch vụ */
+.bhc-sp-diag-wrap {
+  margin-top: 8px;
+  padding-bottom: 12px;
+}
+.bhc-diag {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 36vw, 500px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 22px 54px rgba(8, 43, 21, 0.14);
+}
+.bhc-diag-pane {
+  position: absolute;
+  inset: 0;
+  display: block;
+  text-decoration: none;
+  color: #ffffff;
+  overflow: hidden;
+  transition: clip-path 520ms cubic-bezier(.22, .85, .32, 1);
+  will-change: clip-path;
+}
+.bhc-diag-pane.is-left {
+  z-index: 2;
+  clip-path: polygon(0 0, 56% 0, 44% 100%, 0 100%);
+}
+.bhc-diag-pane.is-right {
+  z-index: 1;
+  clip-path: polygon(56.45% 0, 100% 0, 100% 100%, 44.45% 100%);
+}
+.bhc-diag.is-single .bhc-diag-pane {
+  clip-path: none;
+}
+.bhc-diag-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  filter: brightness(0.92) saturate(0.98);
+  transition: transform 620ms cubic-bezier(.22, .85, .32, 1), filter 480ms ease;
+}
+.bhc-diag-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(4, 24, 12, 0.84) 0%, rgba(4, 24, 12, 0.30) 44%, rgba(4, 24, 12, 0.04) 100%);
+  transition: opacity 420ms ease;
+  pointer-events: none;
+}
+.bhc-diag-content {
+  position: absolute;
+  bottom: clamp(24px, 3.2vw, 42px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 44%;
+  transition: transform 420ms cubic-bezier(.22, .85, .32, 1), opacity 360ms ease;
+}
+.bhc-diag-pane.is-left .bhc-diag-content {
+  left: clamp(24px, 3.4vw, 46px);
+  align-items: flex-start;
+  text-align: left;
+}
+.bhc-diag-pane.is-right .bhc-diag-content {
+  right: clamp(24px, 3.4vw, 46px);
+  align-items: flex-end;
+  text-align: right;
+}
+.bhc-diag-title {
+  margin: 0;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.36);
+}
+.bhc-diag-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease, transform 260ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  /* Rê chuột vào bên trái: bên trái phóng rộng & sáng rõ, bên phải thu nhỏ & tối dịu */
+  .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-left,
+  .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-left {
+    clip-path: polygon(0 0, 71% 0, 59% 100%, 0 100%);
+  }
+  .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-right,
+  .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-right {
+    clip-path: polygon(71.45% 0, 100% 0, 100% 100%, 59.45% 100%);
+  }
+  .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-left .bhc-diag-img,
+  .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-left .bhc-diag-img {
+    transform: scale(1.07);
+    filter: brightness(1.05) saturate(1.08);
+  }
+  .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-right .bhc-diag-img,
+  .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-right .bhc-diag-img {
+    transform: scale(0.99);
+    filter: brightness(0.54) saturate(0.68);
+  }
+  .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-right .bhc-diag-content,
+  .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-right .bhc-diag-content {
+    opacity: 0.72;
+  }
+
+  /* Rê chuột vào bên phải: bên phải phóng rộng & sáng rõ, bên trái thu nhỏ & tối dịu */
+  .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-left,
+  .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-left {
+    clip-path: polygon(0 0, 41% 0, 29% 100%, 0 100%);
+  }
+  .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-right,
+  .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-right {
+    clip-path: polygon(41.45% 0, 100% 0, 100% 100%, 29.45% 100%);
+  }
+  .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-right .bhc-diag-img,
+  .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-right .bhc-diag-img {
+    transform: scale(1.07);
+    filter: brightness(1.05) saturate(1.08);
+  }
+  .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-left .bhc-diag-img,
+  .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-left .bhc-diag-img {
+    transform: scale(0.99);
+    filter: brightness(0.54) saturate(0.68);
+  }
+  .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-left .bhc-diag-content,
+  .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-left .bhc-diag-content {
+    opacity: 0.72;
+  }
+
+  /* Nổi bật nội dung & nút CTA của bên đang được chọn */
+  .bhc-diag-pane:hover .bhc-diag-content,
+  .bhc-diag-pane:focus-visible .bhc-diag-content {
+    transform: translateY(-6px);
+  }
+  .bhc-diag-pane:hover .bhc-diag-cta,
+  .bhc-diag-pane:focus-visible .bhc-diag-cta {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--brand-ink, #082b15);
+  }
+}
+@media (max-width: 767.98px) {
+  .bhc-diag {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .bhc-diag-pane,
+  .bhc-diag-pane.is-left,
+  .bhc-diag-pane.is-right {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    clip-path: none !important;
+    border-radius: 22px;
+    box-shadow: 0 14px 32px rgba(8, 43, 21, 0.12);
+  }
+  .bhc-diag-pane.is-left .bhc-diag-content,
+  .bhc-diag-pane.is-right .bhc-diag-content {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhc-diag-pane, .bhc-diag-img, .bhc-diag-content, .bhc-diag-cta { transition: none; }
+}
+/* Bộ chọn ngôn ngữ bằng lá cờ SVG (ContentCulturePicker.cshtml) */
+.bhc-lang-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+.bhc-lang-toggle:focus {
+  outline: none;
+  box-shadow: none;
+}
+.bhc-lang-flag {
+  display: block;
+  width: 26px;
+  height: 18px;
+  border-radius: 4px;
+  object-fit: cover;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+.dropdown-menu.bhc-lang-menu {
+  min-width: 68px !important;
+  padding: 6px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 30px rgba(8, 43, 21, 0.14) !important;
+}
+.dropdown-item.bhc-lang-opt {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px !important;
+  border-radius: 10px;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.dropdown-item.bhc-lang-opt:hover,
+.dropdown-item.bhc-lang-opt.is-active {
+  background: rgba(27, 143, 69, 0.10) !important;
+}
+.dropdown-item.bhc-lang-opt:hover .bhc-lang-flag {
+  transform: scale(1.06);
+}
+
+/*
+  2026-12-25: O TIM KIEM TREN DIEN THOAI (#searchModal, #searchModalList) lam lai.
+  Loi cu: modal nam trong #wrapper (co transform) nen bi lop nen mo cua Bootstrap DE LEN tren (ca man hinh xam, mo chu),
+  thanh cong cu duoi va chatbot che nut "Tim kiem", khung tren cung nen den voi mui ten den. JS o Layout.liquid dua modal ra <body>.
+  Giao dien moi: trang trang toan man hinh, nut dong tron ben phai, o nhap bo tron co bieu tuong kinh lup, nut Tim kiem ngay duoi o nhap.
+*/
+.search-modal .modal-dialog { margin: 0; width: 100%; max-width: none; height: 100%; }
+.search-modal .modal-content { min-height: 100dvh; border: 0; border-radius: 0; background: #fff; }
+.search-modal .modal-body { position: relative; display: flex; flex-direction: column; height: auto; min-height: 100dvh; padding: 0; }
+.search-modal .btn-close { position: absolute; top: 14px; right: 14px; left: auto; z-index: 3; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--brand-tint, #e8f3e3); opacity: 1; display: grid; place-items: center; }
+.search-modal .btn-close img { width: 16px; height: 16px; }
+.search-modal .btn-close:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 2px; box-shadow: none; }
+#form_search_mobile, #searchModalList .search-content { flex: 1; height: auto; padding: 76px 20px 28px !important; background: #fff; text-align: left; }
+#form_search_mobile { display: flex; flex-direction: column; justify-content: flex-start; }
+#form_search_mobile > div { flex: none; }
+.search-modal h3 { margin: 0 0 16px !important; font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--brand-ink, #082b15); text-align: left !important; }
+#form_search_mobile input.form-control, #form_search_mobile_result input.form-control {
+  height: 52px; padding: 0 18px 0 48px; border: 1.5px solid var(--brand-line, #cfe3d6) !important; border-radius: 999px;
+  background: #f6faf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23167237' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 18px 50%;
+  color: var(--brand-ink, #082b15); font-size: 16px; text-align: left;
+}
+#form_search_mobile input.form-control::placeholder, #form_search_mobile_result input.form-control::placeholder { color: #6b7a70; }
+#form_search_mobile input.form-control:focus, #form_search_mobile_result input.form-control:focus { border-color: var(--brand-text, #167237) !important; background-color: #fff; box-shadow: 0 0 0 4px rgba(22, 114, 55, .14); outline: 0; }
+#form_search_mobile .d-flex.align-items-end, #form_search_mobile_result .d-flex.align-items-end { margin-top: 14px; }
+#form_search_mobile button[type="submit"], #form_search_mobile_result button[type="submit"] { min-height: 50px; font-size: 16px; font-weight: 700; }
+.search-modal .form_search_m_close { display: none !important; } /* da co nut dong tron o goc */
+#searchModalList .wrapper_search_mobile_result { margin-top: 18px; }
+/* Khi o tim kiem mo: an thanh cong cu duoi va chatbot (khong che nut). */
+body:has(.search-modal.show) .handheld-toolbar, body:has(.search-modal.show) #chatbot-trigger { display: none !important; }
+/* 2026-12-25: khoi chia doi duong cheo - anh DUNG TI LE, KHONG vien mo: khung 2 : 1 nen moi nua gan vuong (anh 1:1 phu kin).
+   RE CHUOT: nua dang chon KEO RONG (duong cheo truot sang ben kia) va anh cua no phong theo (khung anh rong theo phan lo ra);
+   nua kia thu hep, toi diu.
+   DUONG CHEO la mot KHE TRONG SUOT rong --diag-gap (nen khung trong suot): nhin xuyen qua thay nen loang cua trang phia sau,
+   khong ve vach mau. Bong do theo hinh hai nua (filter drop-shadow), khong phai mot khoi chu nhat.
+   Dien thoai: moi o vuong 1:1, xep doc. */
+.bhc-diag { --diag-gap: 10px; height: auto; aspect-ratio: 2 / 1; max-height: 640px; background: transparent; box-shadow: none; filter: drop-shadow(0 18px 30px rgba(8, 43, 21, .14)); }
+.bhc-diag-pane .bhc-diag-img { z-index: 1; object-fit: cover; object-position: 50% 50%; }
+.bhc-diag-pane .bhc-diag-scrim { z-index: 2; }
+@media (min-width: 768px) {
+  .bhc-diag-pane.is-left { clip-path: polygon(0 0, calc(56% - calc(var(--diag-gap) / 2)) 0, calc(44% - calc(var(--diag-gap) / 2)) 100%, 0 100%); }
+  .bhc-diag-pane.is-right { clip-path: polygon(calc(56% + calc(var(--diag-gap) / 2)) 0, 100% 0, 100% 100%, calc(44% + calc(var(--diag-gap) / 2)) 100%); }
+  .bhc-diag-pane.is-left .bhc-diag-img { left: 0; right: auto; width: 56.5%; }
+  .bhc-diag-pane.is-right .bhc-diag-img { left: auto; right: 0; width: 56.5%; }
+  .bhc-diag-pane .bhc-diag-img { transition: width 520ms cubic-bezier(.22, .85, .32, 1), transform 620ms cubic-bezier(.22, .85, .32, 1), filter 480ms ease; }
+  .bhc-diag.is-single .bhc-diag-pane .bhc-diag-img { width: 100%; }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  /* Re vao ben trai: trai rong 71% tren / 59% duoi */
+  .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-left, .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-left { clip-path: polygon(0 0, calc(71% - calc(var(--diag-gap) / 2)) 0, calc(59% - calc(var(--diag-gap) / 2)) 100%, 0 100%); }
+  .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-right, .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-right { clip-path: polygon(calc(71% + calc(var(--diag-gap) / 2)) 0, 100% 0, 100% 100%, calc(59% + calc(var(--diag-gap) / 2)) 100%); }
+  .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-left .bhc-diag-img, .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-left .bhc-diag-img { width: 71.5%; }
+  /* Re vao ben phai: phai rong tu 41% tren / 29% duoi */
+  .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-left, .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-left { clip-path: polygon(0 0, calc(41% - calc(var(--diag-gap) / 2)) 0, calc(29% - calc(var(--diag-gap) / 2)) 100%, 0 100%); }
+  .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-right, .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-right { clip-path: polygon(calc(41% + calc(var(--diag-gap) / 2)) 0, 100% 0, 100% 100%, calc(29% + calc(var(--diag-gap) / 2)) 100%); }
+  .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-right .bhc-diag-img, .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-right .bhc-diag-img { width: 71.5%; }
+}
+@media (max-width: 767.98px) {
+  .bhc-diag { aspect-ratio: auto; max-height: none; background: transparent; filter: none; }
+  .bhc-diag-pane.is-left, .bhc-diag-pane.is-right { aspect-ratio: 1 / 1 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .bhc-diag-pane .bhc-diag-img { transition: none; } }
+/* 2026-12-26: bo NHE 4 goc nhon o hai dau duong cheo (nguoi dung yeu cau). Dung clip-path: shape() (Chrome/Edge 137+, Safari 18.4+);
+   trinh duyet chua ho tro giu polygon goc nhon nhu cu. Diem tren / duoi cua duong cheo la bien --dt / --db tren .bhc-diag (doi khi re chuot,
+   clip-path van chuyen dong muot). Khung 2 : 1, duong cheo lech 12% be ngang: huong ~ (-0.24, 0.97); doan bo --dr = 12px. */
+@supports (clip-path: shape(from 0 0, line to 10px 10px)) {
+  @media (min-width: 768px) {
+    .bhc-diag { --dt: 56%; --db: 44%; --dg: calc(var(--diag-gap) / 2); --dr: 12px; --drx: 2.9px; --dry: 11.6px; }
+    .bhc-diag .bhc-diag-pane.is-left, .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-left, .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-left, .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-left, .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-left {
+      clip-path: shape(from 0 0,
+        line to calc(var(--dt) - var(--dg) - var(--dr)) 0,
+        curve to calc(var(--dt) - var(--dg) - var(--drx)) var(--dry) with calc(var(--dt) - var(--dg)) 0,
+        line to calc(var(--db) - var(--dg) + var(--drx)) calc(100% - var(--dry)),
+        curve to calc(var(--db) - var(--dg) - var(--dr)) 100% with calc(var(--db) - var(--dg)) 100%,
+        line to 0 100%, close);
+    }
+    .bhc-diag .bhc-diag-pane.is-right, .bhc-diag:has(.is-left:hover) .bhc-diag-pane.is-right, .bhc-diag:has(.is-left:focus-visible) .bhc-diag-pane.is-right, .bhc-diag:has(.is-right:hover) .bhc-diag-pane.is-right, .bhc-diag:has(.is-right:focus-visible) .bhc-diag-pane.is-right {
+      clip-path: shape(from calc(var(--dt) + var(--dg) + var(--dr)) 0,
+        line to 100% 0, line to 100% 100%,
+        line to calc(var(--db) + var(--dg) + var(--dr)) 100%,
+        curve to calc(var(--db) + var(--dg) + var(--drx)) calc(100% - var(--dry)) with calc(var(--db) + var(--dg)) 100%,
+        line to calc(var(--dt) + var(--dg) - var(--drx)) var(--dry),
+        curve to calc(var(--dt) + var(--dg) + var(--dr)) 0 with calc(var(--dt) + var(--dg)) 0,
+        close);
+    }
+    .bhc-diag.is-single .bhc-diag-pane { clip-path: none; }
+  }
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    .bhc-diag:has(.is-left:hover), .bhc-diag:has(.is-left:focus-visible) { --dt: 71%; --db: 59%; }
+    .bhc-diag:has(.is-right:hover), .bhc-diag:has(.is-right:focus-visible) { --dt: 41%; --db: 29%; }
+  }
+}
+/* 2026-12-25: o loi tat cuoi trang san pham / dich vu (Product_ShortcutMenu.liquid, .bhc-shortcuts): bo o Giai phap nong nghiep;
+   so o con lai (2, 3...) DAN DEU het hang, cung chieu cao, anh phu kin khung (khong con dai xam hai ben anh duoc dem trang). */
+@media (min-width: 768px) {
+  main.main #banner-side .bhc-shortcuts { gap: 20px; }
+  main.main #banner-side .bhc-shortcuts > .banner-side { flex: 1 1 0; min-width: 0; aspect-ratio: 16 / 9; height: auto !important; }
+}
+main.main #banner-side .bhc-shortcuts > .banner-side img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover !important; }
+@media (max-width: 767.98px) {
+  main.main #banner-side .bhc-shortcuts { display: grid; gap: 14px; }
+  main.main #banner-side .bhc-shortcuts > .banner-side { aspect-ratio: 16 / 10; height: auto !important; }
+}
+/* 2026-12-25: chan trang "Thong tin lien he / Lien ket nhanh": cot thu 4 trong (HTML chan trang trong admin) lam ben phai bi trong.
+   An cot khong co noi dung; them noi dung vao cot do trong admin thi cot tu hien lai. Cach dan cot tren may tinh: xem khoi "Chan trang" phia tren. */
+footer .footer-top .row > [class*="col"]:not(:has(*)) { display: none; }
+/* 2026-12-25: trang "Nhung con so noi bat" (va o 4 so lieu tai chinh cu o trang chu): hinh co san la bieu tuong MAU (imgs/stat-color),
+   dat thang, khong o nen nhat / vien. Anh admin tai len (.is-admin) giu khung cu. */
+.home-numbers .num-art:not(.is-admin) { flex-basis: 48px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 0; background: none; filter: drop-shadow(0 6px 8px rgba(8, 43, 21, .16)); }
+@media (max-width: 575px) { .home-numbers .num-art:not(.is-admin) { flex-basis: 42px; width: 42px; height: 42px; padding: 0; } }
+/* 2026-12-25: o lon cuoi trang chu (o chiem tron hang, vd. "Phat trien ben vung"): TRAN HET BE NGANG man hinh nhu anh nen,
+   hien DU anh (cao theo ti le anh, khong cat), khong bo goc / bong. Phan tran qua thanh cuon bi cat boi overflow-x: clip cua section. */
+main.main #banner-side { overflow-x: clip; }
+main.main #banner-side > .container > .banner-side {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  border-radius: 0;
+  box-shadow: none;
+}
+main.main #banner-side > .container > .banner-side img { width: 100%; height: auto !important; object-fit: contain !important; }
+@media (min-width: 1921px) { main.main #banner-side { max-width: none; padding-left: 0; padding-right: 0; } }
+@media (hover: hover) and (pointer: fine) { main.main #banner-side > .container > .banner-side:hover { transform: none; box-shadow: none; } }
+/* 2026-12-25: trang ket qua tim kiem (Content-SearchTinTucPage.liquid, bo loc bhc_search) */
+.bhc-search-box { max-width: 760px; margin: 0 auto 28px; text-align: center; }
+.bhc-search-h { margin: 0 0 8px; font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-size: clamp(26px, 3vw, 34px); line-height: 1.25; color: var(--brand-deep, #10562a); }
+.bhc-search-hint { margin: 0 0 18px; font-size: 15.5px; line-height: 1.55; color: #3c5446; }
+.bhc-search-form { display: flex; gap: 10px; }
+.bhc-search-form .form-control { flex: 1 1 auto; min-height: 52px; padding: 0 20px; border: 1.5px solid var(--brand-line, #cfe3d6); border-radius: 999px; font-size: 16px; background: #fff; }
+.bhc-search-form .form-control:focus { border-color: var(--brand-text, #167237); box-shadow: 0 0 0 3px rgba(22, 114, 55, .15); }
+.bhc-search-go { flex: 0 0 auto; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--brand-text, #167237); color: #fff; font-weight: 700; font-size: 16px; }
+.bhc-search-go:hover { background: var(--brand-deep, #10562a); }
+.bhc-search-go:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 3px; }
+.bhc-search-count { max-width: 960px; margin: 0 auto 12px; font-size: 15.5px; color: #3c5446; }
+.bhc-search-tabs { display: flex; flex-wrap: wrap; gap: 8px; max-width: 960px; margin: 0 auto 18px; }
+.bhc-search-tabs button { min-height: 40px; padding: 0 16px; border: 1px solid var(--brand-line, #cfe3d6); border-radius: 999px; background: #fff; color: var(--brand-ink, #082b15); font-size: 14.5px; font-weight: 600; }
+.bhc-search-tabs button span { margin-left: 4px; color: var(--brand-text, #167237); }
+.bhc-search-tabs button[aria-selected="true"] { border-color: var(--brand-text, #167237); background: var(--brand-text, #167237); color: #fff; }
+.bhc-search-tabs button[aria-selected="true"] span { color: #fff; }
+.bhc-search-tabs button:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 2px; }
+.bhc-search-list { max-width: 960px; margin: 0 auto; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.bhc-search-link { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border: 1px solid var(--brand-line, #cfe3d6); border-radius: 16px; background: #fff; color: inherit; text-decoration: none; transition: border-color 200ms ease, box-shadow 200ms ease; }
+.bhc-search-link:hover { border-color: var(--brand-text, #167237); box-shadow: 0 10px 24px -16px rgba(8, 43, 21, .35); }
+.bhc-search-link:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 2px; }
+.bhc-search-img { flex: 0 0 120px; width: 120px; height: 90px; object-fit: contain; border-radius: 10px; background: var(--brand-tint, #e8f3e3); }
+.bhc-search-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bhc-search-meta { font-size: 13px; font-weight: 600; color: var(--brand-text, #167237); }
+.bhc-search-title { font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-size: 17.5px; line-height: 1.35; color: var(--brand-ink, #082b15); }
+.bhc-search-link:hover .bhc-search-title { color: var(--brand-text, #167237); }
+.bhc-search-snip { font-size: 14.5px; line-height: 1.55; color: #3c5446; overflow-wrap: anywhere; }
+.bhc-search-empty { max-width: 760px; margin: 8px auto 0; padding: 22px; border-radius: 16px; background: var(--brand-tint, #e8f3e3); text-align: center; color: #3c5446; }
+.bhc-search-empty p { margin: 0 0 6px; }
+.bhc-search-empty-t { font-size: 17px; color: var(--brand-ink, #082b15); text-align: center; }
+@media (max-width: 575.98px) {
+  .bhc-search-form { flex-direction: column; }
+  .bhc-search-img { flex-basis: 84px; width: 84px; height: 64px; }
+  .bhc-search-link { padding: 14px; gap: 12px; }
+  .bhc-search-title { font-size: 16px; }
+}
+/* 2026-12-25: logo dau trang moi (imgs/logo-bhc-agris.png, co dong "Mot thanh vien cua AgriS"): cao hon logo cu de dong chu nho van doc duoc. */
+#header .navbar-elixir .navbar-brand > img { height: 66px !important; width: auto !important; margin: 4px 0 !important; }
+@media (max-width: 991.98px) { #header .navbar-elixir .navbar-brand > img { height: 54px !important; } }
+@media (max-width: 380px) { #header .navbar-elixir .navbar-brand > img { height: 48px !important; } }
+/* 2026-12-25: bang chuyen san pham trang chu: anh ben trai, TEN SAN PHAM BEN PHAI (de doc hon). */
+.bhc-pmq-item > .bhc-pmq-thumb { order: -1; }
+/* 2026-12-25: chan trang 3 cot deu (Layout.liquid gan .bhc-ft3): thong tin lien he (co tieu de) | logo Bo Cong Thuong | lien ket nhanh.
+   Khong JS thi an anh toa nha bang CSS. */
+footer .footer-top .row > [class*="col"]:first-child p:has(> img.w-100) { display: none; }
+@media (min-width: 992px) {
+  .footer .footer-top > .container > .row.bhc-ft3 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .footer .footer-top .row.bhc-ft3 > .bhc-ft3-info { order: -1; }
+  .footer .footer-top .row.bhc-ft3 > .bhc-ft3-bct { display: flex; justify-content: center; padding-top: 36px; }
+}
+.footer .footer-top .row.bhc-ft3 .bhc-ft3-info .footer-link > h5:first-child { margin-bottom: 14px !important; }
+.footer .footer-top .row.bhc-ft3 .bhc-ft3-info .mt-lg-4 { margin-top: 0 !important; }
+.footer .footer-top .row.bhc-ft3 .bhc-ft3-bct .footer-bct { display: inline-block; margin: 0 !important; }
+.footer .footer-top .row.bhc-ft3 .bhc-ft3-bct .footer-bct img { display: block; width: 100%; max-width: 240px; height: auto; }
+@media (max-width: 991.98px) { .footer .footer-top .row.bhc-ft3 > .bhc-ft3-bct { order: 2; margin-top: 16px; } .footer .footer-top .row.bhc-ft3 > .bhc-ft3-info { order: -1; } .footer .footer-top .row.bhc-ft3 .bhc-ft3-bct .footer-bct img { max-width: 200px; } }
+/* 2026-12-26: chan trang GON (it khoang trang), Layout.liquid gan lop:
+   - Mot hang: thong tin lien he | lien ket nhanh | Lien he voi chung toi (.bhc-ft3-cta chua khoi ContactToUs, chu canh trai, nut nho).
+   - Dau chan trang: logo BHC can giua (.bhc-ft-logo). Logo Bo Cong Thuong ngay duoi thong tin lien he (.bhc-ft3-bctline).
+   - Thanh ban quyen: chu ban quyen can giua (.bhc-ft-bar), KHONG co vach ke phia tren. */
+footer.footer .footer-top { padding-top: 40px !important; padding-bottom: 24px !important; }
+.footer .footer-top .row.bhc-ft3.no-bct-col { --ft-gap: clamp(24px, 4vw, 64px); }
+@media (min-width: 992px) {
+  .footer .footer-top > .container > .row.bhc-ft3.no-bct-col { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr); column-gap: var(--ft-gap); }
+  .footer .footer-top > .container > .row.bhc-ft3.no-bct-col.has-cta { grid-template-columns: minmax(0, 1.45fr) minmax(0, .8fr) minmax(0, 1.15fr); }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .footer .footer-top > .container > .row.bhc-ft3.no-bct-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; row-gap: 28px; }
+  .footer .footer-top > .container > .row.bhc-ft3.no-bct-col > .bhc-ft3-cta { grid-column: 1 / -1; }
+}
+.footer .footer-top .row.bhc-ft3 > [class*="col"] { margin-top: 0 !important; }
+/* 2026-12-26: chan trang da co cot "Lien he voi chung toi" (nut Gui yeu cau) thi AN muc "Lien he chung toi" trong Lien ket nhanh (trung, de roi).
+   Trang Lien he van con o menu dau trang; muc menu chan trang trong admin giu nguyen (khong co cot lien he thi muc hien lai). */
+.footer .footer-top .row.bhc-ft3.has-cta .footer-link li:has(> a[href$="/lien-he"]),
+.footer .footer-top .row.bhc-ft3.has-cta .footer-link li:has(> a[href$="/lien-he/"]),
+.footer .footer-top .row.bhc-ft3.has-cta .footer-link li:has(> a[href$="/contact"]),
+.footer .footer-top .row.bhc-ft3.has-cta .footer-link li:has(> a[href$="/contact-us"]) { display: none; }
+@media (max-width: 767.98px) { .footer .footer-top .row.bhc-ft3 { row-gap: 26px; } .footer .footer-top .row.bhc-ft3 .footer-link ul { columns: 2; column-gap: 20px; } .footer .footer-top .row.bhc-ft3 .footer-link li { break-inside: avoid; } }
+.footer .footer-top .row.bhc-ft3 .bhc-ft3-info .footer-info { padding-top: 0 !important; }
+.footer .footer-top .row.bhc-ft3 .footer-link ul { margin-bottom: 0; }
+.footer .footer-top .row.bhc-ft3 .footer-social { margin-bottom: 0 !important; }
+/* Cot "Lien he voi chung toi": bo khung section rieng, tieu de cung kieu cac cot khac */
+footer.footer .bhc-ft3-cta .contact-block { padding: 0 !important; margin: 0; }
+footer.footer .bhc-ft3-cta .contact-block > .container { max-width: none; padding: 0; }
+footer.footer .bhc-ft3-cta .contact-block .row { margin: 0 !important; justify-content: flex-start !important; }
+footer.footer .bhc-ft3-cta .contact-block .row > [class*="col"] { width: 100%; max-width: none; flex: 0 0 100%; padding: 0; }
+footer.footer .bhc-ft3-cta .contact-block h5 {
+  margin: 0 0 14px !important; text-align: left !important;
+  font-size: 13px !important; font-weight: 700; line-height: 1.4;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--brand-text, #167237) !important;
+}
+footer.footer .bhc-ft3-cta .contact-block p { margin: 0 0 14px; text-align: left !important; font-size: 14px !important; line-height: 1.55; max-width: 44ch; }
+footer.footer .bhc-ft3-cta .contact-block .text-center { text-align: left !important; }
+footer.footer .bhc-ft3-cta .bhc-cr-open { min-height: 44px; padding: 0 24px !important; font-size: 14px !important; box-shadow: none !important; }
+/* Thanh ban quyen: chu CAN GIUA (2026-12-26, nguoi dung yeu cau; logo Bo Cong Thuong da chuyen len duoi thong tin lien he) */
+footer.footer .footer-bottom { padding-top: 12px !important; padding-bottom: 12px !important; border-top: 0 !important; } /* 2026-12-26: bo vach ke phan chia tren dong ban quyen (nguoi dung yeu cau) */
+footer.footer .footer-bottom .bhc-ft-bar { display: block; text-align: center !important; }
+footer.footer .footer-bottom .bhc-ft-bar p { margin: 0; text-align: center !important; }
+/* Logo Bo Cong Thuong ngay duoi thong tin lien he (cuoi cot thong tin, .bhc-ft3-bctline) */
+.footer .footer-top .row.bhc-ft3 .bhc-ft3-bctline { margin-top: 16px; }
+.footer .footer-top .row.bhc-ft3 .bhc-ft3-bctline .footer-bct { display: inline-flex; margin: 0 !important; }
+.footer .footer-top .row.bhc-ft3 .bhc-ft3-bctline .footer-bct img { display: block; width: auto; height: 48px; max-width: none; }
+/* Logo BHC lap lai o dau chan trang, can giua (Layout.liquid chen .bhc-ft-logo truoc hang cot) */
+footer.footer .bhc-ft-logo { display: flex; justify-content: center; margin: 0 0 32px; }
+footer.footer .bhc-ft-logo a { display: inline-flex; border-radius: 8px; }
+footer.footer .bhc-ft-logo img { display: block; width: auto; height: 104px; max-width: 100%; object-fit: contain; }
+@media (max-width: 575.98px) {
+  footer.footer .bhc-ft-logo { margin-bottom: 24px; }
+  footer.footer .bhc-ft-logo img { height: 80px; }
+}
+/* Bảng màu chữ riêng biệt chuẩn logo BHC (tách khỏi tông xanh đen cũ của AgriS):
+   - Tiêu đề lớn: xanh lá tươi chuyển sắc đúng dải màu logo BHC (#157A3B -> #4D9E32)
+   - Văn bản & mô tả phụ: xám than trung tính sạch (dẫn xuất từ BHC Gray #6E6F72) */
+body {
+  color: #2f373f;
+}
+.title-main h3,
+main.main .title-main h3,
+#news-hot .title-main-news h3,
+main.main #news-hot .title-main-news h3 {
+  color: #157a3b !important;
+  background: linear-gradient(100deg, #137639 0%, #2d8f3c 58%, #58a132 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.title-main p,
+.title-main .sub-title,
+.home-numbers p,
+.bhc-hstats-label,
+.page-content p {
+  color: #4b5563;
+}
+/* 2026-12: the so lieu trang "Nhung con so noi bat" (Content-ThongKeNoiBat.liquid, .bhc-scard) theo mau nguoi dung gui:
+   nen trang bo 24px, thanh nhan xanh 6px o mep trai (vien trai cong theo goc bo), khong bong day / anh nen;
+   bieu tuong NET mot mau (imgs/stat-line) to bang mask nen doi mau cung chu; re chuot: ca the nen --brand-deep (chu trang >= 5.8:1; --brand-text co the chi 4.1:1), chu + bieu tuong trang.
+   Thay kieu the cu (box-number + bieu tuong mau stat-color) bi che "nhu bia cung", icon "khong giong ai". */
+.numbers-page .bhc-balance { --gx: 24px; --gy: 24px; }
+.numbers-page .bhc-scard {
+  display: flex; flex-direction: column; gap: 10px;
+  height: 100%; min-width: 0; margin: 0;
+  padding: 28px 28px 30px 30px;
+  background: #ffffff;
+  border: 0; border-left: 6px solid var(--brand-deep, #157438);
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(8, 43, 21, 0.04), 0 10px 28px rgba(8, 43, 21, 0.06);
+  color: var(--brand-deep, #157438);
+  transition: background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+.numbers-page .bhc-scard-head { display: flex; margin-bottom: 8px; }
+.numbers-page .bhc-scard-head:not(:has(*)) { display: none; }
+.numbers-page .bhc-scard-ic {
+  display: block; width: 44px; height: 44px;
+  background-color: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+.numbers-page .bhc-scard-img { display: block; width: 48px; height: 48px; object-fit: contain; border-radius: 10px; }
+.numbers-page .bhc-scard-num {
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px;
+  margin: 0; color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.numbers-page .bhc-scard-val {
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-weight: 700;
+  font-size: clamp(28px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.numbers-page .bhc-scard-unit { font-size: 16px; line-height: 1.35; font-weight: 400; }
+.numbers-page .bhc-scard-title {
+  margin: 4px 0 0; color: inherit;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-weight: 700;
+  font-size: 19px; line-height: 1.3;
+}
+.numbers-page .bhc-scard-text { margin: 0; color: inherit; font-size: 16px; line-height: 1.55; }
+@media (hover: hover) and (pointer: fine) {
+  .numbers-page .bhc-scard:hover {
+    background: var(--brand-deep, #157438);
+    color: #ffffff;
+    box-shadow: 0 14px 32px rgba(8, 43, 21, 0.16);
+  }
+}
+@media (max-width: 575.98px) {
+  .numbers-page .bhc-balance { --gy: 16px; }
+  .numbers-page .bhc-scard { padding: 22px 22px 24px 24px; border-radius: 20px; }
+  .numbers-page .bhc-scard-ic { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .numbers-page .bhc-scard { transition: none; } }
+/* 2026-12-26: the THAP VA RONG HON (nguoi dung: "tang chieu dai, giam chieu cao"): bieu tuong dat BEN TRAI (cot rieng), so / tieu de / nguon
+   xep ben phai; dem trong nho hon, chu nho lai mot bac. Luoi cho the rong toi 620px (Content-ThongKeNoiBat.liquid data-min/max). */
+/* 2026-12-26 (sua lai): theo mau nguoi dung gui - bieu tuong LON O TREN (56px), roi so lon, tieu de, mo ta xep doc, can trai;
+   the van rong (toi da 3 the/hang, khung 1320px) nen khong cao qua. Bo kieu bieu tuong ben trai. */
+.numbers-page .bhc-scard { display: flex; flex-direction: column; gap: 8px; padding: 26px 30px 28px 32px; border-radius: 24px; }
+.numbers-page .bhc-scard-head { margin: 0 0 10px; }
+.numbers-page .bhc-scard-ic { width: 56px; height: 56px; }
+.numbers-page .bhc-scard-img { width: 56px; height: 56px; }
+.numbers-page .bhc-scard-val { font-size: clamp(30px, 2.6vw, 38px); line-height: 1.1; }
+.numbers-page .bhc-scard-unit { font-size: 16px; }
+.numbers-page .bhc-scard-title { margin: 2px 0 0; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.3; text-wrap: balance; }
+.numbers-page .bhc-scard-text { font-size: 16px; line-height: 1.55; }
+@media (min-width: 1200px) { section.numbers-page > .container { max-width: min(1320px, calc(100% - 48px)); } } /* khung rong hon: the rong ra, thap xuong */
+@media (max-width: 575.98px) {
+  .numbers-page .bhc-scard { padding: 22px 22px 24px 24px; border-radius: 20px; }
+  .numbers-page .bhc-scard-ic, .numbers-page .bhc-scard-img { width: 46px; height: 46px; }
+}
+
+/* 2026-12-26: thanh menu dau trang = KINH MO that (nguoi dung yeu cau "hieu ung nen mo"): nen trang 62% + blur 18px + tang bao hoa,
+   noi dung/banner phia sau nhin xuyen thay nhung bi lam nhoe. Chu menu --brand-ink tren nen nay van >= 4.5:1.
+   Trinh duyet khong ho tro backdrop-filter, hoac nguoi dung bat "giam do trong suot": giu nen trang dac 92% nhu cu. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #header .navbar-elixir,
+  #header .navbar-elixir.active {
+    background: rgba(255, 255, 255, 0.56) !important;
+    backdrop-filter: blur(10px) saturate(1.5);
+    -webkit-backdrop-filter: blur(10px) saturate(1.5);
+    border-bottom-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 28px rgba(8, 43, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: background-color 200ms ease, box-shadow 200ms ease;
+  }
+}
+/* 2026-12-08: thanh menu TRONG HON (nguoi dung yeu cau): nen trang 62% -> 56%, blur 18px -> 10px (nen phia sau nhin ro hon).
+   Chu menu cap 1 khi thanh dang trong doi sang --c-ink #042e1d: 56% trang tren nen den van con >= 4.5:1 (chu xanh --brand-ink cu chi ~2:1
+   tren slide toi). Re chuot / mo menu (nen trang dac) va muc dang chon giu mau cu. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #header .navbar-elixir:not(:hover):not(:focus-within) .navbar-nav > .nav-item > .nav-link:not(.active),
+  #header .navbar-elixir:not(:hover):not(:focus-within) .navbar-nav > li > a:not(.active) {
+    color: #042e1d !important;
+  }
+}
+/* 2026-12-08: thu nho cua so (<= 768px) roi phong to lai thi MAT thanh menu: site.min.js (menuScroll) gan style.top = -100px cho #header
+   khi cuon o khung hep va khong tra lai khi ve may tinh (ban may tinh chi doi top cua .navbar-elixir). May tinh khong bao gio dich #header. */
+@media (min-width: 991px) {
+  #header.header { top: 0 !important; }
+}
+/* 2026-12-07: re chuot vao thanh menu hoac dang mo menu xo xuong (.dropdown-menu.show, menu-mega.css): thanh menu TRANG DAC, cung mau
+   voi khung menu xo xuong (#fff) de hai phan lien mot khoi (nguoi dung: "header dang mau trong khi hover ... phai dong bo mau trang"). */
+#header .navbar-elixir:hover,
+#header .navbar-elixir:focus-within,
+#header .navbar-elixir:has(.dropdown-menu.show) {
+  background: #fff !important; /* giu backdrop-filter: tat no se doi khung dinh vi cua menu xo xuong */
+  border-bottom-color: var(--brand-line, #cfe3d6);
+}
+@media (prefers-reduced-transparency: reduce) {
+  #header .navbar-elixir, #header .navbar-elixir.active, #header .navbar-elixir:hover { background: rgba(255, 255, 255, 0.96) !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* 2026-12-26: bieu tuong mang xa hoi (dau trang "Follow us", chan trang) DUNG SAT NHAU: it bieu tuong thi khong dan rong.
+   Bo margin rieng tung link (style.css: 0 8px / margin-left 16px), dung gap nho; vung bam van >= 28px (dau trang) / 32px (chan trang). */
+.header-social { gap: 2px; }
+.header-social > span { margin-right: 6px; }
+.header-social a { display: inline-flex !important; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; margin: 0 !important; border-radius: 6px; }
+.header-social a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.footer-social { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.footer-social a { margin: 0 !important; }
+.footer-social a:not(.footer-bct) { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; }
+/* 2026-12-26: bieu tuong mang xa hoi mau (imgs/social/*.svg) = hinh tron phang mot mau --brand-text, chu trang (bo khung chiec la chuyen mau). Re chuot: nhac nhe + dam hon. */
+.footer-social a:not(.footer-bct) img { width: 28px !important; height: 28px !important; border-radius: 50%; box-shadow: none !important; filter: none; transition: transform 180ms ease, filter 180ms ease; }
+.footer-social a:not(.footer-bct):hover img { transform: translateY(-2px); filter: brightness(.85); }
+.footer-social a:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 2px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .footer-social a img { transition: none; } }
+
+/* 2026-12-26: dien thoai / may tinh bang: bieu tuong mang xa hoi hai ben logo dau trang (Layout.liquid tao .bhc-msoc). Logo can giua, nut tim kiem van o mep phai.
+   Vi tri tinh tu tam: nua be rong logo (--lw) + khoang cach. Vung bam 40px. May tinh (>= 990px) an: da co "Follow us" o thanh tren cung. */
+.bhc-msoc { display: none; }
+@media (max-width: 989.98px) {
+  #header .navbar-elixir .navbar { --lw: 133px; position: relative; } /* = be rong khung .navbar-brand (site.min.css width 133px) */
+  .bhc-msoc { position: absolute; top: 50%; z-index: 2; display: flex; align-items: center; gap: 2px; transform: translateY(-50%); }
+  .bhc-msoc.is-left { right: calc(50% + var(--lw) / 2 + 10px); }
+  .bhc-msoc.is-right { left: calc(50% + var(--lw) / 2 + 10px); }
+  .bhc-msoc a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; }
+  .bhc-msoc img { display: block; width: 30px; height: 30px; }
+  .bhc-msoc a:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: -2px; }
+}
+@media (max-width: 380px) {
+  .bhc-msoc.is-left { right: calc(50% + var(--lw) / 2 + 4px); }
+  .bhc-msoc.is-right { left: calc(50% + var(--lw) / 2 + 4px); }
+  .bhc-msoc img { width: 26px; height: 26px; }
+  .bhc-msoc a { width: 36px; height: 36px; }
+}
+
+/* 2026-12-26: Khach hang - Doi tac chien luoc (Content-HomePage.liquid .bhc-ptn) theo mau "A World of Beverages":
+   3 hang o logo bo goc 18px nen trang; hang 1 chay trai, hang 3 chay phai (transform), hang giua dung yen: tieu de giua, o logo hai ben tran mep.
+   Re chuot / focus vao hang thi dung. Dien thoai: hang giua chi con tieu de. Giam chuyen dong: khong chay, cuon ngang bang tay. */
+.bhc-ptn { --tw: clamp(150px, 15vw, 250px); --th: calc(var(--tw) * .62); --g: clamp(10px, 1.2vw, 16px); display: flex; flex-direction: column; gap: var(--g); padding: 8px 0 clamp(32px, 4vw, 56px); overflow: hidden; }
+.bhc-ptn ul { margin: 0; padding: 0; list-style: none; }
+.bhc-ptn-row { overflow: hidden; }
+.bhc-ptn-track { display: flex; gap: var(--g); width: max-content; will-change: transform; }
+.bhc-ptn-row.is-left .bhc-ptn-track { animation: bhc-ptn-left 70s linear infinite; }
+.bhc-ptn-row.is-right .bhc-ptn-track { animation: bhc-ptn-right 76s linear infinite; }
+.bhc-ptn-row:hover .bhc-ptn-track, .bhc-ptn-row:focus-within .bhc-ptn-track { animation-play-state: paused; }
+@keyframes bhc-ptn-left { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes bhc-ptn-right { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+.bhc-ptn-tile {
+  flex: 0 0 var(--tw); width: var(--tw); height: var(--th);
+  display: flex; align-items: center; justify-content: center; padding: calc(var(--th) * .16) calc(var(--tw) * .12);
+  background: #fff; border: 0; border-radius: 18px; box-shadow: none; /* 2026-12-26: khong vien, khong bong (nguoi dung yeu cau) */
+  transition: transform 220ms ease;
+}
+.bhc-ptn-tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (hover: hover) and (pointer: fine) { .bhc-ptn-tile:hover { transform: translateY(-3px); } }
+.bhc-ptn-mid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--g); min-height: var(--th); }
+.bhc-ptn-side { display: flex; gap: var(--g); overflow: hidden; min-width: 0; }
+.bhc-ptn-side.is-l { justify-content: flex-end; }
+.bhc-ptn-side.is-l { flex-direction: row-reverse; justify-content: flex-start; }
+/* Hang giua: moi ben 2 o, logo khac nhau (ben trai o 3-4, ben phai o 5-6 cua danh sach); it hon 6 doi tac thi dung o 1-2. */
+.bhc-ptn-side .bhc-ptn-tile { display: none; }
+.bhc-ptn-side.is-l .bhc-ptn-tile:nth-child(3), .bhc-ptn-side.is-l .bhc-ptn-tile:nth-child(4),
+.bhc-ptn-side.is-r .bhc-ptn-tile:nth-child(5), .bhc-ptn-side.is-r .bhc-ptn-tile:nth-child(6) { display: flex; }
+.bhc-ptn-side:not(:has(.bhc-ptn-tile:nth-child(6))) .bhc-ptn-tile:nth-child(-n+2) { display: flex; }
+.bhc-ptn-title { margin: 0 !important; padding: 0 clamp(8px, 2vw, 28px); text-align: center; }
+.bhc-ptn-title h3 { margin: 0; max-width: 17ch; font-size: clamp(30px, 3.6vw, 54px) !important; line-height: 1.12 !important; text-wrap: balance; }
+@media (max-width: 991.98px) {
+  .bhc-ptn { --tw: clamp(130px, 30vw, 190px); }
+  .bhc-ptn-mid { grid-template-columns: 1fr; min-height: 0; padding: 10px 0; }
+  .bhc-ptn-side { display: none; }
+  .bhc-ptn-title h3 { max-width: none; font-size: clamp(26px, 6vw, 36px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhc-ptn-row .bhc-ptn-track { animation: none !important; }
+  .bhc-ptn-row { overflow-x: auto; }
+  .bhc-ptn-tile { transition: none; }
+}
+
+/* 2026-12-03 (sua lan 2): hang giua chia 2 nua chay NGUOC CHIEU, cung chay VAO tieu de: nua trai chay sang phai, nua phai chay sang trai.
+   Moi nua mo dan vao tieu de bang mask nhieu nac (khong con mep cat thang 10px nhu ban truoc, nguoi dung thay "vien che khuat ro qua").
+   Chi animate transform + mask tinh, khong blur/backdrop-filter de khong giat. --fd = be rong vung mo, --hg = khoang cach toi chu. */
+.bhc-ptn-mid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--hg); min-height: var(--th);
+  --hg: clamp(10px, 1.4vw, 22px); --fd: clamp(90px, 11vw, 190px); }
+.bhc-ptn-row.is-mid-l, .bhc-ptn-row.is-mid-r { min-width: 0; overflow: hidden; }
+.bhc-ptn-row.is-mid-l {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--fd)), rgba(0, 0, 0, .86) calc(100% - var(--fd) * .78), rgba(0, 0, 0, .58) calc(100% - var(--fd) * .55), rgba(0, 0, 0, .26) calc(100% - var(--fd) * .3), rgba(0, 0, 0, .07) calc(100% - var(--fd) * .1), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--fd)), rgba(0, 0, 0, .86) calc(100% - var(--fd) * .78), rgba(0, 0, 0, .58) calc(100% - var(--fd) * .55), rgba(0, 0, 0, .26) calc(100% - var(--fd) * .3), rgba(0, 0, 0, .07) calc(100% - var(--fd) * .1), transparent 100%); }
+.bhc-ptn-row.is-mid-r {
+  -webkit-mask-image: linear-gradient(to left, #000 0, #000 calc(100% - var(--fd)), rgba(0, 0, 0, .86) calc(100% - var(--fd) * .78), rgba(0, 0, 0, .58) calc(100% - var(--fd) * .55), rgba(0, 0, 0, .26) calc(100% - var(--fd) * .3), rgba(0, 0, 0, .07) calc(100% - var(--fd) * .1), transparent 100%);
+  mask-image: linear-gradient(to left, #000 0, #000 calc(100% - var(--fd)), rgba(0, 0, 0, .86) calc(100% - var(--fd) * .78), rgba(0, 0, 0, .58) calc(100% - var(--fd) * .55), rgba(0, 0, 0, .26) calc(100% - var(--fd) * .3), rgba(0, 0, 0, .07) calc(100% - var(--fd) * .1), transparent 100%); }
+.bhc-ptn-row.is-mid-l .bhc-ptn-track { animation: bhc-ptn-right 70s linear infinite; }
+.bhc-ptn-row.is-mid-r .bhc-ptn-track { animation: bhc-ptn-left 70s linear infinite; animation-delay: -31s; }
+.bhc-ptn-mid .bhc-ptn-title { position: relative; z-index: 1; width: max-content; max-width: 100%; padding: 0; }
+.bhc-ptn-mid .bhc-ptn-title h3 { max-width: none; white-space: normal; }
+.bhc-ptn-side { display: none !important; }
+/* Tieu de 2 dong so le (mau "A World of / Beverages"): dong 1 canh trai, dong 2 thut vao ~2 chu, khong con dau gach ngang. */
+.bhc-ptn-title h3.bhc-ptn-stagger { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.bhc-ptn-l1, .bhc-ptn-l2 { display: block; white-space: nowrap; }
+.bhc-ptn-l2 { margin-left: 1.9em; }
+@media (max-width: 991.98px) {
+  .bhc-ptn-l2 { margin-left: 1.4em; }
+  .bhc-ptn-mid { display: flex; justify-content: center; }
+  .bhc-ptn-row.is-mid-l, .bhc-ptn-row.is-mid-r { display: none; }
+  .bhc-ptn-mid .bhc-ptn-title { width: auto; }
+  .bhc-ptn-br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bhc-ptn-row.is-mid-l .bhc-ptn-track, .bhc-ptn-row.is-mid-r .bhc-ptn-track { animation: none !important; } .bhc-ptn-row.is-mid-l, .bhc-ptn-row.is-mid-r { overflow: hidden; } }
+
+/* 2026-12-26: KHOANG CACH TIEU DE DONG DEU o trang chu, lay khoi "Hien dien toan cau" lam chuan (do o 1366px: tren 129px, duoi 72px):
+   --hs-above = tu noi dung khoi truoc toi tieu de (hoac hang logo dau cua khoi doi tac), --hs-below = tu khoi tieu de (ca cau phu, nut) toi noi dung.
+   Cac so tru (40px, 48px...) bu phan dem san ben trong tung khoi (bang chuyen san pham, the tin tuc...) da do bang trinh duyet. */
+main.main { --hs-above: clamp(64px, 9.4vw, 128px); --hs-below: clamp(36px, 5.3vw, 72px); }
+main.main section.bhc-home-products { padding-top: var(--hs-above) !important; padding-bottom: 0 !important; }
+main.main section.bhc-home-products .title-main { margin-bottom: calc(var(--hs-below) - 40px) !important; }
+main.main section.home-numbers, main.main section.home-numbers:has(.bhc-hstats) { padding-top: calc(var(--hs-above) - 9px) !important; padding-bottom: 0 !important; }
+main.main section.home-numbers .bhc-hstats-heading, main.main section.home-numbers .title-main { margin-bottom: calc(var(--hs-below) - 8px) !important; }
+main.main section.home-numbers .bhc-hstats { margin-bottom: 0; }
+main.main section.home-numbers section.bhc-hstats-group { padding: 0 !important; } /* the section con bi theme dem 75px tren/duoi */
+main.main section.bhc-ptn-section { padding-top: calc(var(--hs-above) - 8px) !important; padding-bottom: 0 !important; }
+main.main section.bhc-ptn-section .bhc-ptn { padding-top: 0; padding-bottom: 0; }
+main.main section.map-home { padding-top: var(--hs-above) !important; }
+main.main section.map-home .title-main { margin-bottom: calc(var(--hs-below) - 8px) !important; }
+main.main section#news-hot { padding-top: calc(var(--hs-above) - 24px) !important; }
+main.main section#news-hot .title-main { margin-bottom: calc(var(--hs-below) - 6px) !important; }
+@media (max-width: 575.98px) { /* dien thoai: phan dem ben trong cac khoi khac may tinh, bu lai de duoi tieu de deu --hs-below */
+  main.main section.bhc-home-products .title-main { margin-bottom: calc(var(--hs-below) - 14px) !important; }
+  main.main section.home-numbers .bhc-hstats-heading, main.main section.home-numbers .title-main { margin-bottom: var(--hs-below) !important; }
+  main.main section#news-hot .title-main { margin-bottom: calc(var(--hs-below) - 18px) !important; }
+}
+
+/* 2026-12-26: Doan gioi thieu ngan BHC duoi banner (Content-HomePage.liquid .bhc-intro, js/home-intro.js) theo mau nguoi dung gui:
+   chu lon dam can giua; ban dau xam nhat, khi cuon toi tung chu chuyen xanh --brand-text lan luot trai -> phai, tren -> duoi.
+   Khong JS / giam chuyen dong: chu xanh san (lop .is-js chi gan khi JS chay). Khoang cach theo chuan --hs-above. */
+/* 2026-12-26 (lam lai theo mau Coca-Cola, nguoi dung dong y): KHONG nen rieng, chu CAN GIUA va tu can dong
+   (text-wrap: balance, khung hep ~1000px ~ 45 ky tu/dong, khong le chu o dong cuoi), chu mau xanh rat dam (#042e1d, bang mau chu cua design system)
+   thay xanh tuoi; nut PHANG mot mau, khong quang sang. Thay quy dinh "can deu hai ben" truoc do (can deu lam ho khoang trang giua chu). */
+main.main section.bhc-intro { padding: var(--hs-above, 96px) 0 0 !important; }
+/* 2026-12-26: BO o nen rieng (nguoi dung: khong to mau rieng khu vuc chu) - chu nam tren nen chung cua trang. */
+.bhc-intro-text { --bhc-intro-c: var(--brand-text, #1b8f45); max-width: 1000px; margin: 0 auto; text-align: center; }
+.bhc-intro-text p {
+  margin: 0; font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-weight: 700;
+  font-size: clamp(24px, 3.1vw, 44px); line-height: 1.24; letter-spacing: -0.02em; text-wrap: balance; text-align: center;
+  color: var(--bhc-intro-c); /* 2026-12-26: cung mau xanh voi tieu de khoi (San pham...), mot mau */
+}
+.bhc-intro-text p + p { margin-top: clamp(14px, 1.6vw, 24px); }
+.bhc-intro-text.is-js .bhc-intro-w { color: color-mix(in srgb, var(--bhc-intro-c) 24%, transparent); transition: color 260ms ease; }
+.bhc-intro-text.is-js .bhc-intro-w.is-on { color: var(--bhc-intro-c); }
+.bhc-intro-cta { display: flex; justify-content: center; margin-top: clamp(24px, 3vw, 36px); }
+.bhc-intro-cta .btn { margin: 0; }
+main.main .bhc-intro-cta .btn.btn-sbt {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 28px;
+  border: 0; border-radius: 999px; background: var(--brand-deep, #157438); background-image: none; color: #fff;
+  font-size: 16px; font-weight: 600; line-height: 1.25; box-shadow: none !important; transform: none;
+  transition: background-color 180ms ease;
+}
+main.main .bhc-intro-cta .btn.btn-sbt:hover, main.main .bhc-intro-cta .btn.btn-sbt:focus-visible { background: #042e1d; color: #fff; box-shadow: none !important; transform: none; }
+main.main .bhc-intro-cta .btn.btn-sbt:focus-visible { outline: 3px solid color-mix(in srgb, var(--brand-dark, #1b8f45) 55%, transparent); outline-offset: 3px; }
+@media (max-width: 575.98px) {
+  .bhc-intro-text p { line-height: 1.3; }
+  main.main .bhc-intro-cta .btn.btn-sbt { min-height: 46px; padding: 11px 24px; font-size: 15px; }
+}@media (prefers-reduced-motion: reduce) { .bhc-intro-text .bhc-intro-w { transition: none; } }
+/* 2026-12-26: Trang Chung nhan chat luong san pham (Content-DanhSachChungNhanChatLuongSP.liquid): logo chung nhan trong o trang bo goc,
+   dat tren ten chung nhan. Logo giu ti le, khong cat (object-fit: contain). Nhieu logo (EU + USDA) xep canh nhau. */
+.bhc-cert-table .table-body > ul > li.bhc-cert-name { gap: 10px; justify-content: center; line-height: 1.35; }
+.bhc-cert-logos { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 2026-12-26: o logo HINH TRON (nguoi dung: bo tron, dung de hinh chu nhat). Logo ngang (Coca-Cola, SEDEX, FSSC) thu vao vung giua hinh tron. */
+.bhc-cert-logo { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 88px; height: 88px; padding: 0; border-radius: 50%; background: #fff; border: 1px solid #e3efe7; overflow: hidden; }
+.bhc-cert-logos { flex-wrap: nowrap; }
+.bhc-cert-logos > .bhc-cert-logo:not(:only-child) { width: 80px; height: 80px; padding: 0; }
+.bhc-cert-logo img { display: block; max-width: 78%; max-height: 60%; width: auto; height: auto; object-fit: contain; }
+.bhc-cert-title { font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-weight: 700; color: var(--brand-ink, #082b15); }
+/* 2026-12-26: the tin o CAC TRANG DANH SACH (Tin tuc, Tin tuc doanh nghiep, Tin nong nghiep, Hoat dong van hoa, Thong cao bao chi) dung CHUNG
+   kieu the tin trang chu (#news-hot): the .bhc-news-card trong *Post.Summary.liquid, cac quy tac tren gop :is(.news-related .card, .card.bhc-news-card).
+   Danh sach: an doan mo ta (trang chu chi hien ngay + tieu de), lien ket giu mau tieu de / ngay, hang cach rong hon. */
+.card.bhc-news-card.card-news .card-body > .overflow-hidden:has(> p) { display: none; }
+.card.bhc-news-card.card-news h5, .card.bhc-news-card.card-news h5 a { text-decoration: none; }
+.card.bhc-news-card.card-news .card-body a:has(> h5) { color: inherit; text-decoration: none; }
+.card.bhc-news-card.card-news .card-date a { color: inherit !important; text-decoration: none; }
+.card.bhc-news-card.card-news .card-body a:focus-visible { outline: 2px solid var(--brand-text, #1b8f45); outline-offset: 3px; border-radius: 6px; }
+.row:has(> [class*="col"] > .card.bhc-news-card) { --bs-gutter-x: 1.75rem; --bs-gutter-y: 2.25rem; }
+/* 2026-12-26: tieu de khoi (Hien dien toan cau, Nhung con so noi bat, San pham...) MOT MAU --brand-text, khong gradient trong chu (nguoi dung yeu cau,
+   cung mau voi doan Gioi thieu ngan). Ghi de khoi "Bang mau chu" o tren. */
+.title-main h3, main.main .title-main h3, #news-hot .title-main-news h3, main.main #news-hot .title-main-news h3 {
+  color: var(--brand-text, #1b8f45) !important; background: none !important; -webkit-text-fill-color: currentColor !important;
+}
+.card.bhc-news-card.bhc-news-press.card-news .dummy::after { content: "Thông cáo báo chí"; }
+html[lang^="en"] .card.bhc-news-card.card-news .dummy::after { content: "News"; }
+html[lang^="en"] .card.bhc-news-card.bhc-news-press.card-news .dummy::after { content: "Press release"; }
+/* 2026-12-26: cot Chung nhan CAN GIUA (logo + ten, ca tieu de cot) theo yeu cau nguoi dung. */
+.bhc-cert-table .table-body > ul > li.bhc-cert-name { align-items: center; text-align: center; }
+.bhc-cert-table .bhc-cert-logos { justify-content: center; }
+.bhc-cert-table .table-head > ul > li:nth-child(2) { align-items: center; text-align: center !important; }
+/* 2026-12-26: nhan "BHC" tren the tin cua BHC (thay nut loc "Tat ca | Tin BHC": nguoi dung chi muon danh dau, danh sach giu nguyen).
+   Goc tren phai anh, doi xung voi nhan "Tin tuc" ben trai; nen --brand-deep chu trang (5,8:1). */
+.card.card-news .dummy > .bhc-news-tag {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  padding: 5px 12px; border-radius: 999px;
+  background: var(--brand-deep, #157438); color: #fff;
+  font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.04em;
+  pointer-events: none;
+}
+/* 2026-12-07: dieu chinh sau khi doi sang Be Vietnam Pro (chu rong hon SF Pro Display ~8%): menu dau trang dung 600 (truoc la 700 to dam gia
+   tren SF-Pro thuong), khong gian chu; khoang dem nho lai o man 1200-1440 de nut "Hop tac cung BHC" khong bi day ra ngoai. */
+#header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { font-weight: 600; letter-spacing: 0; }
+@media (min-width: 992px) and (max-width: 1499.98px) {
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { padding-left: 2px !important; padding-right: 18px !important; font-size: 13px; }
+}/* Nut "Hop tac cung BHC" (a.btn-gta): chu "BHC" trong <span> dang display:block -> xuong dong. Giu mot dong tu 1025px (duoi 1024 theme tu ngat co chu dich). */
+@media (min-width: 1025px) { #header a.btn-gta { white-space: nowrap; } #header a.btn-gta > span { display: inline !important; } }
+@media (min-width: 992px) and (max-width: 1365.98px) {
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { padding-right: 13px !important; font-size: 12.5px; }
+  #header a.btn-gta { padding-left: 14px !important; padding-right: 14px !important; font-size: 13px; margin-left: 6px !important; }
+  #header .navbar-elixir .navbar-brand > img { height: 52px !important; }
+  #header .lang-dropdown { margin-left: 8px !important; }
+}
+/* 2026-12-08 (mau BHC: nut --brand-deep (chu trang 5.8:1; #1b8f45 chi 4.2:1), chip + vien --brand-line, nen tint): KHUNG TIM KIEM tha xuong duoi thanh menu (may tinh, js/search-panel.js), kieu Coca-Cola: tieu de lon, o nhap bo tron + nut dac,
+   hang goi y. Khi mo: thanh menu trang dac (khong trong), kinh lup thanh nut dong X tron. Dien thoai (<= 990px) dung #searchModal cu. */
+.bhc-sp-x { display: none; }
+@media (min-width: 991px) {
+  html.bhc-sp-open #header .navbar-elixir { background: #fff !important; } /* ghi de nen kinh mo 56% khi khung tim kiem mo */
+  html.bhc-sp-open #form_search .search-switch .brand-icon { display: none !important; }
+  html.bhc-sp-open #form_search .bhc-sp-x { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-bar, #1b8f45); color: #fff; box-shadow: 0 6px 16px rgba(27, 143, 69, 0.28); }
+  #form_search .search-switch:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 3px; border-radius: 50%; }
+  .bhc-sp { border-top: 1px solid var(--brand-line, #cfe3d6); background: linear-gradient(180deg, #fff 0%, var(--brand-tint, #e8f3e3) 100%); border-radius: 0 0 22px 22px; }
+  .bhc-sp[hidden] { display: none; }
+  .bhc-sp-inner { max-width: 760px; margin: 0 auto; padding: 28px 24px 26px; text-align: center; }
+  .bhc-sp-title { margin: 0 0 18px; font-size: clamp(26px, 2.2vw, 34px); line-height: 1.2; font-weight: 700; color: var(--brand-ink, #146b34); text-transform: none; letter-spacing: 0; }
+  .bhc-sp-form { display: flex; align-items: center; gap: 8px; max-width: 560px; margin: 0 auto; padding: 6px 6px 6px 22px; border: 1px solid var(--brand-line, #cfe3d6); border-radius: 999px; background: #fff; box-shadow: 0 6px 20px rgba(27, 143, 69, 0.12); }
+  .bhc-sp-form:focus-within { border-color: var(--brand-text, #1b8f45); box-shadow: 0 0 0 3px rgba(27, 143, 69, 0.2), 0 6px 20px rgba(27, 143, 69, 0.12); }
+  .bhc-sp-input { flex: 1 1 auto; min-width: 0; height: 40px; border: 0; outline: none; background: transparent; font-size: 16px; color: #042e1d; }
+  .bhc-sp-input::placeholder { color: #6b7a70; }
+  .bhc-sp-input::-webkit-search-cancel-button { cursor: pointer; }
+  .bhc-sp-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--brand-deep, #157438); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; transition: background-color 150ms ease; }
+  .bhc-sp-btn:focus-visible { outline: 2px solid var(--brand-ink, #146b34); outline-offset: 2px; }
+  .bhc-sp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .bhc-sp-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px 4px 8px; border: 1px solid var(--brand-line, #cfe3d6); border-radius: 999px; background: #fff; color: var(--brand-ink, #146b34); font-size: 13px; font-weight: 500; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; }
+  .bhc-sp-chip svg { color: var(--brand-text, #1b8f45); }
+  .bhc-sp-chip:focus-visible { outline: 2px solid var(--brand-text, #167237); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .bhc-sp-btn:hover { background: var(--brand-ink, #146b34); }
+    .bhc-sp-chip:hover { border-color: var(--brand-text, #1b8f45); background: var(--brand-tint, #e8f3e3); color: var(--brand-ink, #146b34); text-decoration: none; }
+  }
+  html.bhc-sp-open .bhc-sp-inner { animation: bhcSpIn 200ms ease-out both; }
+  @keyframes bhcSpIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { html.bhc-sp-open .bhc-sp-inner { animation: none; } }
+}
+/* 2026-12-09: Trang chu > San pham: VONG SAN PHAM kieu PepsiCo (js/product-carousel.js, Content-HomePage.liquid .bhc-pc), thay bang chuyen 3 dong (.bhc-pmq). */
+.bhc-pc { --pc-h: clamp(260px, 30vw, 400px); padding: 4px 0 56px; }
+.bhc-pc-tabs { display: flex; gap: 4px; width: fit-content; max-width: calc(100% - 32px); margin: 0 auto 28px; padding: 6px; border-radius: 999px; background: var(--brand-tint); overflow-x: auto; scrollbar-width: none; }
+.bhc-pc-tabs::-webkit-scrollbar { display: none; }
+.bhc-pc-tabs[hidden] { display: none; }
+.bhc-pc-tab { flex: none; min-height: 44px; padding: 8px 22px; border: 0; border-radius: 999px; background: transparent; color: var(--brand-ink); font-size: 16px; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+.bhc-pc-tab[aria-selected="true"] { background: var(--brand-deep); color: #fff; }
+.bhc-pc-tab:focus-visible { outline: 3px solid var(--brand-text); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .bhc-pc-tab:not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--brand-primary) 22%, #fff); } }
+.bhc-pc-view { position: relative; max-width: var(--max-w, 1448px); margin: 0 auto; padding: 0 clamp(12px, 3vw, 40px); }
+.bhc-pc-stage { position: relative; height: var(--pc-h); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.bhc-pc.is-ready .bhc-pc-item { position: absolute; top: 0; left: 50%; width: var(--pc-h); height: var(--pc-h); transform-origin: 50% 50%; transition: transform 450ms cubic-bezier(.22, .61, .36, 1), opacity 300ms ease; -webkit-tap-highlight-color: transparent; }
+.bhc-pc-item { display: block; border-radius: 16px; cursor: pointer; }
+.bhc-pc-item img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+.bhc-pc-item.is-hidden { pointer-events: none; }
+.bhc-pc-item.is-out { display: none !important; } /* !important: thang display:block cua kieu chung */
+.bhc-pc-item:focus-visible { outline: 3px solid var(--brand-text); outline-offset: 4px; }
+.bhc-pc-nav { position: absolute; top: calc(var(--pc-h) / 2); z-index: 20; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--brand-deep); color: #fff; cursor: pointer; transform: translateY(-50%); transition: background-color 200ms ease, transform 200ms ease; }
+.bhc-pc-nav.is-prev { left: clamp(8px, 3vw, 40px); }
+.bhc-pc-nav.is-next { right: clamp(8px, 3vw, 40px); }
+.bhc-pc-nav:focus-visible { outline: 3px solid var(--brand-text); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .bhc-pc-nav:hover { background: var(--brand-ink); transform: translateY(-50%) scale(1.06); } }
+.bhc-pc.is-single .bhc-pc-nav { display: none; }
+.bhc-pc-cap { margin-top: 12px; padding: 0 16px; text-align: center; }
+.bhc-pc-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 30px; border-radius: 999px; background: var(--brand-deep); color: #fff; font-size: 16px; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color 200ms ease; }
+.bhc-pc-cta:hover, .bhc-pc-cta:focus { color: #fff; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .bhc-pc-cta:hover { background: var(--brand-ink); } }
+.bhc-pc-cta:focus-visible { outline: 3px solid var(--brand-text); outline-offset: 3px; }
+.bhc-pc-name { max-width: 36ch; min-height: 2.6em; margin: 0 auto 14px; color: var(--brand-ink); font-size: clamp(18px, 1.5vw, 22px); font-weight: 700; line-height: 1.3; display: flex; align-items: center; justify-content: center; }
+/* Khong co JS: hang ngang cuon duoc */
+.bhc-pc:not(.is-ready) .bhc-pc-stage { display: flex; gap: 24px; height: auto; padding: 0 16px 8px; overflow-x: auto; }
+.bhc-pc:not(.is-ready) .bhc-pc-item { flex: 0 0 180px; height: 180px; }
+.bhc-pc:not(.is-ready) .bhc-pc-nav, .bhc-pc:not(.is-ready) .bhc-pc-cap { display: none; }
+@media (max-width: 640px) {
+  .bhc-pc { --pc-h: 230px; padding-bottom: 40px; }
+  .bhc-pc-tabs { margin-bottom: 20px; }
+  .bhc-pc-tab { padding: 8px 16px; font-size: 15px; }
+  .bhc-pc-nav { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhc-pc.is-ready .bhc-pc-item, .bhc-pc-nav, .bhc-pc-tab { transition: none; }
+}
+/* 2026-12-09: menu dau trang (may tinh): BO dau tam giac canh ten muc cap 1 (nguoi dung yeu cau: tam giac sat chu, menu bi bo o man nho).
+   Muc nao co menu con van xo ra khi re chuot / bam nhu cu. Ten muc LUON MOT DONG (nguoi dung chon), khoang cach giua cac muc toi thieu ~10px:
+   man nho thi chu nho lai theo bac (15 -> 13 -> 12,5 -> 11,5 -> 11px), logo va nut "Hop tac cung BHC" gon lai de du cho.
+   !important: thang cac dong padding !important cu o tren (2026-12-07). */
+@media (min-width: 992px) {
+  #header .navbar-elixir .navbar-nav > li > .dropdown-indicator::after { display: none; }
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { white-space: nowrap; }
+  #header .lang-dropdown { flex-shrink: 0; } /* co nho thi la co bi bop mat (truoc day) */
+  /* 2026-12-09 (nguoi dung yeu cau): menu don sang PHAI, sat cum tim kiem / Hop tac cung BHC; khoang trong du nam giua logo va menu. */
+  #header .navbar-elixir .navbar-collapse > .navbar-nav { margin-left: auto !important; }
+  #header .navbar-elixir .navbar-collapse > .ms-auto { margin-left: clamp(10px, 1.6vw, 28px) !important; }
+}
+@media (min-width: 1500px) {
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { padding-left: 11px !important; padding-right: 11px !important; }
+}
+@media (min-width: 992px) and (max-width: 1499.98px) {
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { padding-left: 10px !important; padding-right: 10px !important; }
+}
+@media (min-width: 992px) and (max-width: 1365.98px) {
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { padding-left: 9px !important; padding-right: 9px !important; }
+}
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { padding-left: 8px !important; padding-right: 8px !important; }
+  #header .navbar-elixir .navbar-brand > img { height: 48px !important; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { padding-left: 6px !important; padding-right: 6px !important; font-size: 11.5px; }
+  #header .navbar-elixir .navbar-brand > img { height: 42px !important; }
+  /* !important: .btn-break-text cua theme (<=1024px) ep ngat tung chu (break-all, rong 110px) -> "Hop tac cu|ng BHC". */
+  #header a.btn-gta { white-space: nowrap !important; word-break: normal !important; overflow-wrap: normal !important; width: auto !important; padding-left: 12px !important; padding-right: 12px !important; font-size: 12.5px; }
+  #header a.btn-gta > span { display: inline !important; }
+  #header a.btn-gta { margin-left: 4px !important; }
+  #header .lang-dropdown { margin-left: 4px !important; }
+}
+@media (min-width: 992px) and (max-width: 1099.98px) {
+  #header .navbar-elixir .navbar-nav > .nav-item > .nav-link, #header .navbar-elixir .navbar-nav > li > a { padding-left: 5px !important; padding-right: 5px !important; font-size: 11px; letter-spacing: -0.01em; }
+  #header .navbar-elixir .navbar-brand > img { height: 32px !important; }
+  #header a.btn-gta { padding-left: 8px !important; padding-right: 8px !important; font-size: 11px; margin-left: 4px !important; }
+  #header .lang-dropdown { margin-left: 2px !important; }
+  #header .lang-dropdown .bhc-lang-toggle { padding-right: 12px !important; }
+}
+/* 2026-12-09: trang Khung phat trien ben vung / Khung quan tri cong ty (.bhc-kf, Content-KhungQuanTriRuiRoPhatTrien.liquid, js/khung-framework.js).
+   Dau trang: dong dan lon + hinh 2D chuyen dong (SVG, CSS). Duoi: hang nhan (chuan muc / nguyen tac) va the danh so cho tung y. */
+.bhc-kf { padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 6vw, 88px); background: linear-gradient(180deg, #fff 0%, var(--brand-tint) 100%); }
+.bhc-kf-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr); align-items: center; gap: clamp(24px, 5vw, 72px); }
+.bhc-kf-lead { position: relative; padding-left: 22px; }
+.bhc-kf-lead::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 4px; border-radius: 4px; background: var(--brand-gradient); }
+.bhc-kf .bhc-kf-leadp, .bhc-kf .bhc-kf-leadp * { margin: 0; color: var(--brand-ink); font-family: "SF-Pro-Bold", system-ui, "Segoe UI", Arial, sans-serif; font-size: clamp(20px, 2.1vw, 28px); font-weight: 700; line-height: 1.45; letter-spacing: -0.01em; text-align: left; }
+.bhc-kf-art { justify-self: center; width: min(100%, 420px); aspect-ratio: 1; }
+.bhc-kf-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Hinh minh hoa: mau theo token thuong hieu */
+.bhc-kf .kf-ring { fill: none; stroke: var(--brand-line); stroke-width: 2; stroke-dasharray: 4 10; }
+.bhc-kf .kf-ring2 { stroke: color-mix(in srgb, var(--brand-primary) 35%, #fff); stroke-dasharray: 2 8; }
+.bhc-kf .kf-petal text, .bhc-kf .kf-node text, .bhc-kf .kf-eco { fill: var(--brand-ink); font-family: "SF-Pro-Bold", system-ui, sans-serif; font-weight: 700; text-anchor: middle; }
+.bhc-kf .kf-petal text { font-size: 30px; }
+.bhc-kf .kf-petal text.kf-sub { font-size: 13px; font-weight: 600; fill: var(--brand-deep); }
+.bhc-kf .kf-core { fill: #fff; }
+.bhc-kf .kf-stem { stroke: var(--brand-deep); stroke-width: 4; stroke-linecap: round; }
+.bhc-kf .kf-leaf { fill: var(--brand-dark); }
+.bhc-kf .kf-leaf-r { fill: var(--brand-primary); }
+.bhc-kf .kf-orbit circle { fill: var(--brand-light); }
+.bhc-kf .kf-halo { fill: color-mix(in srgb, var(--brand-primary) 12%, #fff); }
+.bhc-kf .kf-node line { stroke: var(--brand-line); stroke-width: 2; stroke-dasharray: 3 6; }
+.bhc-kf .kf-node text { font-size: 11px; font-weight: 600; }
+.bhc-kf .kf-shield-path { fill: var(--brand-dark); }
+.bhc-kf .kf-check { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.bhc-kf .kf-eco { font-size: 14px; letter-spacing: 0.08em; fill: color-mix(in srgb, var(--brand-ink) 70%, #fff); }
+/* Chuyen dong (cham, lap lai nhe) */
+.bhc-kf .kf-spin, .bhc-kf .kf-spin-r { transform-box: view-box; transform-origin: 50% 50%; }
+.bhc-kf .kf-spin { animation: bhcKfSpin 60s linear infinite; }
+.bhc-kf .kf-spin-r { animation: bhcKfSpin 80s linear infinite reverse; }
+.bhc-kf .kf-petal { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; transform: scale(.6); }
+.bhc-kf .kf-sprout, .bhc-kf .kf-shield { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; transform: scale(.4); }
+.bhc-kf .kf-node { opacity: 0; }
+.bhc-kf .kf-node circle, .bhc-kf .kf-node text { transform-box: fill-box; transform-origin: 50% 50%; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-petal { animation: bhcKfPop 700ms cubic-bezier(.22, 1, .36, 1) forwards, bhcKfBreath 6s ease-in-out 1s infinite; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-p2 { animation-delay: 150ms, 1.6s; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-p3 { animation-delay: 300ms, 2.2s; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-sprout, .bhc-kf.is-ready .bhc-kf-art.is-in .kf-shield { animation: bhcKfGrow 900ms cubic-bezier(.22, 1, .36, 1) 450ms forwards; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-leaf-l { transform-box: fill-box; transform-origin: 100% 100%; animation: bhcKfSway 5s ease-in-out 1.4s infinite; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-leaf-r { transform-box: fill-box; transform-origin: 0% 100%; animation: bhcKfSway 5s ease-in-out 1.9s infinite reverse; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node { animation: bhcKfFade 600ms ease-out forwards; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node:nth-child(2) { animation-delay: 150ms; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node:nth-child(3) { animation-delay: 300ms; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node:nth-child(4) { animation-delay: 450ms; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node line { animation: bhcKfDash 2.4s linear infinite; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node circle { animation: bhcKfBreath 5s ease-in-out 1s infinite; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node:nth-child(2) circle { animation-delay: 2s; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node:nth-child(3) circle { animation-delay: 3s; }
+.bhc-kf.is-ready .bhc-kf-art.is-in .kf-node:nth-child(4) circle { animation-delay: 4s; }
+.bhc-kf:not(.is-ready) .kf-petal, .bhc-kf:not(.is-ready) .kf-sprout, .bhc-kf:not(.is-ready) .kf-shield, .bhc-kf:not(.is-ready) .kf-node { opacity: 1; transform: none; }
+@keyframes bhcKfSpin { to { transform: rotate(360deg); } }
+@keyframes bhcKfPop { to { opacity: 1; transform: scale(1); } }
+@keyframes bhcKfGrow { to { opacity: 1; transform: scale(1); } }
+@keyframes bhcKfFade { to { opacity: 1; } }
+@keyframes bhcKfBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@keyframes bhcKfSway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+@keyframes bhcKfDash { to { stroke-dashoffset: -18; } }
+/* Hang nhan */
+.bhc-kf-tags { margin: clamp(28px, 4vw, 48px) 0 0; padding: 20px 24px; border: 1px solid var(--brand-line); border-radius: 16px; background: #fff; }
+.bhc-kf-tags-title { margin: 0 0 12px; color: var(--brand-deep); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.bhc-kf-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.bhc-kf-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--brand-line); border-radius: 999px; background: var(--brand-tint); color: var(--brand-ink); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.bhc-kf-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-dark); flex: none; }
+.bhc-kf-chip.is-strong { background: var(--brand-deep); border-color: transparent; color: #fff; }
+.bhc-kf-chip.is-strong::before { background: var(--brand-light); }
+.bhc-kf.is-ready .bhc-kf-tags .bhc-kf-chip { opacity: 0; transform: translateY(6px); }
+.bhc-kf.is-ready .bhc-kf-tags.is-in .bhc-kf-chip { animation: bhcKfUp 450ms cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 80ms) forwards; }
+/* The y chinh */
+.bhc-kf-body { margin-top: clamp(28px, 4vw, 48px); }
+.bhc-kf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.bhc-kf-card { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 24px 24px 26px; border: 1px solid var(--brand-line); border-radius: 20px; background: #fff; box-shadow: 0 10px 30px rgba(4, 46, 29, 0.06); overflow: hidden; transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease; }
+.bhc-kf-card::after { content: ""; position: absolute; right: -50px; bottom: -50px; width: 140px; height: 140px; border-radius: 50%; background: var(--brand-tint); pointer-events: none; }
+.bhc-kf-card > * { position: relative; z-index: 1; }
+.bhc-kf-card-head { display: flex; align-items: center; justify-content: space-between; }
+.bhc-kf-num { color: color-mix(in srgb, var(--brand-primary) 45%, #fff); font-family: "SF-Pro-Bold", system-ui, sans-serif; font-size: 34px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.bhc-kf-ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--brand-tint); color: var(--brand-deep); }
+.bhc-kf-ico svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bhc-kf .bhc-kf-card-text, .bhc-kf .bhc-kf-card-text * { margin: 0; color: #042e1d; font-size: 16px; line-height: 1.65; text-align: left; }
+.bhc-kf-card.is-assured { border-color: color-mix(in srgb, var(--brand-dark) 45%, #fff); background: linear-gradient(160deg, #fff 55%, var(--brand-tint) 100%); }
+@media (hover: hover) and (pointer: fine) { .bhc-kf-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--brand-primary) 50%, #fff); box-shadow: 0 18px 40px rgba(4, 46, 29, 0.12); } }
+.bhc-kf.is-ready .bhc-kf-card { opacity: 0; transform: translateY(16px); }
+.bhc-kf.is-ready .bhc-kf-card.is-in { animation: bhcKfUp 600ms cubic-bezier(.22, 1, .36, 1) calc(var(--i, 0) * 110ms) forwards; }
+@keyframes bhcKfUp { to { opacity: 1; transform: none; } }
+/* Khoi con lai cua trang (anh...) nam duoi the */
+.bhc-kf-body .bhc-flow { margin-top: 28px; }
+.bhc-kf-body .bhc-flow:empty { display: none; }
+@media (max-width: 991.98px) {
+  .bhc-kf-hero { grid-template-columns: 1fr; }
+  .bhc-kf-art { order: -1; width: min(78vw, 340px); }
+}
+@media (max-width: 575.98px) {
+  .bhc-kf-card { padding: 20px; }
+  .bhc-kf-num { font-size: 28px; }
+  .bhc-kf-chip { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bhc-kf *, .bhc-kf *::before, .bhc-kf *::after { animation: none !important; transition: none !important; }
+  .bhc-kf .kf-petal, .bhc-kf .kf-sprout, .bhc-kf .kf-shield, .bhc-kf .kf-node, .bhc-kf.is-ready .bhc-kf-card, .bhc-kf.is-ready .bhc-kf-tags .bhc-kf-chip { opacity: 1 !important; transform: none !important; }
+}
+/* 2026-12-09: trang Lien he, khong co video: Tru so chinh / Van phong thuong mai CAN GIUA trong moi cot (khoi chu van canh trai, bieu tuong thang hang chu). */
+.page-contact .bhc-ct-col { display: flex; justify-content: center; }
+.page-contact .bhc-ct-box { width: fit-content; max-width: 100%; }
+.page-contact .bhc-ct-box .contact-text-item { display: flex; align-items: flex-start; gap: 10px; }
+.page-contact .bhc-ct-box .contact-text-item img { flex: none; margin-top: 2px; }
+.page-contact .bhc-ct-box .contact-text-item p { margin: 0; }
+/* 2026-12-09 (nguoi dung: hinh mot mau nhin xau): hinh minh hoa va the cua trang Khung co NHIEU MAU: xanh la (thuong hieu), xanh duong, vang dat, xanh ngoc.
+   Cac mau lay dung bang tong cua the thong tin co bieu tuong (product-gallery.css .bhc-pinfo-card, bhc-pinfo-icons.js TONE), khong them mau moi.
+   Chu trang tren nen dam (>= 4,5:1 o phan co chu: #157438, #1f6fb2, #9a5b2e, #0f8a8a). */
+.bhc-kf {
+  --kf-e1: var(--brand-light); --kf-e2: var(--brand-dark); --kf-e3: var(--brand-deep);
+  --kf-s1: #b9dbf5; --kf-s2: #1f6fb2; --kf-s3: var(--c-main2, #003768);
+  --kf-g1: #f6d58a; --kf-g2: #b7791f; --kf-g3: #9a5b2e;
+  --kf-t1: #b3e6e3; --kf-t2: #0f8a8a; --kf-t3: #0b6464;
+  background: radial-gradient(ellipse at 85% 10%, color-mix(in srgb, var(--kf-s1) 35%, transparent) 0%, transparent 45%), radial-gradient(ellipse at 10% 90%, color-mix(in srgb, var(--kf-g1) 35%, transparent) 0%, transparent 45%), linear-gradient(180deg, #fff 0%, var(--brand-tint) 100%);
+}
+.bhc-kf .kf-petal circle { opacity: .94; }
+.bhc-kf .kf-petal text, .bhc-kf .kf-petal text.kf-sub { fill: #fff; }
+.bhc-kf .kf-petal text { font-size: 34px; }
+.bhc-kf .kf-petal text.kf-sub { font-size: 14px; font-weight: 700; }
+.bhc-kf .kf-ring { stroke: color-mix(in srgb, var(--kf-s2) 35%, #fff); }
+.bhc-kf .kf-ring2 { stroke: color-mix(in srgb, var(--kf-g2) 45%, #fff); }
+.bhc-kf .kf-orbit circle:nth-child(1) { fill: var(--kf-g2); } .bhc-kf .kf-orbit circle:nth-child(2) { fill: var(--kf-s2); } .bhc-kf .kf-orbit circle:nth-child(3) { fill: var(--kf-t2); }
+.bhc-kf .kf-halo { fill: color-mix(in srgb, var(--kf-s1) 30%, #fff); }
+.bhc-kf .kf-node text { fill: #fff; font-weight: 700; }
+.bhc-kf .kf-node:nth-child(1) line { stroke: var(--kf-e2); } .bhc-kf .kf-node:nth-child(2) line { stroke: var(--kf-s2); }
+.bhc-kf .kf-node:nth-child(3) line { stroke: var(--kf-g2); } .bhc-kf .kf-node:nth-child(4) line { stroke: var(--kf-t2); }
+.bhc-kf .kf-node line { opacity: .55; }
+/* The: moi the mot tong mau (so, nen bieu tuong, vien tren) */
+.bhc-kf-card { --kc1: var(--kf-e1); --kc2: var(--kf-e2); --kc3: var(--kf-e3); border-top: 4px solid var(--kc2); }
+.bhc-kf-card:nth-child(4n+2) { --kc1: var(--kf-s1); --kc2: var(--kf-s2); --kc3: var(--kf-s3); }
+.bhc-kf-card:nth-child(4n+3) { --kc1: var(--kf-g1); --kc2: var(--kf-g2); --kc3: var(--kf-g3); }
+.bhc-kf-card:nth-child(4n+4) { --kc1: var(--kf-t1); --kc2: var(--kf-t2); --kc3: var(--kf-t3); }
+.bhc-kf-card .bhc-kf-num { color: var(--kc2); }
+.bhc-kf-card .bhc-kf-ico { background: linear-gradient(135deg, var(--kc1), var(--kc2)); color: #fff; }
+.bhc-kf-card::after { background: color-mix(in srgb, var(--kc1) 45%, #fff); }
+.bhc-kf-card.is-assured { border-color: var(--kc2); }
+/* Nhan: cham mau xoay vong theo bang mau */
+.bhc-kf-chip:nth-child(4n+2)::before { background: var(--kf-s2); } .bhc-kf-chip:nth-child(4n+3)::before { background: var(--kf-g2); } .bhc-kf-chip:nth-child(4n+4)::before { background: var(--kf-t2); }
+/* 2026-12-09 (nguoi dung: "bo vien, kieu Material 3"): bieu tuong trong tung vong E-S-G, qua cau mo phia sau.
+   The y chinh kieu Material 3: the TO MAU NEN (tonal), KHONG VIEN, bo goc 28px, khong bong khi dung yen; re chuot noi nhe.
+   2026-12-11 (nguoi dung: "bo cai la", "khong can 3 hinh tron 3D"): vong E-S-G va nut QTCT ve PHANG, mot mau dac, vien trang tach lop;
+   bo la trang tri, vien kinh, vet sang, gradient va bong. Mau dac dung tong dam cua bang 4 tong (chu trang >= 4,5:1). */
+.bhc-kf .kf-globe { stroke: #fff; stroke-width: 1.5; }
+.bhc-kf .kf-ico { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bhc-kf .kf-petal circle { opacity: 1; }
+.bhc-kf .kf-petal text { font-size: 36px; }
+.bhc-kf .kf-petal text.kf-sub { font-size: 15px; }
+.bhc-kf .kf-ring { stroke-dasharray: none; stroke: color-mix(in srgb, var(--brand-primary) 35%, #fff); stroke-width: 1.2; }
+.bhc-kf .kf-flat-e { fill: var(--kf-e3); }
+.bhc-kf .kf-flat-s { fill: var(--kf-s2); }
+.bhc-kf .kf-flat-g { fill: var(--kf-g3); }
+.bhc-kf .kf-flat-t { fill: var(--kf-t3); }
+.bhc-kf .kf-petal .kf-flat { stroke: #fff; stroke-width: 4; }
+.bhc-kf .kf-sprout .kf-core { stroke: color-mix(in srgb, var(--brand-primary) 30%, #fff); stroke-width: 2; }
+.bhc-kf .kf-core-ring { stroke: var(--kf-s2); }
+/* The kieu Material 3 (tonal, khong vien) */
+.bhc-kf-card, .bhc-kf-card:nth-child(n) { border: 0; border-top: 0; border-radius: 28px; padding: 28px 28px 30px; background: color-mix(in srgb, var(--kc1) 26%, #fff); box-shadow: none; }
+.bhc-kf-card::after { display: none; }
+.bhc-kf-card .bhc-kf-num { color: var(--kc3); }
+.bhc-kf-card .bhc-kf-ico { width: 56px; height: 56px; border-radius: 18px; background: color-mix(in srgb, var(--kc1) 70%, #fff); color: var(--kc3); }
+.bhc-kf-card.is-assured { border: 0; background: color-mix(in srgb, var(--kc1) 34%, #fff); }
+@media (hover: hover) and (pointer: fine) { .bhc-kf-card:hover { transform: translateY(-3px); border-color: transparent; box-shadow: 0 6px 18px rgba(4, 46, 29, 0.10); } }
+/* Hang nhan: be mat tonal, khong vien */
+.bhc-kf-tags { border: 0; border-radius: 28px; background: color-mix(in srgb, var(--brand-tint) 80%, #fff); padding: 22px 28px; }
+.bhc-kf-chip { border: 0; background: #fff; }
