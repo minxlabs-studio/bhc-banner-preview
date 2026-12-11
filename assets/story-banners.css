@@ -32,3 +32,11 @@ main.main #banner-side>.container>.banner-side .scene-esg.story-photo .story-ima
 .bhc-diag .trade-inserts .trade-coconut{left:17%;height:21%!important}
 .bhc-diag .trade-inserts .trade-cream{left:22%;height:31%!important;bottom:23%}
 .bhc-diag .bhc-diag-pane.is-left .bhc-diag-content{max-width:36%}
+
+/* Homepage sustainability banner: glass globe holding the rice / sugarcane / coconut landscape, no gold, natural light. */
+.banner-side.esg-dashboard{background:#1b8f45}
+.banner-side.esg-dashboard .esg-base{background:radial-gradient(ellipse at 78% 48%,#99ca4559,transparent 55%),linear-gradient(105deg,#14803f 0%,#1b8f45 45%,#0f6b38 100%)}
+.banner-side.esg-dashboard .esg-factory-layer,.banner-side.esg-dashboard .esg-fine-lines{display:none}
+.banner-side.esg-dashboard .esg-kicker{color:#d7efb0}
+.banner-side.esg-dashboard .esg-orbit{left:40%;top:3%;width:60%;height:94%;background:url(homepage-v82/esg-globe-eco.webp) center/contain no-repeat;filter:drop-shadow(0 18px 40px #05361c80)}
+.banner-side.esg-dashboard .esg-orbit::after{content:"NET ZERO";position:absolute;left:50%;bottom:4%;transform:translateX(-50%);padding:.45em 1.4em;border-radius:999px;background:#ffffffe6;color:#146331;font:700 clamp(10px,1vw,15px)/1 SF-Pro,Arial,sans-serif;letter-spacing:.22em;white-space:nowrap}
