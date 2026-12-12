@@ -1,0 +1,12 @@
+.sp-ver{position:absolute;left:24px;bottom:78px;z-index:20;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(6,45,26,.22);font-size:13px;color:#145c33}
+.sp-ver b{margin-right:6px}
+.sp-ver button{border:1px solid #cfe0cf;border-radius:999px;background:#fff;color:#145c33;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer}
+.sp-ver button[aria-pressed="true"]{background:#1B8F45;border-color:#1B8F45;color:#fff}
+.sp-ver button:focus-visible{outline:2px solid #99CA45;outline-offset:2px}
+.hero-v30-copy.sp-copy{position:absolute!important;left:5.5%;top:30%;width:31.5%;z-index:5;color:#fff;font-family:SF-Pro,Arial,sans-serif}
+.sp-copy .hero-kicker{font-weight:600;font-size:clamp(10px,.8vw,14px);letter-spacing:.12em;margin:0 0 24px;color:#fff}
+.sp-copy h2{font:700 clamp(30px,2.8vw,50px)/1.1 SF-Pro-Bold,Arial,sans-serif;letter-spacing:-.03em;margin:0 0 20px;color:#fff}
+.sp-copy p{font-size:clamp(13px,1.15vw,19px);line-height:1.5;color:#fff}
+.sp-copy a{display:inline-flex;gap:24px;align-items:center;margin-top:14px;padding:12px 22px;border-radius:32px;background:#fff;color:#1B6C36;font-weight:600;font-size:15px;text-decoration:none}
+.hero-v30-copy.sp-dark,.sp-copy.sp-dark .hero-kicker,.sp-copy.sp-dark h2,.sp-copy.sp-dark p{color:#0f5a2d!important}
+.sp-copy.sp-dark a{background:#1B8F45;color:#fff}
