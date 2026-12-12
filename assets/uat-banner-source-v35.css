@@ -4,3 +4,8 @@
 @media (min-width:1921px){.page-banner .img{margin:auto;max-height:500px;overflow:hidden}.page-banner .img img{width:100%}}
 @media (max-width:2560px){.page-banner-title{font-size:45px}}
 @media (max-width:1440px){.page-banner-title{font-size:46px}}
+
+/* Product-scatter banners keep their brand colours: no dark scrim over them */
+.page-banner:has(.img img[src*="uat-banners-v35/sp-"]:not([src*="sp-thuong-mai"]))::before,
+.page-banner:has(.img img[src*="uat-banners-v35/san-pham-"])::before{background:transparent!important}
+.page-banner:has(.img img[src*="uat-banners-v35/sp-"]) .page-banner-title{text-shadow:0 2px 16px rgba(6,55,23,.45)}
