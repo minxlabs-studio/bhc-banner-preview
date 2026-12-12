@@ -4,7 +4,6 @@
   if (!slide) return;
   var versions = [
     { src: 'assets/homepage-v85/ecosystem-products-1920x1080.jpg', name: 'Tràn khung' },
-    { src: 'assets/ecosystem-versions/ver-2.jpg', name: 'Tinh chỉnh' },
     { src: 'assets/ecosystem-versions/ver-3.jpg', name: 'Lưới thẻ', copy: 'light' },
     { src: 'assets/ecosystem-versions/ver-4.jpg', name: 'Rải nghiêng', copy: 'light' },
     { src: 'assets/ecosystem-versions/ver-5.jpg', name: 'Bục kính', copy: 'dark' }
