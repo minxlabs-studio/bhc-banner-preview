@@ -3,7 +3,7 @@
 .tl{text-shadow:0 0 14px rgba(11,110,52,.9),0 0 4px rgba(11,110,52,.8);position:absolute;z-index:6;white-space:nowrap;font-size:14px;color:rgba(255,255,255,.82);line-height:1.4;text-align:right;transform:translate(-100%,-50%)}
 .tl .n{font-size:12px;font-weight:700;letter-spacing:.16em;color:#C9E89B}
 .tl .t{font-size:22px;font-weight:700;letter-spacing:-.015em;color:#fff;margin:2px 0 0}
-.tl .v{font-size:30px;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.15}
+.tl .v{font-size:60px;font-weight:700;letter-spacing:-.035em;color:#fff;line-height:1.02;margin:2px 0 2px}.tl .v.k{font-size:34px}.tl .t{font-size:20px!important}
 </style></head>
 <body><div class="bg" id="bg"></div><svg id="s" width="1920" height="1080"></svg>
 <script>
@@ -52,5 +52,5 @@ const LB=[[124,180,'kho'],[220,225,'ban'],[400,145,'daily'],[580,205,'nguoi']];
 LB.forEach(([rr,a,ic],i)=>{const [x,y]=P(rr,a);const T=TIERS[i];
  if(i)wnode(s,x,y,32,ic,2.6);else{el('line',{x1:x-10,y1:y,x2:x-118,y2:y,stroke:'#fff','stroke-opacity':.7,'stroke-width':1.5},s);el('circle',{cx:x,cy:y,r:9,fill:'#fff'},s);el('circle',{cx:x,cy:y,r:16,fill:'none',stroke:'#fff','stroke-opacity':.6},s)}
  const d=document.createElement('div');d.className='tl';d.style.left=(x-(i?48:132))+'px';d.style.top=y+'px';
- d.innerHTML=`<div class="n">${T.n}</div><div class="t">${T.t}</div><div class="v">${T.v}</div>${i?T.u:'điểm xuất phát'}`;document.body.appendChild(d)});
+ d.innerHTML=`<div class="n">${T.n}</div><div class="t">${T.t}</div><div class="v${i?'':' k'}">${T.v}</div>${i?T.u:'điểm xuất phát'}`;document.body.appendChild(d)});
 </script></body></html>
