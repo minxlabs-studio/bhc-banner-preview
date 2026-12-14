@@ -1,5 +1,5 @@
 Style 20 · Ảnh thật 4 khung (v111, 14/12/2026) — theo ảnh mẫu "Banner chính tĩnh_Version2" của MINX.
-Nguồn: K-photo4.html (?v=a khung thẳng, ?v=b khung nghiêng, ?slot=1 hiện ô thay ảnh). Render: ./render.sh K-photo4.html out.png [scale]
+Nguồn: K-photo4.html (?t=0 không chữ = bản dùng chính từ 14/12 theo MINX; ?v=a khung thẳng, ?v=b khung nghiêng, ?slot=1 hiện ô thay ảnh). Render: ./render.sh K-photo4.html out.png [scale]
 Thứ tự khung = hành trình sản phẩm: 01 Truy xuất nguồn gốc → 02 Quản lý kho → 03 Quản lý vận tải → 04 Kết nối điểm bán.
 
 NGUỒN ẢNH TỪNG KHUNG

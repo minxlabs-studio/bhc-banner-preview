@@ -41,6 +41,13 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 body.showslot .slot{display:block}
 /* biến thể khung nghiêng */
 body.sk .p{width:540px}
+/* ?t=0: không chữ chú thích, ảnh cao hết banner */
+body.nt .lb,body.nt .gl,body.nt .ch:not(.keep),body.nt .bar,body.nt svg text,body.nt #s4,body.nt .sh{display:none}
+body.nt .p{height:1072px}
+body.nt .p .tp{height:240px}
+body.nt .ntstrip{display:block}
+.ntstrip{display:none;position:absolute;left:0;bottom:0;width:1920px;height:8px;background:linear-gradient(90deg,#0F8A44,#54A147,#91C749)}
+body.nt .ch.keep .tx{display:none}
 </style></head><body>
 
 <!-- 01 TRUY XUẤT NGUỒN GỐC · ảnh thật nhà máy & vùng mía Tây Ninh (ảnh trên website BHC) -->
@@ -49,9 +56,9 @@ body.sk .p{width:540px}
 <svg width="474" height="910" id="s1"></svg>
 <div class="gl" style="left:40px;top:186px">Ruộng mía · Tây Ninh</div>
 <div class="gl" style="left:296px;top:262px">Nhà máy đường</div>
-<div class="ch" style="left:40px;top:432px;width:394px;display:flex;gap:16px;align-items:center;padding:14px 16px">
+<div class="ch keep" id="c1" style="left:40px;top:432px;width:394px;display:flex;gap:16px;align-items:center;padding:14px 16px">
  <img src="img/bien-hoa-pure.png" style="height:118px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))">
- <div style="flex:1"><div class="k">Truy xuất theo lô</div><b>Đường Biên Hòa Pure</b>
+ <div class="tx" style="flex:1"><div class="k">Truy xuất theo lô</div><b>Đường Biên Hòa Pure</b>
  <div style="margin-top:6px;color:#6E6F72">Vùng nguyên liệu → Nhà máy<br>→ Kho → Điểm bán</div></div>
  <svg id="qr" width="70" height="70" style="position:relative;flex:0 0 70px"></svg>
 </div>
@@ -88,7 +95,7 @@ body.sk .p{width:540px}
 <div class="slot"><i style="left:40px;top:300px;width:394px;height:290px"></i><span>Ô ảnh 04 · 948×1820 px (2x) · chủ thể: kệ hàng BHC tại điểm bán, vùng vàng (y 300–590)</span></div>
 </div>
 
-<div class="bar"><img class="lg" src="logo-green.png" alt=""><i class="vl"></i>
+<div class="ntstrip"></div><div class="bar"><img class="lg" src="logo-green.png" alt=""><i class="vl"></i>
 <div class="eb">CÔNG NGHỆ BHC</div><h1>Hệ sinh thái số. Kết nối giá trị.</h1>
 <div class="rt">Từ vùng nguyên liệu đến điểm bán,<br><b>dữ liệu thông suốt trên một nền tảng.</b></div><div class="strip"></div></div>
 
@@ -101,7 +108,7 @@ if(V==='b'){ // khung nghiêng: mỗi khung là hình bình hành, khe trắng 8
   P.forEach((p,i)=>{const x=i*482-(i?k/2:0);p.style.left=x+'px';
     const a=i?k:0,b=i<3?k:0;p.style.width=(474+(i?k/2:0)+(i<3?k/2:0))+'px';
     const W=parseFloat(p.style.width);
-    p.style.clipPath=`polygon(${a}px 0,${W}px 0,${W-b}px 910px,0 910px)`;
+    p.style.clipPath=`polygon(${a}px 0,${W}px 0,${W-b}px 100%,0 100%)`;
     p.querySelectorAll('.lb,.ch,.gl,svg,.slot').forEach(e=>{e.style.marginLeft=(i?k/2:0)+'px'})});
 }else P.forEach((p,i)=>p.style.left=(i*482)+'px');
 
@@ -146,4 +153,13 @@ const st=document.getElementById('studio');
   st.appendChild(im);
   const sh=document.createElement('div');sh.style.cssText=`position:absolute;left:${x-10}px;top:592px;width:${h*.62}px;height:16px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.28),rgba(0,0,0,0) 70%);z-index:1`;st.appendChild(sh)});
 document.getElementById('s4').innerHTML=`<path d="M200 230 C 230 260, 250 300, 262 330" fill="none" stroke="#0F8A44" stroke-width="1.6" stroke-dasharray="2 6"/><circle cx="262" cy="334" r="5" fill="#0F8A44"/>`;
+if(q.get('t')==='0'){document.body.classList.add('nt');
+ const B=[[1200,-1945,-114,1.188],[1120,-744,-23,1.167],[1120,-1125,-35,1.167]];
+ B.forEach(([h,x,y,k],i)=>{const p=P[i],ph=p.querySelector('.ph');ph.style.backgroundSize='auto '+h+'px';ph.style.backgroundPosition=x+'px '+y+'px';
+  const sv=p.querySelector('svg');sv.style.transformOrigin='237px 0';sv.style.transform='scale('+k+')'});
+ const c=document.getElementById('c1');c.style.cssText+=';left:auto;right:40px;top:600px;width:auto;gap:18px;padding:16px 18px';
+ c.querySelector('img').style.height='150px';const qr=document.getElementById('qr');qr.setAttribute('width',96);qr.setAttribute('height',96);qr.style.flex='0 0 96px';qr.setAttribute('viewBox','0 0 70 70');
+ const st=document.getElementById('studio');st.style.top='40px';st.style.bottom='auto';st.style.height='910px';st.style.transformOrigin='237px 600px';st.style.transform='scale(1.1)';
+ document.querySelector('#s1 path:nth-of-type(2)')&&document.querySelectorAll('#s1 path')[1].setAttribute('d','M380 340 C 420 400, 430 470, 400 500');
+}
 </script></body></html>
