@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="helpers.js"></script><script src="copy.js"></script>
+<style>.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;background:radial-gradient(circle at 1250px 585px,#123522 0%,#0C2316 38%,#06120A 100%)}</style></head>
+<body class="dark"><div class="bg"></div><svg id="s" width="1920" height="1080"><defs>
+<linearGradient id="g" x1="900" y1="120" x2="1780" y2="1000" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#99CA45"/><stop offset=".55" stop-color="#5A9E33"/><stop offset="1" stop-color="#1B8F45"/></linearGradient>
+<radialGradient id="core"><stop offset="0" stop-color="#99CA45" stop-opacity=".28"/><stop offset="1" stop-color="#99CA45" stop-opacity="0"/></radialGradient>
+<filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+<script>
+copy({logo:'logo-white.png'});
+const s=document.getElementById('s'),r=rng(41),CX=1250,CY=585,K=.76;
+const pt=(R,a)=>[CX+R*K*Math.cos(a),CY+R*K*Math.sin(a)];
+const arc=(R,a0,a1,w,op,p)=>{const [x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),lg=(a1-a0)>Math.PI?1:0;return el('path',{d:`M${x0.toFixed(1)} ${y0.toFixed(1)} A${R*K} ${R*K} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`,fill:'none',stroke:'url(#g)','stroke-width':w,'stroke-opacity':op,'stroke-linecap':'round'},p)};
+el('circle',{cx:CX,cy:CY,r:300*K,fill:'url(#core)'},s);
+const G=el('g',{filter:'url(#gl)'},s);
+// faint full guide circles
+[150,232,318,404].forEach(R=>el('circle',{cx:CX,cy:CY,r:R*K,fill:'none',stroke:'#99CA45','stroke-opacity':.10,'stroke-width':1},s));
+// main inner ring
+el('circle',{cx:CX,cy:CY,r:140*K,fill:'none',stroke:'url(#g)','stroke-width':2,'stroke-opacity':.9},G);
+const nodes=[];
+const rings=[[175,4,3],[205,3,5],[245,5,2.5],[275,4,6],[310,6,2],[345,3,4],[380,5,2.5],[420,4,1.5],[455,3,3]];
+rings.forEach(([R,n,w],ri)=>{let a=r()*Math.PI*2;for(let i=0;i<n;i++){const len=(Math.PI*2/n)*(.35+r()*.45),gap=(Math.PI*2/n)-len;
+ arc(R,a,a+len,w,.55+r()*.45,G);
+ if(r()<.55){const e=a+len,[x,y]=pt(R,e),[x2,y2]=pt(R+(r()<.5?-18:18),e+.06);el('path',{d:`M${x} ${y} L${x2} ${y2}`,stroke:'#99CA45','stroke-width':1.2,'stroke-opacity':.8},G);el('circle',{cx:x2,cy:y2,r:4.5,fill:'#99CA45'},G);nodes.push([x2,y2])}
+ a+=len+gap}});
+// tick ring
+for(let i=0;i<180;i++){const a=i/180*Math.PI*2,[x,y]=pt(490,a),[x2,y2]=pt(i%15==0?505:497,a);el('line',{x1:x,y1:y,x2,y2,stroke:'#99CA45','stroke-opacity':i%15==0?.5:.18},s)}
+// center logo
+el('circle',{cx:CX,cy:CY,r:112*K,fill:'#0C2316',stroke:'#99CA45','stroke-opacity':.35},s);
+el('image',{href:'logo-white.png',x:CX-62,y:CY-21.5,width:124,height:124*163/469},s);
+// callouts at 4 angles on outer ring
+[[-2.45,'r'],[-.62,''],[.62,''],[2.45,'r']].forEach(([a,al],k)=>{const [x,y]=pt(490,a),[x2,y2]=pt(540,a),ex=al?x2-40:x2+40;
+ el('path',{d:`M${x} ${y} L${x2} ${y2} H${ex}`,fill:'none',stroke:'#99CA45','stroke-opacity':.7},s);el('circle',{cx:x,cy:y,r:5,fill:'#99CA45'},s);
+ label(al?ex-10:ex+10,y2-34,ITEMS[k],al)});
+</script></body></html>
