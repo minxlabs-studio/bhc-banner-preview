@@ -1,6 +1,6 @@
 # v109b · Slide 5S ảnh thật: Shutterstock 2296085913 (CandyRetriever, giấy phép Standard gói Unlimited) + packshot thật BHC.
 # Chỉnh không dùng AI: thay chai rượu bằng hộp Cocoxim 1L (ghép lớp, giữ tay/áo người phía trước), thêm hộp Mom Cooks, nới nền trái bằng màu mép ảnh làm mờ.
-# Chạy từ gốc repo: python3 assets/family-lab-v109/src/real-photo.py assets/family-lab-v109/chien-luoc-5s-anh-that.jpg 1380 716
+# Chạy từ gốc repo: python3 assets/family-lab-v109/src/real-photo.py assets/family-lab-v109/chien-luoc-5s-anh-that.jpg
 import sys
 from PIL import Image, ImageFilter, ImageDraw
 M='assets/uat-sync-v79/media/'
@@ -28,9 +28,10 @@ for x in range(200): d.line([(x,0),(x,H)],fill=int(255*max(0,1-abs(x-100)/100)))
 seam=c.crop((X-100,0,X+100,H)).filter(ImageFilter.GaussianBlur(24)); c.paste(seam,(X-100,0),m)
 # 3) Mom Cooks box standing on the table in front of the pan (nothing in front of it)
 def put(f,cx,bottom,h):
-    p=Image.open(M+f).convert('RGBA'); w=int(p.width*h/p.height); p=p.resize((w,h),Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.5))
+    p=Image.open(M+f).convert('RGBA'); w=int(p.width*h/p.height); p=p.resize((w,h),Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.9))
     sh=Image.new('L',(w+60,50)); ImageDraw.Draw(sh).ellipse((15,18,w+45,36),fill=140); sh=sh.filter(ImageFilter.GaussianBlur(8))
     c.paste(Image.new('RGB',sh.size,(40,28,15)),(cx-w//2-30,bottom-30),sh)
     c.paste(p,(cx-w//2,bottom-h),p)
-put('2fc109147dc6e9.webp',int(sys.argv[2]) if len(sys.argv)>2 else 1352,int(sys.argv[3]) if len(sys.argv)>3 else 660,150)
+put('2fc109147dc6e9.webp',1462,842,124)
+put('95df59a7e10167.webp',1362,846,205)
 c.save(sys.argv[1],quality=90)
