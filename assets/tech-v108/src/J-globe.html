@@ -3,7 +3,8 @@
 .dark .lc .eb{color:#E3F2C9}.dark .lc p{color:rgba(255,255,255,.85)}
 .cta{display:inline-flex;align-items:center;gap:22px;margin-top:34px;background:#fff;color:#0F8A44;font-weight:700;font-size:15px;padding:15px 26px;border-radius:40px}
 .bl{position:absolute;z-index:5;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.12em;color:#fff;white-space:nowrap;text-align:center}
-.bl small{display:block;font-size:12px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.75);margin-top:2px}
+.bl .pl{display:inline-block;background:#fff;color:#0F8A44;font-size:13px;letter-spacing:.1em;padding:7px 14px;border-radius:30px;box-shadow:0 8px 20px -8px rgba(5,58,28,.6)}
+.bl small{font-size:13px !important;margin-top:6px !important;color:rgba(255,255,255,.9) !important;display:block;font-size:12px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.75);margin-top:2px}
 </style></head>
 <body class="dark"><div class="bg"></div><svg id="s" width="1920" height="1080"></svg>
 <script>
@@ -19,7 +20,7 @@ s.innerHTML=`<defs>
 <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9FFC8" stop-opacity=".2"/><stop offset=".5" stop-color="#E9FFC8"/><stop offset="1" stop-color="#E9FFC8" stop-opacity=".3"/></linearGradient>
 <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#064020" flood-opacity=".4"/></filter>
+<radialGradient id="halo"><stop offset=".55" stop-color="#E9FFC8" stop-opacity=".45"/><stop offset="1" stop-color="#E9FFC8" stop-opacity="0"/></radialGradient><filter id="bsh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#053A1C" flood-opacity=".5"/></filter><filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#064020" flood-opacity=".4"/></filter>
 <clipPath id="cp"><circle cx="${CX}" cy="${CY}" r="${R}"/></clipPath></defs>`;
 // 3D sphere projection
 const tx=-18*deg,ty=28*deg;
@@ -79,12 +80,18 @@ shield:'<path d="M24 5 L40 11 V23 C40 33 33 40 24 43 C15 40 8 33 8 23 V11 Z"/><p
 leaf:'<path d="M9 39 C9 19 21 9 40 8 C40 27 30 39 11 39Z"/><path d="M9 39 L28 20"/>'};
 // badges
 const B=[['kho','QUẢN LÝ KHO','98,6% tồn kho'],['xe','VẬN TẢI','128 chuyến'],['qr','TRUY XUẤT QR','theo từng lô'],['ban','ĐIỂM BÁN','12.400 điểm'],['chart','DỮ LIỆU','thời gian thực']];
-const pos=V=='a'?[[-150,450],[-50,420],[15,470],[160,450],[100,400]]:[[-150,395],[-40,435],[25,395],[120,395],[165,435]];
-B.forEach(([ic,t,u],i)=>{const [a,rr]=pos[i],x=CX+rr*Math.cos(a*deg),y=CY+rr*Math.sin(a*deg)*(V=='a'?.82:1),br=i%2?44:52;
- el('circle',{cx:x,cy:y,r:br+10,fill:'#E9FFC8','fill-opacity':.12,filter:'url(#soft)'},s);
- el('circle',{cx:x,cy:y,r:br,fill:'#fff',filter:'url(#sh)'},s);
- el('circle',{cx:x,cy:y,r:br+5,fill:'none',stroke:'url(#lg)','stroke-width':4},s);
- el('circle',{cx:x,cy:y,r:br+12,fill:'none',stroke:'#E9FFC8','stroke-opacity':.55,'stroke-dasharray':'3 5'},s);
- const k=br/52*1.05,gi=el('g',{transform:`translate(${x-24*k} ${y-24*k}) scale(${k})`,fill:'none',stroke:'#0F8A44','stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round'},s);gi.innerHTML=IC[ic];
- const d=document.createElement('div');d.className='bl';d.style.cssText=`left:${x}px;top:${y+br+18}px`;d.innerHTML=`${t}<small>${u}</small>`;document.body.appendChild(d)});
+const pos=V=='a'?[[-152,470],[-48,440],[14,480],[160,470],[100,415]]:[[-150,410],[-42,440],[22,410],[112,372],[166,450]];
+B.forEach(([ic,t,u],i)=>{const [a,rr]=pos[i],x=CX+rr*Math.cos(a*deg),y=CY+rr*Math.sin(a*deg)*(V=='a'?.82:1),br=60;
+ const ang=Math.atan2(y-CY,x-CX),sx=CX+Math.cos(ang)*(R+6),sy=CY+Math.sin(ang)*(R+6),ex=x-Math.cos(ang)*(br+16),ey=y-Math.sin(ang)*(br+16);
+ el('line',{x1:sx,y1:sy,x2:ex,y2:ey,stroke:'#E9FFC8','stroke-width':1.6,'stroke-dasharray':'2 6','stroke-opacity':.85},s);el('circle',{cx:sx,cy:sy,r:4,fill:'#fff',filter:'url(#soft)'},s);
+ el('circle',{cx:x,cy:y,r:br+30,fill:'url(#halo)'},s);
+ el('circle',{cx:x,cy:y,r:br+16,fill:'none',stroke:'#E9FFC8','stroke-opacity':.7,'stroke-width':1.2,'stroke-dasharray':'3 5'},s);
+ const pa=(r0,a0,a1)=>`M${x+r0*Math.cos(a0*deg)} ${y+r0*Math.sin(a0*deg)} A${r0} ${r0} 0 0 1 ${x+r0*Math.cos(a1*deg)} ${y+r0*Math.sin(a1*deg)}`;
+ el('path',{d:pa(br+16,-150,-40),fill:'none',stroke:'#E9FFC8','stroke-width':3.5,'stroke-linecap':'round',filter:'url(#glow)'},s);
+ el('path',{d:pa(br+16,30,110),fill:'none',stroke:'#E9FFC8','stroke-width':3.5,'stroke-linecap':'round',filter:'url(#glow)'},s);
+ el('circle',{cx:x,cy:y,r:br+7,fill:'url(#lg)',filter:'url(#bsh)'},s);
+ el('circle',{cx:x,cy:y,r:br,fill:'#fff'},s);
+ el('circle',{cx:x,cy:y,r:br-8,fill:'none',stroke:'#0F8A44','stroke-opacity':.15},s);
+ const k=1.32,gi=el('g',{transform:`translate(${x-24*k} ${y-24*k}) scale(${k})`,fill:'none',stroke:'#0F8A44','stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'},s);gi.innerHTML=IC[ic];
+ const d=document.createElement('div');d.className='bl';d.style.cssText=`left:${x}px;top:${y+br+26}px`;d.innerHTML=`<span class="pl">${t}</span><small>${u}</small>`;document.body.appendChild(d)});
 </script></body></html>
