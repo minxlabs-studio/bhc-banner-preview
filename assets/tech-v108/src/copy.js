@@ -1,0 +1,5 @@
+function copy(o){o=o||{};const d=document.createElement('div');d.className='lc';
+d.innerHTML=`<img src="${o.logo||'logo-green.png'}" alt=""><div class="eb">${o.eb||'Công nghệ · Dữ liệu chuỗi cung ứng'}</div><h1>${o.h||'Dữ liệu thông suốt.<br>Minh bạch từng lô.'}</h1><p>${o.p||'Kho, vận tải, điểm bán và truy xuất nguồn gốc<br>trên một nền tảng thống nhất.'}</p>`;document.body.appendChild(d)}
+const ITEMS=[{n:'01',t:'Quản lý kho',v:'98,6%',u:'độ chính xác tồn kho'},{n:'02',t:'Quản lý vận tải',v:'128',u:'chuyến đang chạy'},{n:'03',t:'Kết nối điểm bán',v:'12.400',u:'điểm bán kết nối'},{n:'04',t:'Truy xuất nguồn gốc',v:'QR',u:'theo từng lô hàng'}];
+function label(x,y,it,align){const d=document.createElement('div');d.className='lb';d.style.cssText=`left:${x}px;top:${y}px;${align==='r'?'transform:translateX(-100%);text-align:right':''}`;
+d.innerHTML=`<div class="n">${it.n}</div><div class="t">${it.t}</div><div><span class="v">${it.v}</span> ${it.u}</div>`;document.body.appendChild(d);return d}

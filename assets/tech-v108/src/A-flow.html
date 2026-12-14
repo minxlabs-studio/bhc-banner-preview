@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="helpers.js"></script><script src="copy.js"></script></head>
+<body class="light"><svg id="s" width="1920" height="1080"><defs>
+<linearGradient id="g" x1="700" x2="1560" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#99CA45" stop-opacity=".0"/><stop offset=".25" stop-color="#99CA45"/><stop offset=".6" stop-color="#5A9E33"/><stop offset="1" stop-color="#1B8F45"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#99CA45" stop-opacity=".35"/><stop offset="1" stop-color="#99CA45" stop-opacity="0"/></radialGradient></defs></svg>
+<script>
+copy();
+const s=document.getElementById('s'),r=rng(11);
+el('ellipse',{cx:1140,cy:560,rx:360,ry:260,fill:'url(#glow)'},s);
+const N=140,ends=[300,460,620,780],W=[1140,548];
+for(let i=0;i<N;i++){const t=i/(N-1),g=Math.min(3,Math.floor(t*4)),lt=(t*4-g);
+ const sy=150+t*820+(r()-.5)*30, wy=W[1]+(t-.5)*70, ey=ends[g]+(lt-.5)*46;
+ const d=`M660 ${sy.toFixed(1)} C ${880} ${(sy).toFixed(1)}, ${970+r()*40} ${wy.toFixed(1)}, ${W[0]} ${wy.toFixed(1)} S ${1340+r()*30} ${ey.toFixed(1)}, 1540 ${ey.toFixed(1)}`;
+ el('path',{d,fill:'none',stroke:'url(#g)','stroke-width':(i%9==0?1.6:.8),'stroke-opacity':(i%9==0?.9:.5)},s);
+ if(i%11==3){const p=s.lastChild,L=p.getTotalLength(),pt=p.getPointAtLength(L*(.35+r()*.5));el('circle',{cx:pt.x,cy:pt.y,r:2.6,fill:'#1B8F45'},s)}}
+ends.forEach((y,k)=>{el('line',{x1:1540,y1:y,x2:1570,y2:y,stroke:'#1B8F45','stroke-width':1.2},s);el('circle',{cx:1576,cy:y,r:5,fill:'#fff',stroke:'#1B8F45','stroke-width':2},s);label(1598,y-34,ITEMS[k])});
+el('circle',{cx:W[0],cy:W[1],r:7,fill:'#1B8F45'},s);el('circle',{cx:W[0],cy:W[1],r:16,fill:'none',stroke:'#1B8F45','stroke-opacity':.35},s);
+el('circle',{cx:W[0],cy:W[1],r:30,fill:'none',stroke:'#1B8F45','stroke-opacity':.15},s);
+</script></body></html>
