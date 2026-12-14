@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="data.js"></script><script src="helpers.js"></script>
+<style>
+.sweep{position:absolute;left:720px;top:320px;width:480px;height:480px;border-radius:50%;background:conic-gradient(from 20deg,rgba(153,202,69,0) 0deg,rgba(153,202,69,0) 290deg,rgba(153,202,69,.20) 360deg)}
+.core{position:absolute;left:790px;top:390px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(27,143,69,.22),rgba(16,41,27,.85) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.core img{width:270px}
+</style></head><body class="dark">
+<svg id="bg" width="1920" height="1080"></svg>
+<div class="sweep"></div>
+<div class="core"><img src="logo-white.png" alt=""><div class="mono" style="color:rgba(255,255,255,.55)">TRUNG TÂM ĐIỀU HÀNH SỐ</div></div>
+<svg id="fg" width="1920" height="1080"></svg>
+<script>
+const bg=document.getElementById('bg'),fg=document.getElementById('fg');
+const CX=960,CY=560;
+// grid
+for(let x=0;x<=1920;x+=48)el('line',{x1:x,y1:0,x2:x,y2:1080,stroke:'#fff','stroke-opacity':x%192?.025:.055},bg);
+for(let y=8;y<=1080;y+=48)el('line',{x1:0,y1:y,x2:1920,y2:y,stroke:'#fff','stroke-opacity':(y-8)%192?.025:.055},bg);
+// crosshair
+el('line',{x1:120,y1:CY,x2:1800,y2:CY,stroke:'#fff','stroke-opacity':.10},bg);
+el('line',{x1:CX,y1:200,x2:CX,y2:920,stroke:'#fff','stroke-opacity':.10},bg);
+for(let x=160;x<=1760;x+=40)if(Math.abs(x-CX)>340)el('line',{x1:x,y1:CY-(x%200?3:7),x2:x,y2:CY+(x%200?3:7),stroke:'#fff','stroke-opacity':.25},bg);
+// rings
+const pol=(r,a)=>[CX+r*Math.cos((a-90)*Math.PI/180),CY+r*Math.sin((a-90)*Math.PI/180)];
+for(let a=0;a<360;a+=2){const L=a%30==0?16:a%10==0?10:5;const[p,q]=pol(340,a),[s,t]=pol(340-L,a);el('line',{x1:p,y1:q,x2:s,y2:t,stroke:a%30?'#fff':'#99CA45','stroke-opacity':a%30?.28:.9,'stroke-width':a%30?1:1.5},fg)}
+for(let a=0;a<360;a+=30){const[p,q]=pol(362,a);const t=el('text',{x:p,y:q+4,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#fff','fill-opacity':.4,'letter-spacing':'.1em'},fg);t.textContent=String(a).padStart(3,'0')}
+el('circle',{cx:CX,cy:CY,r:340,fill:'none',stroke:'#fff','stroke-opacity':.14},fg);
+el('circle',{cx:CX,cy:CY,r:310,fill:'none',stroke:'#fff','stroke-opacity':.08},fg);
+function arc(r,a1,a2,attrs){const[x1,y1]=pol(r,a1),[x2,y2]=pol(r,a2);return el('path',Object.assign({d:`M${x1} ${y1} A${r} ${r} 0 ${a2-a1>180?1:0} 1 ${x2} ${y2}`,fill:'none'},attrs),fg)}
+[[18,74],[112,128],[196,262],[300,318]].forEach(([a,b])=>arc(286,a,b,{stroke:'#99CA45','stroke-width':2.5,'stroke-opacity':.9}));
+[[80,104],[268,292]].forEach(([a,b])=>arc(286,a,b,{stroke:'#fff','stroke-width':1,'stroke-opacity':.35}));
+el('circle',{cx:CX,cy:CY,r:240,fill:'none',stroke:'#fff','stroke-opacity':.22,'stroke-dasharray':'2 7'},fg);
+el('circle',{cx:CX,cy:CY,r:172,fill:'none',stroke:'#5A9E33','stroke-opacity':.8,'stroke-width':1.5},fg);
+arc(196,200,340,{stroke:'#fff','stroke-opacity':.18,'stroke-width':6,'stroke-dasharray':'1 5'});
+// blips
+[[205,52],[226,148],[214,236],[198,318]].forEach(([r,a])=>{const[x,y]=pol(r,a);el('circle',{cx:x,cy:y,r:9,fill:'none',stroke:'#99CA45','stroke-opacity':.5},fg);el('circle',{cx:x,cy:y,r:3.5,fill:'#99CA45'},fg)});
+// stage brackets
+const B=(x,y,dx,dy)=>el('path',{d:`M${x} ${y+dy*34} V${y} H${x+dx*34}`,fill:'none',stroke:'#fff','stroke-opacity':.55,'stroke-width':1.5},fg);
+B(120,200,1,1);B(1800,200,-1,1);B(120,920,1,-1);B(1800,920,-1,-1);
+// panels
+const P=[
+ {x:150,y:262,n:'01',code:'WMS',t:'Quản lý kho',v:'98,6%',u:'độ chính xác tồn kho',viz:spark(118,46,16,5,'#99CA45'),bx:490,by:330,a:306},
+ {x:150,y:640,n:'02',code:'TMS',t:'Quản lý vận tải',v:'128',u:'chuyến đang chạy',viz:bars(118,46,14,7,'#99CA45',4),bx:490,by:708,a:234},
+ {x:1430,y:262,n:'03',code:'DMS',t:'Kết nối điểm bán',v:'12.400',u:'điểm bán kết nối',viz:spark(118,46,16,29,'#99CA45'),bx:1430,by:330,a:54},
+ {x:1430,y:640,n:'04',code:'QR · LOT',t:'Truy xuất nguồn gốc',v:'BH-1214',u:'lô đã xác thực',viz:qrsvg(58,'#fff'),bx:1430,by:708,a:126,st:'VERIFIED'}];
+P.forEach(p=>{panel(p.x,p.y,340,p);const[ex,ey]=pol(226,p.a);const mx=p.bx<CX?p.bx+60:p.bx-60;
+ el('path',{d:`M${p.bx} ${p.by} H${mx} L${ex} ${ey}`,fill:'none',stroke:'#99CA45','stroke-opacity':.55,'stroke-width':1},fg);
+ el('rect',{x:p.bx-3,y:p.by-3,width:6,height:6,fill:'#99CA45'},fg)});
+// corner telemetry
+const T=(x,y,s,anchor)=>{const t=el('text',{x,y,'font-size':12,'font-weight':700,'letter-spacing':'.14em',fill:'#fff','fill-opacity':.42,'text-anchor':anchor||'start'},fg);t.textContent=s};
+T(160,236,'BHC · CÔNG NGHỆ CHUỖI CUNG ỨNG');T(1760,236,'HỆ THỐNG · ĐỒNG BỘ THỜI GIAN THỰC','end');
+T(160,896,'10.9574°N  106.8426°E  ·  BIÊN HÒA');T(1760,896,'SYNC 14.12.2026  ·  UTC+7','end');
+</script></body></html>

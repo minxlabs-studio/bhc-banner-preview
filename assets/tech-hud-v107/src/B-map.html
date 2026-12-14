@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="data.js"></script><script src="helpers.js"></script>
+<style>
+.lc{position:absolute;left:150px;top:232px;width:480px}
+.lc img{width:210px;display:block}
+.lc .eb{color:#99CA45;margin:34px 0 14px}
+.lc h1{margin:0;font-size:52px;line-height:1.08;letter-spacing:-.03em;font-weight:700}
+.rows{margin-top:40px;border-top:1px solid rgba(255,255,255,.14)}
+.row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.row b{font-size:12px;letter-spacing:.14em;color:#99CA45}
+.row span{font-size:19px;font-weight:700}
+.row em{font-style:normal;font-size:12px;letter-spacing:.14em;font-weight:700;color:rgba(255,255,255,.5)}
+</style></head><body class="dark">
+<svg id="s" width="1920" height="1080"><defs>
+<filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+<radialGradient id="halo"><stop offset="0" stop-color="#99CA45" stop-opacity=".35"/><stop offset="1" stop-color="#99CA45" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="lc"><img src="logo-white.png" alt=""><div class="eb">Chuỗi cung ứng số · Toàn quốc</div><h1>Từ nhà máy<br>đến từng điểm bán.</h1>
+<div class="rows">
+<div class="row"><b>01</b><span>Quản lý kho</span><em>WMS</em></div>
+<div class="row"><b>02</b><span>Quản lý vận tải</span><em>TMS · GPS</em></div>
+<div class="row"><b>03</b><span>Kết nối điểm bán</span><em>DMS</em></div>
+<div class="row"><b>04</b><span>Truy xuất nguồn gốc</span><em>QR · LÔ</em></div>
+</div></div>
+<script>
+const s=document.getElementById('s'),C=DATA.cities;
+for(let x=0;x<=1920;x+=48)el('line',{x1:x,y1:0,x2:x,y2:1080,stroke:'#fff','stroke-opacity':.022},s);
+for(let y=8;y<=1080;y+=48)el('line',{x1:0,y1:y,x2:1920,y2:y,stroke:'#fff','stroke-opacity':.022},s);
+// lat/lon graticule labels
+const ln=(x1,y1,x2,y2,o)=>el('line',{x1,y1,x2,y2,stroke:'#fff','stroke-opacity':o||.08,'stroke-dasharray':'2 6'},s);
+[[300,'21°N'],[552,'16°N'],[805,'11°N']].forEach(([y,t])=>{ln(900,y,1790,y);const e=el('text',{x:1790,y:y-8,'text-anchor':'end','font-size':11,'font-weight':700,'letter-spacing':'.12em',fill:'#fff','fill-opacity':.35},s);e.textContent=t});
+// dots
+const routesTo=['Hà Nội','Hải Phòng','Đà Nẵng','Gia Lai','Ninh Hòa','Phan Rang','Tây Ninh','TP.HCM','Cần Thơ'];
+const H=C['Biên Hòa'];
+DATA.dots.forEach(([x,y])=>{el('circle',{cx:x,cy:y,r:1.6,fill:'#fff','fill-opacity':.3},s)});
+DATA.isl.forEach(([x,y])=>el('circle',{cx:x,cy:y,r:1.9,fill:'#fff','fill-opacity':.5},s));
+[170,330,520].forEach((r,i)=>el('circle',{cx:H[0],cy:H[1],r,fill:'none',stroke:'#fff','stroke-opacity':.07,'stroke-dasharray':i==1?'none':'3 6'},s));
+// halo at hub
+el('circle',{cx:H[0],cy:H[1],r:120,fill:'url(#halo)'},s);
+// routes
+const g1=el('g',{filter:'url(#gl)'},s),g2=el('g',{},s);
+routesTo.forEach((k,i)=>{const [x,y]=C[k];const dx=x-H[0],dy=y-H[1],L=Math.hypot(dx,dy);let ux=-dy/L,uy=dx/L;if(ux<0){ux=-ux;uy=-uy}const off=L*.16+8;
+ const cx=(x+H[0])/2+ux*off,cy=(y+H[1])/2+uy*off; const d=`M${H[0]} ${H[1]} Q${cx} ${cy} ${x} ${y}`;
+ el('path',{d,fill:'none',stroke:'#99CA45','stroke-width':3,'stroke-opacity':.6},g1);
+ el('path',{d,fill:'none',stroke:'#99CA45','stroke-width':1.4},g2);
+ // packet
+ const t=.62;const px=(1-t)*(1-t)*H[0]+2*(1-t)*t*cx+t*t*x,py=(1-t)*(1-t)*H[1]+2*(1-t)*t*cy+t*t*y;
+ if(L>60){el('circle',{cx:px,cy:py,r:3,fill:'#fff'},g2);}
+});
+// nodes
+const lab=(x,y,t,a,o)=>{const e=el('text',{x,y,'text-anchor':a||'start','font-size':13,'font-weight':700,'letter-spacing':'.06em',fill:'#fff','fill-opacity':o||.78},s);e.textContent=t};
+const L={'Hà Nội':[-14,5,'end'],'Hải Phòng':[14,5],'Đà Nẵng':[14,5],'Gia Lai':[-14,5,'end'],'Ninh Hòa':[14,5],'Phan Rang':[14,5],'Tây Ninh':[-14,5,'end'],'TP.HCM':[-16,22,'end'],'Cần Thơ':[-14,5,'end']};
+routesTo.forEach(k=>{const[x,y]=C[k];el('circle',{cx:x,cy:y,r:8,fill:'none',stroke:'#99CA45','stroke-opacity':.55},s);el('circle',{cx:x,cy:y,r:3.2,fill:'#99CA45'},s);const o=L[k];lab(x+o[0],y+o[1],k,o[2])});
+// hub
+[14,26,40].forEach((r,i)=>el('circle',{cx:H[0],cy:H[1],r,fill:'none',stroke:i?'#fff':'#99CA45','stroke-opacity':i?.22-.06*i:1,'stroke-width':i?1:1.5},s));
+el('circle',{cx:H[0],cy:H[1],r:5,fill:'#fff'},s);
+// hub callout
+el('path',{d:`M${H[0]+28} ${H[1]+28} L${H[0]+70} ${H[1]+70} H${H[0]+110}`,fill:'none',stroke:'#fff','stroke-opacity':.5},s);
+const cb=document.createElement('div');cb.className='pn';cb.style.cssText=`left:${H[0]+110}px;top:${H[1]+34}px;width:232px;min-height:0;padding:14px 18px`;
+cb.innerHTML='<i class="c1"></i><i class="c2"></i><div class="hd"><span><b>HUB</b>&nbsp;&nbsp;BIÊN HÒA</span><span class="st">LIVE</span></div><div style="margin-top:8px;font-size:13px;color:rgba(255,255,255,.65);line-height:1.5">Trung tâm điều phối · 9 tuyến</div>';document.body.appendChild(cb);
+// islands labels
+lab(C['Hoàng Sa'][0]-38,C['Hoàng Sa'][1]-26,'QĐ. HOÀNG SA','start',.55);
+lab(C['Trường Sa'][0]-56,C['Trường Sa'][1]-50,'QĐ. TRƯỜNG SA','start',.55);
+// corner telemetry
+const T=(x,y,t,a)=>{const e=el('text',{x,y,'text-anchor':a||'start','font-size':12,'font-weight':700,'letter-spacing':'.14em',fill:'#fff','fill-opacity':.4},s);e.textContent=t};
+T(1790,214,'MẠNG LƯỚI PHÂN PHỐI · THỜI GIAN THỰC','end');
+</script></body></html>

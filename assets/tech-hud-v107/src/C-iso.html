@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="data.js"></script><script src="helpers.js"></script>
+<style>
+.dark{background:radial-gradient(ellipse 65% 70% at 66% 55%,#143522 0%,#0F271A 50%,#091910 100%)}
+.lc{position:absolute;left:150px;top:300px;width:470px}
+.lc img{width:190px;display:block}
+.lc .eb{color:#99CA45;margin:36px 0 14px}
+.lc h1{margin:0;font-size:52px;line-height:1.08;letter-spacing:-.03em;font-weight:700}
+.lc p{margin:20px 0 0;font-size:18px;line-height:1.55;color:rgba(255,255,255,.7)}
+.tg{position:absolute;padding:9px 14px 10px;border:1px solid rgba(153,202,69,.55);background:rgba(10,27,17,.72);white-space:nowrap}
+.tg b{display:block;font-size:11px;letter-spacing:.16em;color:#99CA45}
+.tg span{display:block;margin-top:3px;font-size:17px;font-weight:700}
+</style></head><body class="dark">
+<svg id="s" width="1920" height="1080"><defs><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/></linearGradient>
+<mask id="fm"><rect width="1920" height="1080" fill="url(#fade)"/></mask></defs></svg>
+<div class="lc"><img src="logo-white.png" alt=""><div class="eb">Nền tảng vận hành số</div><h1>Mỗi kiện hàng.<br>Một dòng dữ liệu.</h1><p>Kho, dây chuyền, vận tải và điểm bán<br>kết nối trên cùng một hệ thống.</p></div>
+<script>
+const s=document.getElementById('s');const U=25,OX=1120,OY=372;
+const P=(x,y,z)=>[OX+(x-y)*.866*U,OY+(x+y)*.5*U-z*U];
+const G={floor:el('g',{mask:'url(#fm)'},s),hid:el('g',{},s),sec:el('g',{},s),glow:el('g',{filter:'url(#gl)',opacity:.75},s),pri:el('g',{},s),top:el('g',{},s)};
+const ST={pri:{stroke:'#99CA45','stroke-width':1.5,fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},sec:{stroke:'#fff','stroke-opacity':.42,'stroke-width':1,fill:'none'},hid:{stroke:'#fff','stroke-opacity':.16,'stroke-width':1,'stroke-dasharray':'3 4',fill:'none'},floor:{stroke:'#fff','stroke-opacity':.07,'stroke-width':1}};
+function line(pts,kind){const d='M'+pts.map(p=>P(...p).map(v=>v.toFixed(1)).join(' ')).join(' L');el('path',Object.assign({d},ST[kind]),G[kind]);if(kind=='pri')el('path',Object.assign({d},ST.pri,{'stroke-width':4}),G.glow)}
+function box(x0,y0,z0,x1,y1,z1,kind,hidden){kind=kind||'pri';
+ const v=(a,b,c)=>[a?x1:x0,b?y1:y0,c?z1:z0];
+ const E=[[0,0,0,1,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1],[1,0,0,1,1,0],[1,0,0,1,0,1],[0,1,0,1,1,0],[0,1,0,0,1,1],[0,0,1,1,0,1],[0,0,1,0,1,1],[1,1,0,1,1,1],[1,0,1,1,1,1],[0,1,1,1,1,1]];
+ E.forEach((e,i)=>{const back=i<3;if(back&&hidden===false)return;line([v(e[0],e[1],e[2]),v(e[3],e[4],e[5])],back?'hid':kind)})}
+// floor grid
+for(let i=-2;i<=26;i++)line([[i,-2,0],[i,22,0]],'floor');for(let j=-2;j<=22;j++)line([[-2,j,0],[26,j,0]],'floor');
+// ---- warehouse x2..12 y2..9 z0..5 roof ridge z7
+const X0=2,X1=12,Y0=2,Y1=9,ZH=5,ZR=7,YM=5.5;
+// interior racks (sec, faint)
+for(const ry of [3.6,6.2]){for(let x=3;x<=11;x+=2)line([[x,ry,0],[x,ry,4]],'hid');for(const z of [1.3,2.6,3.9])line([[3,ry,z],[11,ry,z]],'hid');
+}
+box(X0,Y0,0,X1,Y1,ZH,'pri');
+// roof
+line([[X0,Y0,ZH],[X0,YM,ZR],[X0,Y1,ZH]],'sec');line([[X1,Y0,ZH],[X1,YM,ZR],[X1,Y1,ZH]],'pri');line([[X0,YM,ZR],[X1,YM,ZR]],'pri');
+for(let x=X0+.5;x<X1;x+=.5)line([[x,Y1,ZH],[x,YM,ZR]],'sec');
+// dock doors on front face y=Y1
+for(const dx of [3,5.6,8.2]){line([[dx,Y1,0],[dx,Y1,3],[dx+1.8,Y1,3],[dx+1.8,Y1,0]],'pri');for(let z=.5;z<3;z+=.5)line([[dx,Y1,z],[dx+1.8,Y1,z]],'sec')}
+// side face x=X1 vents
+for(let y=3;y<=8;y+=1.2)line([[X1,y,3.8],[X1,y+.7,3.8],[X1,y+.7,4.4],[X1,y,4.4],[X1,y,3.8]],'sec');
+// ---- conveyor from x12 to x20 at y5..6.4 z1.4
+const CY0=5,CY1=6.4,CZ=1.4;
+box(12,CY0,CZ-.3,20.5,CY1,CZ,'pri');
+for(let x=12.6;x<20.5;x+=.6)line([[x,CY0,CZ],[x,CY1,CZ]],'sec');
+for(const x of [13,16,19.5])for(const y of [CY0+.1,CY1-.1])line([[x,y,0],[x,y,CZ-.3]],'sec');
+// cartons on belt
+[[13.2],[15.4],[17.6]].forEach(([x])=>{box(x,CY0+.2,CZ,x+1.2,CY1-.2,CZ+1,'pri');line([[x+.6,CY0+.2,CZ+1],[x+.6,CY1-.2,CZ+1]],'sec')});
+// scanner arch at x=17
+line([[17,CY0-.4,0],[17,CY0-.4,3.4],[17,CY1+.4,3.4],[17,CY1+.4,0]],'pri');
+line([[17,CY0-.4,3.1],[17,CY1+.4,3.1]],'sec');
+// QR holo plane above carton at x 17.6..18.8 (iso top face skew)
+(()=>{const n=DATA.qr.length,x0=16.3,y0=CY0-.2,sz=1.8,z=4.3;const g=el('g',{},G.top);const q=sz/n;
+ line([[x0,y0,z],[x0+sz,y0,z],[x0+sz,y0+sz,z],[x0,y0+sz,z],[x0,y0,z]],'pri');
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(DATA.qr[j][i]){const a=P(x0+i*q,y0+j*q,z),b=P(x0+(i+1)*q,y0+j*q,z),c=P(x0+(i+1)*q,y0+(j+1)*q,z),d=P(x0+i*q,y0+(j+1)*q,z);el('path',{d:`M${a} L${b} L${c} L${d}Z`,fill:'#99CA45','fill-opacity':.85},g)}
+ line([[17.6,5.7,CZ+1],[x0+sz/2,y0+sz/2,z]],'hid')})();
+// ---- truck x21.5..29.5 y4.4..7
+const TY0=4.4,TY1=7.0;
+box(21.3,TY0,.7,27.3,TY1,3.6,'pri');
+for(let x=22.3;x<27.3;x+=1)line([[x,TY1,.7],[x,TY1,3.6]],'sec');
+box(27.5,TY0+.2,.7,29.6,TY1-.2,2.7,'pri');
+line([[28.7,TY1-.2,1.6],[28.7,TY1-.2,2.5],[29.6,TY1-.2,2.5]],'sec');
+line([[29.6,TY0+.5,1.6],[29.6,TY1-.5,1.6]],'sec');
+const wheel=(cx,cz,y)=>{const pts=[];for(let t=0;t<=360;t+=15)pts.push([cx+.55*Math.cos(t*Math.PI/180),y,cz+.55*Math.sin(t*Math.PI/180)]);line(pts,'pri')};
+[22.6,24,28.6].forEach(x=>wheel(x,.55,TY1));
+// route dashes truck -> store
+line([[29.6,7.5,0],[29.6,10.5,0],[10.5,10.5,0],[10.5,15,0],[8.8,15,0]],'hid');
+// ---- store x3..8.5 y14..18 z0..3
+box(3,14,0,8.5,18,3,'pri');
+line([[3,18,3],[3,18.9,2.3],[8.5,18.9,2.3],[8.5,18,3]],'pri');
+for(let x=3.5;x<8.5;x+=.5)line([[x,18,3],[x,18.9,2.3]],'sec');
+line([[4,18,0],[4,18,1.9],[5.6,18,1.9],[5.6,18,0]],'pri');
+line([[6.2,18,.8],[6.2,18,1.9],[8,18,1.9],[8,18,.8],[6.2,18,.8]],'sec');
+box(4.2,15,3,7.3,15.4,3.9,'sec');
+// ---- data links (dashed vertical) + tags
+function tag(pt,dy,n,t,dx){const[x,y]=P(...pt);const ty=y-dy;el('line',{x1:x,y1:y,x2:x,y2:ty,stroke:'#99CA45','stroke-opacity':.7,'stroke-dasharray':'2 4'},G.top);
+ el('circle',{cx:x,cy:y,r:3.5,fill:'#99CA45'},G.top);el('circle',{cx:x,cy:y,r:8,fill:'none',stroke:'#99CA45','stroke-opacity':.5},G.top);
+ el('path',{d:`M${x} ${ty} h${dx>0?18:-18}`,stroke:'#99CA45','stroke-opacity':.7},G.top);
+ const d=document.createElement('div');d.className='tg';d.innerHTML=`<b>${n}</b><span>${t}</span>`;document.body.appendChild(d);
+ const w=d.offsetWidth,h=d.offsetHeight;d.style.left=(dx>0?x+18:x-18-w)+'px';d.style.top=(ty-h/2)+'px'}
+tag([7,YM,ZR],60,'01 · WMS','Quản lý kho',1);
+tag([25,5.7,3.6],130,'02 · TMS','Quản lý vận tải',1);
+tag([3,16,3],90,'03 · DMS','Kết nối điểm bán',-1);
+tag([17.2,5.7,4.3],150,'04 · QR · LÔ','Truy xuất nguồn gốc',1);
+</script></body></html>
