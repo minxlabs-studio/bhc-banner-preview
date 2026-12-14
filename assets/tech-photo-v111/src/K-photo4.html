@@ -1,0 +1,149 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Style 20 · Ảnh thật 4 khung: Truy xuất nguồn gốc · Quản lý kho · Quản lý vận tải · Kết nối điểm bán
+     ?v=a  khung thẳng (mặc định) | ?v=b khung nghiêng
+     ?slot=1  hiện khung ô thay ảnh (để kiểm tra vùng chủ thể) -->
+<style>
+@font-face{font-family:SF;src:url(sfr.woff2);font-weight:400}
+@font-face{font-family:SF;src:url(sfb.woff2);font-weight:700}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:SF,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;color:#fff}
+.p{position:absolute;top:0;height:910px;width:474px;overflow:hidden;background:#dfe8dc no-repeat}
+.p .ph{position:absolute;inset:0;background-repeat:no-repeat}
+.p .sh{position:absolute;left:0;right:0;bottom:0;height:430px;background:linear-gradient(180deg,rgba(6,30,16,0) 0%,rgba(6,30,16,.55) 45%,rgba(6,30,16,.86) 100%)}
+.p .tp{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(180deg,rgba(6,30,16,.42),rgba(6,30,16,0))}
+.lb{position:absolute;left:40px;right:36px;bottom:42px}
+.lb .n{font-size:14px;font-weight:700;letter-spacing:.18em;color:#91C749;display:flex;align-items:center;gap:12px}
+.lb .n:after{content:"";flex:0 0 46px;height:2px;background:linear-gradient(90deg,#0F8A44,#54A147,#91C749)}
+.lb h2{margin:12px 0 8px;font-size:34px;line-height:1.08;letter-spacing:-.025em;font-weight:700}
+.lb p{margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,.78)}
+.lb .en{font-size:12px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.55);margin-top:14px}
+/* chips (UI công nghệ chồng lên ảnh) */
+.ch{position:absolute;background:rgba(255,255,255,.94);color:#146B34;border-radius:14px;padding:12px 16px;font-size:13px;line-height:1.35;box-shadow:0 14px 34px rgba(5,25,12,.28);white-space:nowrap}
+.ch b{display:block;font-size:17px;letter-spacing:-.01em;color:#0F3D22}
+.ch .k{font-size:11px;font-weight:700;letter-spacing:.14em;color:#1B8F45;text-transform:uppercase;display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.ch .k:before{content:"";width:7px;height:7px;border-radius:50%;background:#54A147;box-shadow:0 0 0 3px rgba(145,199,73,.3)}
+.gl{position:absolute;background:rgba(10,40,22,.42);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+svg{position:absolute;left:0;top:0;overflow:visible}
+/* thanh thương hiệu */
+.bar{position:absolute;left:0;top:910px;width:1920px;height:170px;background:#fff;color:#146B34}
+.bar .lg{position:absolute;left:72px;top:38px;height:92px}
+.bar .vl{position:absolute;left:316px;top:44px;width:1px;height:82px;background:#D6E3D0}
+.bar .eb{position:absolute;left:350px;top:46px;font-size:13px;font-weight:700;letter-spacing:.18em;color:#1B8F45}
+.bar h1{position:absolute;left:350px;top:68px;margin:0;font-size:40px;line-height:1.1;letter-spacing:-.03em;font-weight:700;color:#146B34}
+.bar .rt{position:absolute;right:72px;top:58px;text-align:right;font-size:17px;line-height:1.5;color:#6E6F72}
+.bar .rt b{color:#146B34}
+.strip{position:absolute;left:0;bottom:0;width:1920px;height:8px;background:linear-gradient(90deg,#0F8A44,#54A147,#91C749)}
+/* ô thay ảnh */
+.slot{display:none;position:absolute;inset:0;border:3px dashed #ffde59;z-index:50}
+.slot i{position:absolute;border:2px solid #ffde59;background:rgba(255,222,89,.12)}
+.slot span{position:absolute;left:12px;top:132px;background:#ffde59;color:#222;font:700 13px SF;padding:6px 9px;border-radius:6px;white-space:normal;width:300px}
+body.showslot .slot{display:block}
+/* biến thể khung nghiêng */
+body.sk .p{width:540px}
+</style></head><body>
+
+<!-- 01 TRUY XUẤT NGUỒN GỐC · ảnh thật nhà máy & vùng mía Tây Ninh (ảnh trên website BHC) -->
+<div class="p" id="p1"><div class="ph" style="background-image:url(img/tay-ninh.webp);background-size:auto 1010px;background-position:-1600px -96px"></div>
+<div class="tp"></div><div class="sh"></div>
+<svg width="474" height="910" id="s1"></svg>
+<div class="gl" style="left:40px;top:186px">Ruộng mía · Tây Ninh</div>
+<div class="gl" style="left:296px;top:262px">Nhà máy đường</div>
+<div class="ch" style="left:40px;top:432px;width:394px;display:flex;gap:16px;align-items:center;padding:14px 16px">
+ <img src="img/bien-hoa-pure.png" style="height:118px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))">
+ <div style="flex:1"><div class="k">Truy xuất theo lô</div><b>Đường Biên Hòa Pure</b>
+ <div style="margin-top:6px;color:#6E6F72">Vùng nguyên liệu → Nhà máy<br>→ Kho → Điểm bán</div></div>
+ <svg id="qr" width="70" height="70" style="position:relative;flex:0 0 70px"></svg>
+</div>
+<div class="lb"><div class="n">01</div><h2>Truy xuất<br>nguồn gốc</h2><p>Quét mã QR, xem hành trình từng lô<br>từ vùng nguyên liệu đến tay người dùng.</p><div class="en">TRACEABILITY</div></div>
+<div class="slot"><i style="left:60px;top:150px;width:354px;height:240px"></i><span>Ô ảnh 01 · 948×1820 px (2x) · chủ thể: vùng mía + nhà máy, nằm trong vùng vàng (y 150–390)</span></div>
+</div>
+
+<!-- 02 QUẢN LÝ KHO · ảnh Shutterstock 2226956685 (metamorworks), giấy phép Standard -->
+<div class="p" id="p2"><div class="ph" style="background-image:url(img/kho-shutterstock.jpg);background-size:auto 960px;background-position:-655px -20px"></div>
+<div class="tp"></div><div class="sh"></div>
+<svg width="474" height="910" id="s2"></svg>
+<div class="ch" style="left:40px;top:470px"><div class="k">Vị trí kệ A-12-03</div><b>Nhập kho · đã xác nhận</b><span style="color:#6E6F72">Tồn kho cập nhật theo thời gian thực</span></div>
+<div class="lb"><div class="n">02</div><h2>Quản lý kho</h2><p>Định vị từng pallet, kiểm kê bằng mã vạch,<br>tồn kho chính xác theo thời gian thực.</p><div class="en">WMS · WAREHOUSE MANAGEMENT</div></div>
+<div class="slot"><i style="left:110px;top:150px;width:300px;height:300px"></i><span>Ô ảnh 02 · 948×1820 px (2x) · chủ thể: kệ hàng/nhân viên kho, vùng vàng (y 150–450)</span></div>
+</div>
+
+<!-- 03 QUẢN LÝ VẬN TẢI · ảnh thật nhà máy BETRIMEX (Brief khách hàng) -->
+<div class="p" id="p3"><div class="ph" style="background-image:url(img/betrimex.jpg);background-size:auto 960px;background-position:-930px -30px"></div>
+<div class="tp"></div><div class="sh"></div>
+<svg width="474" height="910" id="s3"></svg>
+<div class="ch" style="left:40px;top:478px"><div class="k">Chuyến BH-0128 · đang giao</div><b>Dự kiến đến 14:30</b><span style="color:#6E6F72">Định tuyến, theo dõi GPS, xác nhận giao nhận</span></div>
+<div class="lb"><div class="n">03</div><h2>Quản lý vận tải</h2><p>Lập tuyến tối ưu, theo dõi xe trực tuyến,<br>giao đúng hẹn tới từng khách hàng.</p><div class="en">TMS · TRANSPORT MANAGEMENT</div></div>
+<div class="slot"><i style="left:40px;top:150px;width:394px;height:300px"></i><span>Ô ảnh 03 · 948×1820 px (2x) · chủ thể: xe tải/đường giao hàng, vùng vàng (y 150–450)</span></div>
+</div>
+
+<!-- 04 KẾT NỐI ĐIỂM BÁN · packshot thật BHC trên bối cảnh studio (chờ ảnh điểm bán thật) -->
+<div class="p" id="p4" style="background:linear-gradient(180deg,#F4F8F1 0%,#E9F2E4 52%,#DCEBD3 100%)">
+<div class="ph" id="studio"></div>
+<div class="sh" style="height:330px"></div>
+<svg width="474" height="910" id="s4"></svg>
+<div class="ch" style="left:40px;top:150px"><div class="k">Đơn mới từ điểm bán</div><b>Đặt hàng · thanh toán · giao nhận</b><span style="color:#6E6F72">Một ứng dụng cho nhà bán lẻ</span></div>
+<div class="gl" style="right:36px;top:262px;background:rgba(15,138,68,.92);border-color:transparent">63.000+ điểm bán</div>
+<div class="lb"><div class="n">04</div><h2>Kết nối điểm bán</h2><p>Nhà bán lẻ đặt hàng, theo dõi đơn<br>và nhận ưu đãi trên một nền tảng số.</p><div class="en">DIGIRETAILS · RETAIL CONNECT</div></div>
+<div class="slot"><i style="left:40px;top:300px;width:394px;height:290px"></i><span>Ô ảnh 04 · 948×1820 px (2x) · chủ thể: kệ hàng BHC tại điểm bán, vùng vàng (y 300–590)</span></div>
+</div>
+
+<div class="bar"><img class="lg" src="logo-green.png" alt=""><i class="vl"></i>
+<div class="eb">CÔNG NGHỆ BHC</div><h1>Hệ sinh thái số. Kết nối giá trị.</h1>
+<div class="rt">Từ vùng nguyên liệu đến điểm bán,<br><b>dữ liệu thông suốt trên một nền tảng.</b></div><div class="strip"></div></div>
+
+<script>
+const q=new URLSearchParams(location.search),V=q.get('v')||'a';
+if(q.get('slot'))document.body.classList.add('showslot');
+const P=[...document.querySelectorAll('.p')];
+if(V==='b'){ // khung nghiêng: mỗi khung là hình bình hành, khe trắng 8px
+  document.body.classList.add('sk');const k=54,w=474+k;
+  P.forEach((p,i)=>{const x=i*482-(i?k/2:0);p.style.left=x+'px';
+    const a=i?k:0,b=i<3?k:0;p.style.width=(474+(i?k/2:0)+(i<3?k/2:0))+'px';
+    const W=parseFloat(p.style.width);
+    p.style.clipPath=`polygon(${a}px 0,${W}px 0,${W-b}px 910px,0 910px)`;
+    p.querySelectorAll('.lb,.ch,.gl,svg,.slot').forEach(e=>{e.style.marginLeft=(i?k/2:0)+'px'})});
+}else P.forEach((p,i)=>p.style.left=(i*482)+'px');
+
+const NS='http://www.w3.org/2000/svg';
+// 01: đường truy xuất ruộng → nhà máy → thẻ QR
+document.getElementById('s1').innerHTML=`<defs><linearGradient id="g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#91C749"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<path d="M100 252 C 190 250, 300 300, 380 340" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+<path d="M380 340 C 400 370, 400 400, 390 432" fill="none" stroke="#91C749" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+${[[100,252],[380,340]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="rgba(145,199,73,.25)"/><circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#54A147" stroke-width="3"/>`).join('')}`;
+// QR minh họa (không mã hóa dữ liệu thật)
+(()=>{const s=document.getElementById('qr'),n=21,c=70/n;let h='';let r=7;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+const fin=(x,y)=>h+=`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="#0F3D22"/><rect x="${(x+1)*c}" y="${(y+1)*c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${(x+2)*c}" y="${(y+2)*c}" width="${3*c}" height="${3*c}" fill="#0F3D22"/>`;
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){const inF=(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);if(!inF&&rnd()>.52)h+=`<rect x="${x*c}" y="${y*c}" width="${c+.2}" height="${c+.2}" fill="#0F3D22"/>`}
+fin(0,0);fin(14,0);fin(0,14);s.innerHTML=h})();
+// 02: khung quét mã vạch quanh pallet + lưới định vị
+document.getElementById('s2').innerHTML=(()=>{const B=(x,y,w,h,col)=>{const L=18;return `<path d="M${x} ${y+L}V${y}H${x+L} M${x+w-L} ${y}H${x+w}V${y+L} M${x+w} ${y+h-L}V${y+h}H${x+w-L} M${x+L} ${y+h}H${x}V${y+h-L}" fill="none" stroke="${col}" stroke-width="3"/>`};
+return `${B(36,190,128,150,'#91C749')}<rect x="36" y="262" width="128" height="2" fill="#91C749" opacity=".9"/>
+<rect x="36" y="250" width="128" height="26" fill="url(#sc)" opacity=".5"/><defs><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#91C749" stop-opacity="0"/><stop offset=".5" stop-color="#91C749"/><stop offset="1" stop-color="#91C749" stop-opacity="0"/></linearGradient></defs>
+<text x="36" y="180" fill="#fff" font-family="SF" font-weight="700" font-size="12" letter-spacing="1.6">PALLET · SL 48 THÙNG</text>
+<path d="M164 300 C 200 360, 150 420, 120 470" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 6"/>
+<circle cx="164" cy="300" r="5" fill="#91C749"/>`})();
+// 03: tuyến giao hàng phát sáng + ghim xe
+document.getElementById('s3').innerHTML=`<defs><filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<path id="rt" d="M -10 210 C 90 230, 140 300, 210 320 S 330 300, 380 380 S 420 450, 470 470" fill="none" stroke="#91C749" stroke-width="10" opacity=".55" filter="url(#gw)"/>
+<path d="M -10 210 C 90 230, 140 300, 210 320 S 330 300, 380 380 S 420 450, 470 470" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M -10 210 C 90 230, 140 300, 210 320" fill="none" stroke="#91C749" stroke-width="3.5" stroke-linecap="round"/>
+<g transform="translate(210 320)"><circle r="26" fill="rgba(145,199,73,.28)"/><circle r="17" fill="#0F8A44" stroke="#fff" stroke-width="3"/>
+<path d="M-8 -4h9v8h-9z M1 -1h4l3 3v2h-7z" fill="#fff"/><circle cx="-5" cy="5.5" r="2" fill="#fff"/><circle cx="5" cy="5.5" r="2" fill="#fff"/></g>
+<g transform="translate(380 380)"><circle r="8" fill="#fff" stroke="#0F8A44" stroke-width="3"/></g>
+<g transform="translate(40 216)"><circle r="7" fill="#91C749" stroke="#fff" stroke-width="2.5"/></g>
+<text x="300" y="370" fill="#fff" font-family="SF" font-weight="700" font-size="12" letter-spacing="1.4" text-anchor="end">ĐIỂM GIAO 2/5</text>`;
+// 04: bối cảnh studio chụp sản phẩm thật: mặt kệ + bóng đổ
+document.getElementById('studio').innerHTML=`
+<div style="position:absolute;left:0;right:0;top:0;height:600px;background:radial-gradient(ellipse 70% 60% at 55% 40%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)"></div>
+<div style="position:absolute;left:-20px;right:-20px;top:598px;height:320px;background:linear-gradient(180deg,#FFFFFF 0%,#EEF3EA 20%,#E2EBDC 100%);box-shadow:0 -1px 0 rgba(0,0,0,.06)"></div>
+<div style="position:absolute;left:-20px;right:-20px;top:594px;height:8px;background:linear-gradient(90deg,#0F8A44,#54A147,#91C749)"></div>`;
+const st=document.getElementById('studio');
+[['cocoxim-organic.png',22,300,232],['gao-daily.webp',96,320,270],['bien-hoa-pure.png',190,320,300],['mom-cooks.png',318,300,236],['cocoxim-xiem-xanh.png',372,300,250]].forEach(([f,x,_,h],i)=>{
+  const im=document.createElement('img');im.src='img/'+f;
+  const z=[2,3,4,3,2][i];
+  im.style.cssText=`position:absolute;left:${x}px;bottom:${910-604}px;height:${h}px;z-index:${z};filter:drop-shadow(0 16px 14px rgba(20,60,30,.22)) drop-shadow(0 3px 3px rgba(0,0,0,.18))`;
+  st.appendChild(im);
+  const sh=document.createElement('div');sh.style.cssText=`position:absolute;left:${x-10}px;top:592px;width:${h*.62}px;height:16px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.28),rgba(0,0,0,0) 70%);z-index:1`;st.appendChild(sh)});
+document.getElementById('s4').innerHTML=`<path d="M200 230 C 230 260, 250 300, 262 330" fill="none" stroke="#0F8A44" stroke-width="1.6" stroke-dasharray="2 6"/><circle cx="262" cy="334" r="5" fill="#0F8A44"/>`;
+</script></body></html>
