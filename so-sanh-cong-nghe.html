@@ -1,0 +1,34 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BHC · So sánh 5 style banner Công nghệ</title>
+<style>
+@font-face{font-family:SFP;src:url(assets/2d7e90c7ce7127558f.woff2)}@font-face{font-family:SFPB;src:url(assets/eaf768b1a2b110d878.woff2)}
+body{margin:0;background:#F4F9F1;font-family:SFP,system-ui,sans-serif;color:#146B34}
+header{max-width:1240px;margin:0 auto;padding:48px 24px 8px}
+.eb{font-family:SFPB;font-size:12px;letter-spacing:.13em;color:#6E6F72;text-transform:uppercase}
+h1{font-family:SFPB;font-size:40px;letter-spacing:-.03em;margin:8px 0 10px}
+header p{color:#6E6F72;font-size:17px;line-height:1.55;margin:0;max-width:760px}
+main{max-width:1240px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.c{background:#fff;border:1px solid #CFE3D6;border-radius:22px;overflow:hidden}
+.c.wide{grid-column:1/-1}
+.c img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+.m{padding:18px 22px 22px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.m h2{font-family:SFPB;font-size:20px;margin:0 0 6px;letter-spacing:-.01em}
+.m p{margin:0;color:#6E6F72;font-size:14px;line-height:1.5}
+.tag{display:inline-block;font-family:SFPB;font-size:11px;letter-spacing:.08em;background:#E8F3E3;color:#1B8F45;border-radius:30px;padding:4px 10px;margin-left:8px;vertical-align:2px}
+a.btn{flex-shrink:0;font-family:SFPB;font-size:14px;color:#fff;background:linear-gradient(100deg,#99CA45,#1B8F45);border-radius:30px;padding:11px 18px;text-decoration:none;white-space:nowrap}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}dialog img{display:block;max-width:96vw;max-height:92vh;border-radius:16px}
+dialog::backdrop{background:rgba(16,41,27,.85)}
+@media(max-width:820px){main{grid-template-columns:1fr}h1{font-size:32px}.m{flex-direction:column}}
+</style></head><body>
+<header><div class="eb">02 · Technology · v106</div><h1>So sánh 5 style banner Công nghệ</h1>
+<p>Cùng một nội dung: quản lý kho, quản lý vận tải, kết nối điểm bán, truy xuất nguồn gốc. Bấm ảnh để phóng to, bấm "Xem trên trang chủ" để xem trong khung hero thật.</p></header>
+<main>
+<div class="c wide"><img src="assets/tech-orbs-v105/technology-1920x1080.jpg" alt="Style 1: quả cầu trung tâm"><div class="m"><div><h2>Style 1 · Quả cầu trung tâm<span class="tag">ĐANG DÙNG</span></h2><p>Logo BHC trong quả cầu kính giữa, 4 quả cầu chức năng nối về.</p></div><a class="btn" href="index.html?tech=1&v=106">Xem trên trang chủ ↗</a></div></div>
+<div class="c"><img src="assets/tech-styles-v106/style2-network.jpg" alt="Style 2: mạng lưới nút kết nối"><div class="m"><div><h2>Style 2 · Mạng lưới nút</h2><p>BHC là nút lớn nhất giữa mạng lưới; 4 nút chức năng có nhãn. Vector, nền gradient CIP.</p></div><a class="btn" href="index.html?tech=2&v=106">Xem trên trang chủ ↗</a></div></div>
+<div class="c"><img src="assets/tech-styles-v106/style3-flow.jpg" alt="Style 3: dòng chảy dữ liệu"><div class="m"><div><h2>Style 3 · Dòng chảy dữ liệu</h2><p>Dòng dữ liệu từ kho, vận tải, điểm bán hội tụ về BHC. Vector, nền xanh đậm.</p></div><a class="btn" href="index.html?tech=3&v=106">Xem trên trang chủ ↗</a></div></div>
+<div class="c"><img src="assets/tech-styles-v106/style4-dashboard.jpg" alt="Style 4: dashboard nghiêng"><div class="m"><div><h2>Style 4 · Dashboard nghiêng</h2><p>Mockup phần mềm: tồn kho, giao hàng, truy xuất QR. Vector, nền sáng. Số liệu là minh họa.</p></div><a class="btn" href="index.html?tech=4&v=106">Xem trên trang chủ ↗</a></div></div>
+<div class="c"><img src="assets/tech-styles-v106/style5-icons.jpg" alt="Style 5: icon đường nét lớn"><div class="m"><div><h2>Style 5 · Icon đường nét lớn</h2><p>4 icon nét theo bộ icon CIP, xếp thành chuỗi 01–04. Nền trắng xanh, tối giản.</p></div><a class="btn" href="index.html?tech=5&v=106">Xem trên trang chủ ↗</a></div></div>
+</main>
+<dialog id="z" onclick="this.close()"><img alt=""></dialog>
+<script>document.querySelectorAll('.c img').forEach(i=>i.onclick=()=>{const d=document.getElementById('z');d.querySelector('img').src=i.src;d.showModal()})</script>
+</body></html>
