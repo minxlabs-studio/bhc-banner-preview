@@ -1268,7 +1268,7 @@ body::after{opacity:.15!important;animation:none!important}
 
 
 
-    <div class="bg-holder product-backdrop theme-3"></div><div class="product-scene scene-foodtech story-photo"><img class="story-image" src="assets/logo-green-v104/chien-luoc-5s.jpg" alt="Nghiên cứu giải pháp thực phẩm và đồ uống từ sản phẩm BHC" decoding="async"></div>
+    <div class="bg-holder product-backdrop theme-3"></div><div class="product-scene scene-foodtech story-photo"><img class="story-image" src="assets/family-lab-v109/chien-luoc-5s-vector.jpg" alt="Gia đình ba thế hệ vui vẻ dùng sữa dừa Cocoxim, gạo và đường Biên Hòa" decoding="async"></div>
 
   <div class="container">
     <div class="row min-vh-100 py-8" data-inertia='{"weight":1.5}'>
@@ -4909,7 +4909,7 @@ if(!m)return;document.querySelectorAll('[data-hero="technology"] img').forEach(i
 /* v109: ?5s=vector|anh-that swaps the 04 · Chiến lược 5S photo; ?dv=vector|anh-that swaps the Dịch vụ card photo */
 (()=>{const q=new URLSearchParams(location.search),D='assets/family-lab-v109/';
 const a=q.get('5s'),b=q.get('dv');
-const A={vector:['chien-luoc-5s-vector.jpg','Minh họa vector: gia đình ba thế hệ vui vẻ dùng sữa dừa Cocoxim, gạo và đường Biên Hòa'],'anh-that':['chien-luoc-5s-anh-that.jpg','Ô chờ ảnh thật có bản quyền: gia đình dùng sản phẩm BHC']}[a];
+const A={vector:['chien-luoc-5s-vector.jpg','Minh họa vector: gia đình ba thế hệ vui vẻ dùng sữa dừa Cocoxim, gạo và đường Biên Hòa'],'anh-that':['chien-luoc-5s-anh-that.jpg','Ô chờ ảnh thật có bản quyền: gia đình dùng sản phẩm BHC'],cu:['../logo-green-v104/chien-luoc-5s.jpg','Ảnh cũ: nhân viên họp uống sữa']}[a];
 const B={vector:['dich-vu-vector.jpg','Minh họa vector: nhân viên phòng lab BHC nghiên cứu sữa dừa, đường, gạo'],'anh-that':['dich-vu-anh-that.jpg','Ô chờ ảnh thật có bản quyền: nhân viên phòng lab nghiên cứu sản phẩm BHC'],cu:['../logo-green-v104/dich-vu.jpg','Ảnh cũ: hai nhân viên trong phòng lab']}[b];
 if(A){document.querySelectorAll('img.story-image[src*="chien-luoc-5s"]').forEach(i=>{i.src=D+A[0];i.alt=A[1]});const go=()=>{const bt=document.querySelectorAll('.bhc-static-controls button')[3];if(bt)bt.click()};go();addEventListener('load',go);}
 if(B){document.querySelectorAll('img.story-service-image[src*="dich-vu"]').forEach(i=>{i.src=D+B[0];i.alt=B[1];i.loading='eager'});if(!A)addEventListener('load',()=>{const c=document.querySelector('.scene-service-photo');if(c)c.scrollIntoView({block:'center'})});}
