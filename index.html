@@ -4918,8 +4918,8 @@ if(B){document.querySelectorAll('img.story-service-image[src*="dich-vu"]').forEa
 <script>/* v109: ?esg=a (mặc định, xanh BHC) | b (huy hiệu cam/xanh dương như poster) | old (quả cầu kính v82) */
 (()=>{const v=new URLSearchParams(location.search).get('esg'),b=document.querySelector('.banner-side.esg-dashboard');if(!b)return;if(v==='old')b.classList.remove('esg-v109');if(v==='b')b.classList.add('esg-v109b')})();</script>
 <script>
-/* v110: chọn phương án banner Hệ thống phân phối bằng ?dist=a (sóng lan) | b (phân nhánh) | c (bản đồ) */
-(()=>{const n=(new URLSearchParams(location.search).get('dist')||'').toLowerCase();const m={a:['A-ripple','sóng lan đồng tâm'],b:['B-delta','mạng phân nhánh'],c:['C-map','bản đồ lan tỏa']}[n];
+/* v110: chọn phương án banner Hệ thống phân phối bằng ?dist=a2 (sóng lan nền xanh CIP, sửa theo MINX) | a (sóng lan) | b (phân nhánh) | c (bản đồ) */
+(()=>{const n=(new URLSearchParams(location.search).get('dist')||'').toLowerCase();const m={a2:['A2-ripple','sóng lan nền xanh CIP'],a:['A-ripple','sóng lan đồng tâm'],b:['B-delta','mạng phân nhánh'],c:['C-map','bản đồ lan tỏa']}[n];
 if(!m)return;document.querySelectorAll('[data-hero="distribution"] img').forEach(i=>{i.src='assets/distribution-v110/'+m[0]+'.jpg';i.alt='Hệ thống phân phối BHC ('+m[1]+'): từ kho đến điểm bán, đối tác và người tiêu dùng'});})();
 </script>
 </body>

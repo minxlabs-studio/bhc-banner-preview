@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="helpers.js"></script><script src="common.js"></script>
+<style>.bg{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.tl{text-shadow:0 0 14px rgba(11,110,52,.9),0 0 4px rgba(11,110,52,.8);position:absolute;z-index:6;white-space:nowrap;font-size:14px;color:rgba(255,255,255,.82);line-height:1.4;text-align:right;transform:translate(-100%,-50%)}
+.tl .n{font-size:12px;font-weight:700;letter-spacing:.16em;color:#C9E89B}
+.tl .t{font-size:22px;font-weight:700;letter-spacing:-.015em;color:#fff;margin:2px 0 0}
+.tl .v{font-size:30px;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.15}
+</style></head>
+<body><div class="bg" id="bg"></div><svg id="s" width="1920" height="1080"></svg>
+<script>
+// A2: nền xanh CIP đậm, không khối chữ trái; 4 tầng thông tin nằm trên các vòng bên trái
+const CX=1000,CY=560,s=document.getElementById('s'),W1='#fff';
+document.getElementById('bg').style.background=`radial-gradient(circle at ${CX}px ${CY}px,rgba(145,199,73,.55) 0%,rgba(84,161,71,.25) 30%,rgba(15,138,68,0) 60%),linear-gradient(100deg,#0B7F3E 0%,#0F8A44 30%,#2F9646 62%,#54A147 85%,#6FB047 100%)`;
+defs(s);
+s.insertAdjacentHTML('beforeend',`<defs><filter id="sh2" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#06401E" flood-opacity=".35"/></filter>
+<radialGradient id="halo2"><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`);
+const R=[220,400,580],r=rng(7);
+const Wg=el('g',{},s);
+[[120,.10],[310,.07],[490,.06],[690,.05],[900,.04]].forEach(([rr,o])=>el('circle',{cx:CX,cy:CY,r:rr,fill:'none',stroke:W1,'stroke-opacity':o,'stroke-width':70},Wg));
+R.forEach((rr,i)=>el('circle',{cx:CX,cy:CY,r:rr,fill:'none',stroke:W1,'stroke-width':2.2-i*.3,'stroke-opacity':.75-i*.12},Wg));
+[780,980,1180].forEach((rr,i)=>el('circle',{cx:CX,cy:CY,r:rr,fill:'none',stroke:W1,'stroke-opacity':.35-i*.1,'stroke-width':1.4,'stroke-dasharray':'3 9'},Wg));
+[310,490,690].forEach(rr=>el('circle',{cx:CX,cy:CY,r:rr,fill:'none',stroke:W1,'stroke-opacity':.25,'stroke-dasharray':'1 7','stroke-width':2},Wg));
+const P=(rr,a)=>[CX+rr*Math.cos(a*deg),CY+rr*Math.sin(a*deg)];
+const stores=[-54,-27,0,27,54].map(a=>P(R[0],a));
+const pIc=['npp','sieuthi','daily','online','horeca','npp','sieuthi','online'];
+const partners=pIc.map((ic,i)=>[...P(R[1],-50+i*(100/7)),ic]);
+const cons=[];for(let i=0;i<13;i++)cons.push([...P(R[2],-38+i*(76/12)),i%3==1?'nha':'nguoi']);
+const near=(pt,arr)=>arr.reduce((b,q)=>Math.hypot(q[0]-pt[0],q[1]-pt[1])<Math.hypot(b[0]-pt[0],b[1]-pt[1])?q:b);
+const L=el('g',{},s),PK=el('g',{filter:'url(#glow)'},s);
+function link(a,b,w,o,bend,pk){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];const cx=mx-dy*(bend||0),cy=my+dx*(bend||0);
+ el('path',{d:`M${a[0]} ${a[1]} Q${cx} ${cy} ${b[0]} ${b[1]}`,fill:'none',stroke:W1,'stroke-width':w,'stroke-opacity':o,'stroke-linecap':'round'},L);
+ if(pk!=null){const t=pk;el('circle',{cx:(1-t)*(1-t)*a[0]+2*(1-t)*t*cx+t*t*b[0],cy:(1-t)*(1-t)*a[1]+2*(1-t)*t*cy+t*t*b[1],r:4.5,fill:'#E4F5C8'},PK)}}
+stores.forEach(p=>link([CX,CY],p,4,.9,0,.72));
+partners.forEach((p,i)=>{const st=stores.slice().sort((a,b)=>Math.hypot(a[0]-p[0],a[1]-p[1])-Math.hypot(b[0]-p[0],b[1]-p[1]));link(st[0],p,2.6,.8,.08,.55);if(i%2==0)link(st[1],p,1.4,.4,-.08)});
+cons.forEach((p,i)=>link(near(p,partners),p,1.8,.65,.06,i%2?.6:null));
+const DG=el('g',{},s);
+for(let i=0;i<560;i++){const rr=640+Math.pow(r(),1.3)*560,a=(-68+r()*136)*deg,x=CX+rr*Math.cos(a),y=CY+rr*Math.sin(a);if(y<140||y>1040||x>1910)continue;
+ const o=Math.max(.2,.95-(rr-640)/650);el('circle',{cx:x,cy:y,r:1.6+r()*2.4,fill:r()<.5?'#fff':'#D6EFA8','fill-opacity':o},DG)}
+cons.forEach(p=>{for(let k=0;k<3;k++){const a=Math.atan2(p[1]-CY,p[0]-CX)+(r()-.5)*.35,rr=640+r()*140;el('line',{x1:p[0],y1:p[1],x2:CX+rr*Math.cos(a),y2:CY+rr*Math.sin(a),stroke:W1,'stroke-opacity':.45,'stroke-width':1,'stroke-dasharray':'2 4'},L)}});
+function wnode(p,x,y,rr,ic,isw){el('circle',{cx:x,cy:y,r:rr,fill:'#fff',filter:'url(#sh2)'},p);el('circle',{cx:x,cy:y,r:rr-3,fill:'none',stroke:'url(#g)','stroke-width':2},p);icon(p,ic,x,y,rr*1.15,C0,isw||2.6)}
+const NG=el('g',{},s);
+stores.forEach(p=>wnode(NG,p[0],p[1],34,'ban'));
+partners.forEach(p=>wnode(NG,p[0],p[1],25,p[2],2.8));
+cons.forEach(p=>wnode(NG,p[0],p[1],15,p[2],3.4));
+// lõi kho: logo xanh trên đĩa trắng
+el('circle',{cx:CX,cy:CY,r:210,fill:'url(#halo2)'},s);
+el('circle',{cx:CX,cy:CY,r:124,fill:'#fff',filter:'url(#sh2)'},s);
+el('circle',{cx:CX,cy:CY,r:112,fill:'none',stroke:'url(#g)','stroke-width':4},s);
+icon(s,'kho',CX,CY-58,34,C0,2.6);
+el('image',{href:'logo-green.png',x:CX-82,y:CY-26,width:164,height:164*313/680},s);
+// 4 tầng thông tin trên các vòng bên trái
+const LB=[[124,180,'kho'],[220,225,'ban'],[400,145,'daily'],[580,205,'nguoi']];
+LB.forEach(([rr,a,ic],i)=>{const [x,y]=P(rr,a);const T=TIERS[i];
+ if(i)wnode(s,x,y,32,ic,2.6);else{el('line',{x1:x-10,y1:y,x2:x-118,y2:y,stroke:'#fff','stroke-opacity':.7,'stroke-width':1.5},s);el('circle',{cx:x,cy:y,r:9,fill:'#fff'},s);el('circle',{cx:x,cy:y,r:16,fill:'none',stroke:'#fff','stroke-opacity':.6},s)}
+ const d=document.createElement('div');d.className='tl';d.style.left=(x-(i?48:132))+'px';d.style.top=y+'px';
+ d.innerHTML=`<div class="n">${T.n}</div><div class="t">${T.t}</div><div class="v">${T.v}</div>${i?T.u:'điểm xuất phát'}`;document.body.appendChild(d)});
+</script></body></html>
