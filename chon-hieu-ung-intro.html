@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BHC · Banner Intro · Chọn hiệu ứng logo</title>
+<style>
+@font-face{font-family:SF-Pro;src:url(assets/2d7e90c7ce7127558f.woff2) format("woff2");font-weight:400}
+@font-face{font-family:SF-Pro;src:url(assets/eaf768b1a2b110d878.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#f4f8ef;color:#16472c;font:15px/1.55 SF-Pro,-apple-system,Arial,sans-serif}
+header{max-width:1240px;margin:0 auto;padding:36px 24px 10px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+header img{height:54px}header h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em}header p{margin:4px 0 0;color:#4f6b57;max-width:760px}
+.list{max-width:1240px;margin:0 auto;padding:18px 24px 50px;display:grid;gap:30px}
+.opt{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:center;background:#fff;border-radius:22px;padding:18px;box-shadow:0 14px 40px #133c2510}
+.opt video{width:100%;aspect-ratio:14/9;display:block;border-radius:14px;background:#1B8F45;object-fit:cover}
+.num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#99CA45,#1B8F45);color:#fff;font-weight:700;font-size:17px}
+.opt h2{margin:12px 0 6px;font-size:22px}.opt p{margin:0 0 10px;color:#4f6b57}
+.opt ol{margin:0 0 16px;padding-left:20px;color:#2f4d39}.opt li{margin:3px 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:30px;padding:10px 18px;background:#1B8F45;color:#fff;font:600 14px SF-Pro,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:#1B8F45;border:1px solid #1B8F45}
+footer{text-align:center;color:#6E6F72;font-size:13px;padding:0 24px 40px}
+@media(max-width:860px){.opt{grid-template-columns:1fr}header h1{font-size:22px}}
+</style></head><body>
+<header><img src="assets/7e0374c0e2b292684b.png" alt="BHC"><div><h1>Banner Intro · Chọn hiệu ứng xuất hiện logo</h1><p>Các sản phẩm BHC lần lượt xuất hiện theo vòng, sau đó logo BHC hiện ra ở trung tâm. Ba phương án dưới đây khác nhau ở khoảnh khắc logo xuất hiện. Quý khách vui lòng chọn 1 phương án.</p></div></header>
+<main class="list">
+<section class="opt" id="pa1"><video src="assets/intro-logo-v109/video/phuong-an-1.mp4" poster="assets/intro-logo-v109/video/phuong-an-1.jpg" autoplay muted loop playsinline preload="auto"></video><div><span class="num">1</span><h2>Giọt nước lan tỏa</h2><p>Lấy cảm hứng từ giọt nước trong chính logo BHC.</p><ol><li>Giọt nước rơi xuống trung tâm</li><li>Chạm mặt, tạo các vòng sóng lan ra</li><li>Chữ B, M, C bung ra từ giọt nước</li><li>Dòng “Một thành viên của AgriS” hiện lên, ánh sáng quét qua logo</li></ol><div class="btns"><button class="btn replay" type="button">Xem lại</button><a class="btn ghost" href="index.html?intro=a" target="_blank">Xem trên trang chủ</a></div></div></section>
+<section class="opt" id="pa2"><video src="assets/intro-logo-v109/video/phuong-an-2.mp4" poster="assets/intro-logo-v109/video/phuong-an-2.jpg" autoplay muted loop playsinline preload="auto"></video><div><span class="num">2</span><h2>Hạt hội tụ</h2><p>Mọi sản phẩm cùng quy tụ về một thương hiệu BHC.</p><ol><li>Các hạt xanh lá và trắng bay từ vòng sản phẩm về tâm</li><li>Lóe sáng tại trung tâm</li><li>Logo BHC bật ra rõ nét</li><li>Dòng AgriS hiện lên, ánh sáng quét qua logo</li></ol><div class="btns"><button class="btn replay" type="button">Xem lại</button><a class="btn ghost" href="index.html?intro=b" target="_blank">Xem trên trang chủ</a></div></div></section>
+<section class="opt" id="pa3"><video src="assets/intro-logo-v109/video/phuong-an-3.mp4" poster="assets/intro-logo-v109/video/phuong-an-3.jpg" autoplay muted loop playsinline preload="auto"></video><div><span class="num">3</span><h2>Ánh sáng tỏa rộng</h2><p>Logo BHC là tâm điểm tỏa sáng giữa các sản phẩm.</p><ol><li>Quầng sáng và các tia sáng xoay chậm phía sau</li><li>Vệt sáng ngang lóe qua trung tâm</li><li>Từng chữ B, M, C nảy lên</li><li>Dòng AgriS hiện lên, ánh sáng quét qua logo</li></ol><div class="btns"><button class="btn replay" type="button">Xem lại</button><a class="btn ghost" href="index.html?intro=c" target="_blank">Xem trên trang chủ</a></div></div></section>
+</main>
+<footer>Mỗi phương án dài khoảng 7 giây. Logo và màu sắc theo bộ nhận diện BHC.</footer>
+<script>document.querySelectorAll('.replay').forEach(b=>b.addEventListener('click',()=>{const v=b.closest('.opt').querySelector('video');v.currentTime=0;v.play();}));</script>
+</body></html>
