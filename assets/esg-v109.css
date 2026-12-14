@@ -1,0 +1,7 @@
+/* v109: banner Phát triển bền vững theo poster NET ZERO (địa cầu + quỹ đạo + huy hiệu), vector thuần.
+   Mặc định = esg-a (xanh BHC). index.html?esg=b = PROC cam, COMC xanh dương; ?esg=old = quả cầu kính cũ (v82). */
+.banner-side.esg-dashboard.esg-v109 .esg-base{background:radial-gradient(ellipse 42% 80% at 70% 50%,#5BA94A8c 0%,transparent 70%),linear-gradient(90deg,#14803f 0%,#1b8f45 52%,#1a8a44 70.4%,#168241 70.4%,#11783c 100%)}
+.banner-side.esg-dashboard.esg-v109 .esg-fine-lines{display:none}
+.banner-side.esg-dashboard.esg-v109 .esg-orbit{left:37.5%;top:0;width:65%;height:100%;background:url(esg-v109/esg-a.svg) center/contain no-repeat;filter:none}
+.banner-side.esg-dashboard.esg-v109.esg-v109b .esg-orbit{background-image:url(esg-v109/esg-b.svg)}
+.banner-side.esg-dashboard.esg-v109 .esg-orbit::after{display:none}
