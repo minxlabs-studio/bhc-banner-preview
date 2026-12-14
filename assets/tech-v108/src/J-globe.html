@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="helpers.js"></script><script src="copy.js"></script>
+<style>body{background:#0F8A44}.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;background:radial-gradient(ellipse 60% 75% at 68% 52%,#5BA94A 0%,#2F9646 40%,#12843F 75%,#0C6E36 100%)}
+.dark .lc .eb{color:#E3F2C9}.dark .lc p{color:rgba(255,255,255,.85)}
+.cta{display:inline-flex;align-items:center;gap:22px;margin-top:34px;background:#fff;color:#0F8A44;font-weight:700;font-size:15px;padding:15px 26px;border-radius:40px}
+.bl{position:absolute;z-index:5;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.12em;color:#fff;white-space:nowrap;text-align:center}
+.bl small{display:block;font-size:12px;font-weight:400;letter-spacing:0;color:rgba(255,255,255,.75);margin-top:2px}
+</style></head>
+<body class="dark"><div class="bg"></div><svg id="s" width="1920" height="1080"></svg>
+<script>
+const V=(location.search.match(/v=(\w)/)||[0,'a'])[1];
+copy({logo:'logo-white.png',eb:'Cùng BHC kiến tạo · Công nghệ'});
+document.querySelector('.lc').insertAdjacentHTML('beforeend','<div class="cta">Khám phá công nghệ <span>↗</span></div>');
+const s=document.getElementById('s'),r=rng(19),deg=Math.PI/180;
+const CX=1330,CY=575,R=V=='a'?300:255;
+s.innerHTML=`<defs>
+<radialGradient id="glass" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".55" stop-color="#E3F2C9" stop-opacity=".10"/><stop offset=".9" stop-color="#0F8A44" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></radialGradient>
+<radialGradient id="solid" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#91C749" stop-opacity=".55"/><stop offset=".7" stop-color="#2F9646" stop-opacity=".35"/><stop offset="1" stop-color="#0F8A44" stop-opacity=".6"/></radialGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0F8A44"/><stop offset=".5" stop-color="#54A147"/><stop offset="1" stop-color="#91C749"/></linearGradient>
+<linearGradient id="neon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9FFC8" stop-opacity=".2"/><stop offset=".5" stop-color="#E9FFC8"/><stop offset="1" stop-color="#E9FFC8" stop-opacity=".3"/></linearGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#064020" flood-opacity=".4"/></filter>
+<clipPath id="cp"><circle cx="${CX}" cy="${CY}" r="${R}"/></clipPath></defs>`;
+// 3D sphere projection
+const tx=-18*deg,ty=28*deg;
+const proj=(lat,lon)=>{let x=Math.cos(lat)*Math.sin(lon),y=-Math.sin(lat),z=Math.cos(lat)*Math.cos(lon);
+ let x1=x*Math.cos(ty)+z*Math.sin(ty),z1=-x*Math.sin(ty)+z*Math.cos(ty);let y2=y*Math.cos(tx)-z1*Math.sin(tx),z2=y*Math.sin(tx)+z1*Math.cos(tx);return [CX+x1*R,CY+y2*R,z2]};
+const line=(pts,front)=>{let d='',on=false;pts.forEach(([x,y,z])=>{const ok=front?z>0:z<=0;if(ok){d+=(on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);on=true}else on=false});return d};
+// orbits (behind)
+const orbits=V=='a'?[[430,.30,-14]]:[[310,1,0],[350,1,0],[395,1,0],[435,1,0]];
+const orbG=el('g',{},s);
+if(V=='b'){orbits.forEach(([rr],i)=>{el('circle',{cx:CX,cy:CY,r:rr,fill:'none',stroke:'#E3F2C9','stroke-opacity':i%2?.22:.38,'stroke-width':i==0?2:1,'stroke-dasharray':i==3?'2 8':'0'},orbG)});
+ for(let i=0;i<22;i++){const a=r()*360*deg,rr=[310,350,395,435][i%4];el('circle',{cx:CX+rr*Math.cos(a),cy:CY+rr*Math.sin(a),r:3+r()*2.5,fill:'#C8F08A',filter:'url(#soft)'},orbG)}
+ [[-50,20],[60,140],[200,250]].forEach(([a0,a1],i)=>{const rr=[330,372,415][i],p0=[CX+rr*Math.cos(a0*deg),CY+rr*Math.sin(a0*deg)],p1=[CX+rr*Math.cos(a1*deg),CY+rr*Math.sin(a1*deg)];
+  el('path',{d:`M${p0} A${rr} ${rr} 0 0 1 ${p1}`,fill:'none',stroke:'url(#neon)','stroke-width':3,filter:'url(#soft)'},orbG)})}
+// neon ring back half (A)
+const ring=(front)=>{const rx=R*1.42,ry=R*.30,rot=-12;const d=front?`M${CX-rx} ${CY} A${rx} ${ry} 0 0 0 ${CX+rx} ${CY}`:`M${CX-rx} ${CY} A${rx} ${ry} 0 0 1 ${CX+rx} ${CY}`;
+ el('path',{d,fill:'none',stroke:'#E9FFC8','stroke-width':front?4:2.5,'stroke-opacity':front?1:.5,filter:'url(#glow)',transform:`rotate(${rot} ${CX} ${CY})`},s)};
+if(V=='a')ring(false);
+// sphere body
+el('circle',{cx:CX,cy:CY,r:R+28,fill:'#0F8A44','fill-opacity':.25,filter:'url(#sh)'},s);
+el('circle',{cx:CX,cy:CY,r:R,fill:V=='a'?'url(#glass)':'url(#solid)'},s);
+const SG=el('g',{'clip-path':'url(#cp)'},s);
+// back grid faint
+for(let lon=0;lon<360;lon+=15){const p=[];for(let lat=-90;lat<=90;lat+=3)p.push(proj(lat*deg,lon*deg));el('path',{d:line(p,false),fill:'none',stroke:'#fff','stroke-opacity':.10},SG)}
+for(let lat=-75;lat<=75;lat+=15){const p=[];for(let lon=0;lon<=360;lon+=3)p.push(proj(lat*deg,lon*deg));el('path',{d:line(p,false),fill:'none',stroke:'#fff','stroke-opacity':.10},SG)}
+// front grid
+for(let lon=0;lon<360;lon+=15){const p=[];for(let lat=-90;lat<=90;lat+=3)p.push(proj(lat*deg,lon*deg));el('path',{d:line(p,true),fill:'none',stroke:'#fff','stroke-opacity':.38,'stroke-width':1},SG)}
+for(let lat=-75;lat<=75;lat+=15){const p=[];for(let lon=0;lon<=360;lon+=3)p.push(proj(lat*deg,lon*deg));el('path',{d:line(p,true),fill:'none',stroke:'#fff','stroke-opacity':lat==0?.6:.32,'stroke-width':lat==0?1.6:1},SG)}
+// dotted surface (data points)
+for(let i=0;i<900;i++){const lat=Math.asin(2*r()-1),lon=r()*2*Math.PI,[x,y,z]=proj(lat,lon);if(z>.05)el('circle',{cx:x,cy:y,r:.8+z*1.4,fill:'#fff','fill-opacity':.15+z*.35},SG)}
+// network nodes + great-circle arcs
+const N=[];for(let i=0;i<16;i++){let lat,lon,p;do{lat=(r()*120-60)*deg;lon=r()*2*Math.PI;p=proj(lat,lon)}while(p[2]<.25);N.push([lat,lon,p])}
+const gc=(a,b)=>{const v=([la,lo])=>[Math.cos(la)*Math.cos(lo),Math.cos(la)*Math.sin(lo),Math.sin(la)],A=v(a),B=v(b),pts=[];
+ for(let t=0;t<=1.0001;t+=.04){let q=A.map((c,i)=>c*(1-t)+B[i]*t),n=Math.hypot(...q);q=q.map(c=>c/n);const la=Math.asin(q[2]),lo=Math.atan2(q[1],q[0]);
+ const h=1+Math.sin(t*Math.PI)*.08;let [x,y,z]=proj(la,lo);x=CX+(x-CX)*h;y=CY+(y-CY)*h;pts.push([x,y,z])}return pts};
+const NG=el('g',{filter:'url(#soft)'},s);
+for(let i=0;i<N.length;i++){const j=(i*5+3)%N.length;if(i==j)continue;el('path',{d:line(gc(N[i],N[j]),true),fill:'none',stroke:'#E9FFC8','stroke-width':1.4,'stroke-opacity':.8},NG)}
+N.forEach(([,,p])=>{el('circle',{cx:p[0],cy:p[1],r:4+p[2]*2,fill:'#fff'},NG)});
+// center logo pill (real colors on white)
+const lw=V=='a'?190:170,lh=lw*313/680;
+el('rect',{x:CX-lw/2-26,y:CY-lh/2-18,width:lw+52,height:lh+36,rx:22,fill:'#fff','fill-opacity':.94,filter:'url(#sh)'},s);
+el('image',{href:'logo-green.png',x:CX-lw/2,y:CY-lh/2,width:lw,height:lh},s);
+// glass rim + highlight
+el('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'#fff','stroke-opacity':.75,'stroke-width':2},s);
+el('ellipse',{cx:CX-R*.38,cy:CY-R*.55,rx:R*.32,ry:R*.13,fill:'#fff','fill-opacity':V=='a'?.35:.18,transform:`rotate(-32 ${CX-R*.38} ${CY-R*.55})`,filter:'url(#soft)'},s);
+el('path',{d:`M${CX+R*.62} ${CY+R*.62} A${R*.88} ${R*.88} 0 0 0 ${CX+R*.88} ${CY+R*.05}`,stroke:'#fff','stroke-opacity':.5,'stroke-width':3,fill:'none','stroke-linecap':'round',filter:'url(#soft)'},s);
+if(V=='a')ring(true);
+const IC={
+kho:'<path d="M5 21 L24 9 L43 21 V41 H5Z"/><path d="M13 41 V26 H35 V41 M13 31.5 H35 M13 36.5 H35"/>',
+xe:'<path d="M3 13 H28 V34 H3Z M28 19 H37 L44 27 V34 H28"/><circle cx="12" cy="36" r="4.2"/><circle cx="36" cy="36" r="4.2"/><path d="M8 20 H20 M8 26 H16"/>',
+qr:'<rect x="6" y="6" width="13" height="13" rx="1.5"/><rect x="29" y="6" width="13" height="13" rx="1.5"/><rect x="6" y="29" width="13" height="13" rx="1.5"/><path d="M29 29 H34 V34 M42 29 V36 M29 42 H36 M41 42 H42 M36 36 H42"/><path d="M11 11 h3v3h-3z M34 11 h3v3h-3z M11 34 h3v3h-3z"/>',
+ban:'<path d="M5 18 L9 7 H39 L43 18 Z M5 18 q4.75 6 9.5 0 q4.75 6 9.5 0 q4.75 6 9.5 0 q4.75 6 9.5 0"/><path d="M8 22 V42 H40 V22 M20 42 V30 H28 V42"/>',
+gear:'<circle cx="24" cy="24" r="6"/><path d="M24 6 V12 M24 36 V42 M6 24 H12 M36 24 H42 M11.3 11.3 L15.5 15.5 M32.5 32.5 L36.7 36.7 M11.3 36.7 L15.5 32.5 M32.5 15.5 L36.7 11.3"/><circle cx="24" cy="24" r="12.5"/>',
+cloud:'<path d="M14 36 H35 a8 8 0 0 0 0-16 a11 11 0 0 0-21 3 a6.5 6.5 0 0 0 0 13Z"/><path d="M19 30 l4 4 l8-9"/>',
+chart:'<path d="M6 42 H42"/><path d="M10 42 V30 M18 42 V22 M26 42 V26 M34 42 V14"/><path d="M8 22 L18 14 L26 18 L40 7 M34 7 H40 V13"/>',
+globe:'<circle cx="24" cy="24" r="17"/><path d="M7 24 H41 M24 7 c-9 10 -9 24 0 34 M24 7 c9 10 9 24 0 34 M10 15 H38 M10 33 H38"/>',
+shield:'<path d="M24 5 L40 11 V23 C40 33 33 40 24 43 C15 40 8 33 8 23 V11 Z"/><path d="M17 24 l5 5 l9-10"/>',
+leaf:'<path d="M9 39 C9 19 21 9 40 8 C40 27 30 39 11 39Z"/><path d="M9 39 L28 20"/>'};
+// badges
+const B=[['kho','QUẢN LÝ KHO','98,6% tồn kho'],['xe','VẬN TẢI','128 chuyến'],['qr','TRUY XUẤT QR','theo từng lô'],['ban','ĐIỂM BÁN','12.400 điểm'],['chart','DỮ LIỆU','thời gian thực']];
+const pos=V=='a'?[[-150,450],[-50,420],[15,470],[160,450],[100,400]]:[[-150,395],[-40,435],[25,395],[120,395],[165,435]];
+B.forEach(([ic,t,u],i)=>{const [a,rr]=pos[i],x=CX+rr*Math.cos(a*deg),y=CY+rr*Math.sin(a*deg)*(V=='a'?.82:1),br=i%2?44:52;
+ el('circle',{cx:x,cy:y,r:br+10,fill:'#E9FFC8','fill-opacity':.12,filter:'url(#soft)'},s);
+ el('circle',{cx:x,cy:y,r:br,fill:'#fff',filter:'url(#sh)'},s);
+ el('circle',{cx:x,cy:y,r:br+5,fill:'none',stroke:'url(#lg)','stroke-width':4},s);
+ el('circle',{cx:x,cy:y,r:br+12,fill:'none',stroke:'#E9FFC8','stroke-opacity':.55,'stroke-dasharray':'3 5'},s);
+ const k=br/52*1.05,gi=el('g',{transform:`translate(${x-24*k} ${y-24*k}) scale(${k})`,fill:'none',stroke:'#0F8A44','stroke-width':2.3,'stroke-linecap':'round','stroke-linejoin':'round'},s);gi.innerHTML=IC[ic];
+ const d=document.createElement('div');d.className='bl';d.style.cssText=`left:${x}px;top:${y+br+18}px`;d.innerHTML=`${t}<small>${u}</small>`;document.body.appendChild(d)});
+</script></body></html>
