@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}svg{display:block}</style><script src="people.js"></script></head><body>
+<svg id="s" width="1440" height="1286" viewBox="0 0 1440 1286" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const M = '../../uat-sync-v79/media/';
+let s = `<defs>
+<linearGradient id="wall" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3f6f3"/><stop offset="1" stop-color="#e6ece8"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcefd5"/><stop offset="1" stop-color="#9fcd85"/></linearGradient>
+<linearGradient id="bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f5"/><stop offset="1" stop-color="#dfe5e2"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F8A44"/><stop offset="1" stop-color="#0b5d31"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>`;
+s += `<rect width="1440" height="1286" fill="url(#wall)"/>`;
+// window right
+s += `<rect x="1090" y="120" width="330" height="600" rx="6" fill="url(#win)"/><g fill="#86c06a" opacity=".7"><circle cx="1150" cy="620" r="110"/><circle cx="1330" cy="580" r="130"/></g><rect x="1090" y="120" width="330" height="600" rx="6" fill="none" stroke="#fdfdfc" stroke-width="16"/><path d="M1255,120 V720" stroke="#fdfdfc" stroke-width="10"/>`;
+// upper cabinets left
+s += `<g><rect x="0" y="80" width="360" height="300" fill="#fbfcfb" stroke="#dfe6e2" stroke-width="3"/><path d="M180,80 V380" stroke="#dfe6e2" stroke-width="3"/><rect x="150" y="300" width="8" height="50" rx="4" fill="#c4ccc8"/><rect x="202" y="300" width="8" height="50" rx="4" fill="#c4ccc8"/></g>`;
+// wall monitor with data (centre-right, behind people)
+s += `<g transform="translate(610,150)"><rect width="440" height="270" rx="16" fill="#1d2b25"/><rect x="12" y="12" width="416" height="246" rx="10" fill="url(#scr)"/>
+<path d="M40,210 C100,200 120,120 180,130 S260,60 320,80 S380,50 400,40" stroke="#91C749" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M40,210 C100,200 120,120 180,130 S260,60 320,80 S380,50 400,40 L400,236 L40,236 Z" fill="#91C749" opacity=".18"/>
+${[0, 1, 2, 3].map(i => `<rect x="${44 + i * 34}" y="${40}" width="22" height="${18 + i * 9}" rx="4" fill="#fff" opacity=".${3 + i}"/>`).join('')}
+<rect x="230" y="34" width="170" height="12" rx="6" fill="#fff" opacity=".55"/><rect x="230" y="56" width="110" height="10" rx="5" fill="#fff" opacity=".35"/>
+<circle cx="180" cy="130" r="8" fill="#fff"/><circle cx="320" cy="80" r="8" fill="#fff"/><rect x="206" y="270" width="28" height="40" fill="#c9d1cd"/></g>`;
+// shelf with bottles left
+s += `<rect x="30" y="520" width="300" height="12" rx="4" fill="#d5ddd9"/>`;
+[[60, '#d9a441', 70], [110, '#f5f2e8', 88], [160, '#54A147', 60], [210, '#8b5e34', 76], [262, '#cfe6c1', 66]].forEach(([x, c, h]) => s += `<rect x="${x}" y="${520 - h}" width="34" height="${h}" rx="7" fill="${c}"/><rect x="${x + 6}" y="${508 - h}" width="22" height="14" rx="3" fill="#3b4a43"/><rect x="${x + 4}" y="${520 - h * .62}" width="26" height="${h * .3}" fill="#fff" opacity=".75"/>`);
+// people
+const SK = ['#eab792', '#dca27b'];
+s += person({x: 470, y: 600, scale: 1.5, skin: SK[0], hair: 'cap', hairColor: '#2b2018', shirt: '#54A147', collar: 'polo', coat: 1, badge: 1, eyes: 'open', mouth: 'smile', faceDx: 12, tilt: 5,
+  armsBack: [{pts: [[-90, 40], [-104, 170], [-60, 250]], sleeve: 'long', noHand: 1}],
+  armsFront: [{pts: [[90, 40], [150, 150], [104, 0]], sleeve: 'long', noHand: 1}],
+  overHand: `<g transform="translate(112,-46) rotate(12)"><rect x="-11" y="-80" width="22" height="120" rx="11" fill="rgba(255,255,255,.7)" stroke="#c9d3cf" stroke-width="3"/><rect x="-8" y="-20" width="16" height="56" rx="8" fill="#f6f1e3"/><rect x="-13" y="-86" width="26" height="12" rx="4" fill="#0F8A44"/></g><ellipse cx="104" cy="0" rx="18" ry="16" fill="${SK[0]}"/>`});
+s += person({x: 920, y: 590, scale: 1.55, skin: SK[1], hair: 'side', hairColor: '#221b16', shirt: '#0F8A44', collar: 'polo', coat: 1, badge: 1, glasses: 1, eyes: 'open', mouth: 'smile', faceDx: -10, tilt: -4, wide: 1.06,
+  armsFront: [{pts: [[-96, 40], [-112, 160], [-84, 150]], sleeve: 'long', noHand: 1}, {pts: [[96, 40], [112, 160], [84, 150]], sleeve: 'long', noHand: 1}],
+  overHand: `<g transform="translate(0,150) rotate(-4)"><rect x="-86" y="-58" width="172" height="118" rx="12" fill="#22302a"/><rect x="-78" y="-50" width="156" height="102" rx="7" fill="#f4f8f1"/><path d="M-66,30 L-36,6 L-6,18 L24,-18 L62,-30" stroke="#0F8A44" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-66" y="-40" width="60" height="8" rx="4" fill="#91C749"/><rect x="-66" y="-26" width="38" height="6" rx="3" fill="#c7d3cc"/></g><ellipse cx="-84" cy="152" rx="16" ry="20" fill="${SK[1]}"/><ellipse cx="84" cy="148" rx="16" ry="20" fill="${SK[1]}"/>`});
+// bench
+s += `<rect x="0" y="960" width="1440" height="326" fill="url(#bench)"/><rect x="0" y="950" width="1440" height="16" fill="#fafbfa"/><rect x="0" y="1150" width="1440" height="136" fill="#cdd6d1"/><path d="M0,1150 H1440" stroke="#bfc9c4" stroke-width="4"/>`;
+const shadow = (x, y, w) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * .16}" fill="#000" opacity=".16" filter="url(#sh)"/>`;
+const prod = (f, cx, bottom, h, ar) => shadow(cx, bottom - 4, h * ar * .55) + `<image href="${M}${f}" x="${cx - h * ar / 2}" y="${bottom - h}" width="${h * ar}" height="${h}"/>`;
+// microscope left
+s += `<g transform="translate(160,1070)">${shadow(0, 6, 90)}<rect x="-80" y="-16" width="150" height="22" rx="8" fill="#2f3b36"/><path d="M40,-16 L40,-150 Q40,-176 14,-176" stroke="#e9eeec" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M40,-16 L40,-150" stroke="#cfd8d3" stroke-width="8" fill="none" transform="translate(9,0)"/><rect x="-64" y="-96" width="104" height="12" rx="4" fill="#2f3b36"/><g transform="rotate(-20 -10 -180)"><rect x="-26" y="-226" width="34" height="96" rx="8" fill="#e9eeec" stroke="#cfd8d3" stroke-width="3"/><rect x="-22" y="-252" width="26" height="30" rx="6" fill="#2f3b36"/><rect x="-20" y="-132" width="22" height="22" rx="4" fill="#2f3b36"/></g><circle cx="44" cy="-60" r="14" fill="#2f3b36"/><rect x="0" y="-120" width="46" height="8" rx="3" fill="#91C749"/></g>`;
+// test tube rack
+s += `<g transform="translate(330,1040)">${shadow(80, 8, 110)}<rect x="-20" y="-60" width="200" height="14" rx="4" fill="#cfd8d3"/><rect x="-20" y="-10" width="200" height="16" rx="4" fill="#b9c4be"/>` +
+  ['#f6f1e3', '#91C749', '#e8c27a', '#f6f1e3', '#cfe6c1'].map((c, i) => `<rect x="${i * 36}" y="-130" width="22" height="134" rx="11" fill="rgba(255,255,255,.75)" stroke="#c9d3cf" stroke-width="3"/><rect x="${i * 36 + 3}" y="-70" width="16" height="70" rx="8" fill="${c}"/>`).join('') + `</g>`;
+// products as samples
+s += prod('95df59a7e10167.webp', 610, 1060, 210, 214 / 500);
+s += prod('1fdf9b0444e3ef.png', 790, 1070, 190, 372 / 500);
+// petri dishes with rice and sugar
+const dish = (x, y, r, fill, dots) => shadow(x, y + 4, r) + `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .3}" fill="rgba(255,255,255,.8)" stroke="#c9d3cf" stroke-width="3"/><ellipse cx="${x}" cy="${y - 2}" rx="${r * .8}" ry="${r * .22}" fill="${fill}"/>` + Array.from({length: 18}, (_, i) => `<ellipse cx="${x - r * .6 + (i * 29) % (r * 1.2)}" cy="${y - 6 + (i * 5) % 10}" rx="5" ry="2.4" fill="${dots}"/>`).join('');
+s += dish(960, 1090, 78, '#fbf8ee', '#e3dac2');
+s += dish(1140, 1080, 66, '#e2b66d', '#c4904a');
+// beaker of coconut milk
+s += `<g transform="translate(1000,1030)">${shadow(0, 4, 50)}<path d="M-40,-120 L40,-120 L40,0 Q40,6 34,6 L-34,6 Q-40,6 -40,0 Z" fill="rgba(255,255,255,.6)" stroke="#c9d3cf" stroke-width="3"/><path d="M-37,-70 L37,-70 L37,2 L-37,2 Z" fill="#f7f3e8"/>${[0, 1, 2].map(i => `<path d="M14,${-100 + i * 22} h22" stroke="#9aa8a2" stroke-width="3"/>`).join('')}</g>`;
+// young coconut
+s += `<g transform="translate(1290,1060)">${shadow(0, 4, 80)}<path d="M-80,-50 Q-86,10 0,12 Q86,10 80,-50 Q54,-96 0,-96 Q-54,-96 -80,-50 Z" fill="#6fae3d"/><ellipse cx="0" cy="-80" rx="44" ry="14" fill="#f7f4ea" stroke="#9cc95f" stroke-width="6"/></g>`;
+document.getElementById('s').innerHTML = s;
+</script></body></html>

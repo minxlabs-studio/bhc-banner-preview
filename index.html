@@ -4905,6 +4905,16 @@ document.querySelectorAll('.bhc-hs-dot').forEach((button,index)=>{
 (()=>{const n=new URLSearchParams(location.search).get('tech');const m={'2':['style2-network','mạng lưới nút kết nối'],'3':['style3-flow','dòng chảy dữ liệu'],'4':['style4-dashboard','dashboard nghiêng'],'5':['style5-icons','icon đường nét lớn'],'6':['style6-hud','HUD điều hành','tech-hud-v107'],'7':['style7-map','bản đồ chuỗi cung ứng','tech-hud-v107'],'8':['style8-wireframe','wireframe kho và dây chuyền','tech-hud-v107'],'9':['style9-data-ui','giao diện dữ liệu','tech-hud-v107'],'10':['style10-flow','dòng chảy đường mảnh','tech-v108'],'11':['style11-aurora','aurora nền tối','tech-v108'],'12':['style12-terrain','bề mặt dữ liệu','tech-v108'],'13':['style13-vision','thị giác máy kiểm tra chất lượng','tech-v108'],'14':['style14-leaf','cấu trúc gân lá','tech-v108'],'15':['style15-hex-light','lục giác kính nền sáng','tech-v108'],'15t':['style15-hex-dark','lục giác kính nền tối','tech-v108'],'16':['style16-rings','vòng tròn mạch đồng tâm','tech-v108'],'17a':['style17a-hub','vòng HUD và lục giác A','tech-v108'],'17b':['style17b-hub','vòng HUD và lục giác B','tech-v108'],'17c':['style17c-hub','vòng HUD và lục giác C','tech-v108'],'17d':['style17d-hub','vòng HUD và lục giác D','tech-v108'],'17':['style17a-hub','vòng HUD và lục giác A','tech-v108'],'18':['style18-mosaic','mảnh ghép lục giác','tech-v108'],'19':['style19a-globe','quả cầu kính công nghệ','tech-v108'],'19a':['style19a-globe','quả cầu kính công nghệ','tech-v108'],'19b':['style19b-globe','quả cầu và quỹ đạo','tech-v108']}[n];
 if(!m)return;document.querySelectorAll('[data-hero="technology"] img').forEach(i=>{i.src='assets/'+(m[2]||'tech-styles-v106')+'/'+m[0]+'.jpg';i.alt='Công nghệ BHC ('+m[1]+'): quản lý kho, vận tải, kết nối điểm bán, truy xuất nguồn gốc'});})();
 </script>
+<script>
+/* v109: ?5s=vector|anh-that swaps the 04 · Chiến lược 5S photo; ?dv=vector|anh-that swaps the Dịch vụ card photo */
+(()=>{const q=new URLSearchParams(location.search),D='assets/family-lab-v109/';
+const a=q.get('5s'),b=q.get('dv');
+const A={vector:['chien-luoc-5s-vector.jpg','Minh họa vector: gia đình ba thế hệ vui vẻ dùng sữa dừa Cocoxim, gạo và đường Biên Hòa'],'anh-that':['chien-luoc-5s-anh-that.jpg','Ô chờ ảnh thật có bản quyền: gia đình dùng sản phẩm BHC']}[a];
+const B={vector:['dich-vu-vector.jpg','Minh họa vector: nhân viên phòng lab BHC nghiên cứu sữa dừa, đường, gạo'],'anh-that':['dich-vu-anh-that.jpg','Ô chờ ảnh thật có bản quyền: nhân viên phòng lab nghiên cứu sản phẩm BHC']}[b];
+if(A){document.querySelectorAll('img.story-image[src*="chien-luoc-5s"]').forEach(i=>{i.src=D+A[0];i.alt=A[1]});const go=()=>{const bt=document.querySelectorAll('.bhc-static-controls button')[3];if(bt)bt.click()};go();addEventListener('load',go);}
+if(B){document.querySelectorAll('img.story-service-image[src*="dich-vu"]').forEach(i=>{i.src=D+B[0];i.alt=B[1];i.loading='eager'});if(!A)addEventListener('load',()=>{const c=document.querySelector('.scene-service-photo');if(c)c.scrollIntoView({block:'center'})});}
+})();
+</script>
 </body>
   </html>
 
