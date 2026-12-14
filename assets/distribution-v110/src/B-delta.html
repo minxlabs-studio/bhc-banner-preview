@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="helpers.js"></script><script src="common.js"></script>
+<style>.bg{position:absolute;left:0;top:0;width:1920px;height:1080px}</style></head>
+<body class="light"><div class="bg" id="bg"></div><svg id="s" width="1920" height="1080"></svg>
+<script>
+// Phương án B: mạng phân nhánh như châu thổ, toả từ kho sang phải
+const s=document.getElementById('s'),r=rng(11);
+const HX=830,HY=545,X=[HX,1090,1370,1630];
+document.getElementById('bg').style.background=`radial-gradient(ellipse 60% 80% at 100% 50%,#E3F0DC 0%,#EEF6EA 45%,rgba(247,251,245,0) 80%),linear-gradient(100deg,#FFFFFF 0%,#F7FBF5 60%,#EEF6EA 100%)`;
+defs(s);copy({top:330});
+const spread=(n,y0,y1)=>Array.from({length:n},(_,i)=>y0+(y1-y0)*i/(n-1));
+const stores=spread(5,330,760).map(y=>[X[1],y]);
+const pIc=['npp','sieuthi','daily','online','horeca','sieuthi','npp','online','daily'];
+const partners=spread(9,235,855).map((y,i)=>[X[2]+Math.abs(i-4)*-14,y,pIc[i]]);
+const cons=spread(17,175,915).map((y,i)=>{const k=(i-8)/8;return [X[3]-k*k*70,y,i%3==1?'nha':'nguoi']});
+const L=el('g',{},s),PK=el('g',{filter:'url(#glow)'},s);
+function flow(a,b,w,o,pk){const mx=(a[0]+b[0])/2;const d=`M${a[0]} ${a[1]} C${mx} ${a[1]} ${mx} ${b[1]} ${b[0]} ${b[1]}`;
+ el('path',{d,fill:'none',stroke:C2,'stroke-opacity':o*.25,'stroke-width':w*3.2,'stroke-linecap':'round'},L);
+ el('path',{d,fill:'none',stroke:'url(#gu)','stroke-width':w,'stroke-opacity':o,'stroke-linecap':'round'},L);
+ if(pk!=null){const t=pk,u=1-t;const x=u*u*u*a[0]+3*u*u*t*mx+3*u*t*t*mx+t*t*t*b[0],y=u*u*u*a[1]+3*u*u*t*a[1]+3*u*t*t*b[1]+t*t*t*b[1];el('circle',{cx:x,cy:y,r:4.2,fill:'#fff',stroke:C1,'stroke-width':2},PK)}}
+const closest=(p,arr,k)=>arr.slice().sort((a,b)=>Math.abs(a[1]-p[1])-Math.abs(b[1]-p[1])).slice(0,k);
+stores.forEach((p,i)=>flow([HX,HY],p,7,.9,.55));
+partners.forEach((p,i)=>{const c=closest(p,stores,2);flow(c[0],p,3.6,.85,i%2?.5:null);if(i%3==0)flow(c[1],p,1.6,.4)});
+cons.forEach((p,i)=>{const c=closest(p,partners,2);flow(c[0],p,2,.75,i%3==0?.55:null);if(i%2)flow(c[1],p,1,.35)});
+// lan ra tới mép: sợi mảnh + chấm
+const DG=el('g',{},s);
+cons.forEach(p=>{for(let k=0;k<6;k++){const ex=1720+r()*190,ey=Math.max(150,Math.min(925,p[1]+(r()-.5)*90+(p[1]-HY)*.18));const o=.5-(ex-1720)/500;
+ el('path',{d:`M${p[0]} ${p[1]} C${(p[0]+ex)/2} ${p[1]} ${(p[0]+ex)/2} ${ey} ${ex} ${ey}`,fill:'none',stroke:C2,'stroke-opacity':Math.max(.12,o),'stroke-width':1},L);
+ el('circle',{cx:ex,cy:ey,r:2+r()*2,fill:r()<.4?C0:C2,'fill-opacity':Math.max(.25,o+.25)},DG)}});
+for(let i=0;i<260;i++){const x=1700+Math.pow(r(),.8)*220,y=150+r()*780;el('circle',{cx:x,cy:y,r:1.2+r()*1.8,fill:C2,'fill-opacity':.15+r()*.35},DG)}
+const NG=el('g',{},s);
+stores.forEach(p=>node(NG,p[0],p[1],36,'ban'));
+partners.forEach(p=>node(NG,p[0],p[1],27,p[2],{isw:2.8}));
+cons.forEach(p=>node(NG,p[0],p[1],16,p[2],{sw:1.6,isw:3.4,color:C0}));
+// kho
+el('circle',{cx:HX,cy:HY,r:190,fill:'url(#halo)'},s);
+el('circle',{cx:HX,cy:HY,r:104,fill:'#fff',filter:'url(#sh)'},s);
+el('circle',{cx:HX,cy:HY,r:104,fill:'none',stroke:'url(#g)','stroke-width':5},s);
+icon(s,'kho',HX,HY-50,30,C0,2.6);
+el('image',{href:'logo-green.png',x:HX-72,y:HY-22,width:144,height:144*313/680},s);
+// nhãn tầng ở đáy
+const Y=950;el('line',{x1:HX,y1:Y,x2:1840,y2:Y,stroke:C0,'stroke-opacity':.3},s);
+el('path',{d:`M1840 ${Y-6} L1852 ${Y} L1840 ${Y+6}`,fill:'none',stroke:C0,'stroke-opacity':.5,'stroke-width':1.5},s);
+X.forEach((x,i)=>{el('circle',{cx:x,cy:Y,r:5,fill:'#fff',stroke:C0,'stroke-width':2},s);const T=TIERS[i];
+ tag(x-6,Y+14,`<div class="n">${T.n} · ${T.t.toUpperCase()}</div><div class="v">${T.v}</div>${T.u}`)});
+</script></body></html>

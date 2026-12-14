@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="data.js"></script><script src="helpers.js"></script><script src="common.js"></script>
+<style>.bg{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.lg{position:absolute;left:760px;z-index:6;white-space:nowrap;font-size:13px;color:#6E6F72;line-height:1.4}
+.lg .n{font-size:12px;font-weight:700;letter-spacing:.16em;color:#0F8A44}
+.lg .v{font-size:26px;font-weight:700;color:#146B34;letter-spacing:-.02em;line-height:1.15;margin-top:2px}</style></head>
+<body class="light"><div class="bg" id="bg"></div><svg id="s" width="1920" height="1080"></svg>
+<script>
+// Phương án C: bản đồ Việt Nam, sóng lan từ kho BHC ra điểm bán, đối tác, người tiêu dùng (có QĐ. Hoàng Sa, Trường Sa)
+const s=document.getElementById('s'),r=rng(5),K=1.13,DX=175,DY=-22;const T=(x,y)=>[(x-966)*K+966+DX,(y-189)*K+189+DY];
+const C={};for(const k in DATA.cities)C[k]=T(...DATA.cities[k]);
+const H=C['Biên Hòa'];
+document.getElementById('bg').style.background=`radial-gradient(circle at ${H[0]}px ${H[1]}px,#E6F2DF 0%,#F2F8EF 35%,#FAFCF8 70%,#FFFFFF 100%)`;
+defs(s);copy({top:300});
+s.insertAdjacentHTML('beforeend',`<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="700" y1="0" x2="1150" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="m"><rect width="1920" height="1080" fill="url(#fade)"/></mask></defs>`);
+// sóng lan
+const W=el('g',{mask:'url(#m)'},s);
+for(let i=1;i<=13;i++){const rr=i*72;el('circle',{cx:H[0],cy:H[1],r:rr,fill:'none',stroke:i%3==0?C0:C2,'stroke-opacity':Math.max(.06,.5-i*.035),'stroke-width':i%3==0?1.6:1,'stroke-dasharray':i%3==0?'none':'2 6'},W)}
+[[110,.22],[330,.12],[560,.08]].forEach(([rr,o])=>el('circle',{cx:H[0],cy:H[1],r:rr,fill:'none',stroke:C2,'stroke-opacity':o,'stroke-width':60},W));
+// chấm đất liền: người tiêu dùng (nhạt) + điểm bán (đậm hơn, dày hơn gần kho)
+const MG=el('g',{},s);
+DATA.dots.forEach(([x0,y0])=>{const [x,y]=T(x0,y0);const d=Math.hypot(x-H[0],y-H[1]);const isStore=r()<(.42-d/2400);
+ el('circle',{cx:x,cy:y,r:isStore?2.7:2.1,fill:isStore?C1:C2,'fill-opacity':isStore?.9:.38},MG)});
+DATA.isl.forEach(([x0,y0])=>{const [x,y]=T(x0,y0);el('circle',{cx:x,cy:y,r:2.2,fill:C1,'fill-opacity':.8},MG)});
+// đối tác: nút trung bình ở các thành phố + điểm ngẫu nhiên trên đất liền
+const land=DATA.dots.map(p=>T(...p));const partners=['Hà Nội','Hải Phòng','Đà Nẵng','Gia Lai','Ninh Hòa','Phan Rang','Tây Ninh','TP.HCM','Cần Thơ'].map(k=>C[k]);
+
+const L=el('g',{},s),PK=el('g',{filter:'url(#glow)'},s);
+partners.forEach((p,i)=>{const [x,y]=p,dx=x-H[0],dy=y-H[1],Ln=Math.hypot(dx,dy);if(Ln<25)return;let ux=-dy/Ln,uy=dx/Ln;if(ux<0){ux=-ux;uy=-uy}const off=Ln*.18;
+ const cx=(x+H[0])/2+ux*off,cy=(y+H[1])/2+uy*off,d=`M${H[0]} ${H[1]} Q${cx} ${cy} ${x} ${y}`;
+ el('path',{d,fill:'none',stroke:C2,'stroke-opacity':.25,'stroke-width':5},L);el('path',{d,fill:'none',stroke:'url(#g)','stroke-width':i<9?2:1.2,'stroke-opacity':i<9?.95:.6},L);
+ const t=.6;if(i<9)el('circle',{cx:(1-t)*(1-t)*H[0]+2*(1-t)*t*cx+t*t*x,cy:(1-t)*(1-t)*H[1]+2*(1-t)*t*cy+t*t*y,r:3.5,fill:'#fff',stroke:C0,'stroke-width':1.5},PK)});
+partners.forEach(p=>{const nb=land.filter(q=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);return d>14&&d<70}).sort(()=>r()-.5).slice(0,9);
+ nb.forEach(q=>{el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:C0,'stroke-opacity':.45,'stroke-width':1},L);el('circle',{cx:q[0],cy:q[1],r:3,fill:C0},L)})});
+partners.forEach((p,i)=>{el('circle',{cx:p[0],cy:p[1],r:i<9?14:10,fill:C2,'fill-opacity':.18},s);el('circle',{cx:p[0],cy:p[1],r:i<9?6:4.5,fill:'#fff',stroke:C0,'stroke-width':2},s)});
+// xuất khẩu: các tuyến ra biển
+const EX=el('g',{},s);
+[[1930,300],[1930,520],[1930,760],[1930,980]].forEach(([x,y],i)=>{const a=i<3?C['Đà Nẵng']:C['TP.HCM'],sx=i<3?a[0]+10:a[0]+20,sy=a[1]+(i<3?0:15);
+ el('path',{d:`M${sx} ${sy} Q${(sx+x)/2} ${Math.min(sy,y)-80} ${x} ${y}`,fill:'none',stroke:C1,'stroke-opacity':.55,'stroke-width':1.4,'stroke-dasharray':'4 6'},EX);
+ el('circle',{cx:x,cy:y,r:4,fill:C1},EX)});
+// kho BHC
+[18,34,54].forEach((rr,i)=>el('circle',{cx:H[0],cy:H[1],r:rr,fill:'none',stroke:C0,'stroke-opacity':.7-i*.2,'stroke-width':i?1.2:2},s));
+el('circle',{cx:H[0],cy:H[1],r:8,fill:C0},s);
+const BX=H[0]-250,BY=H[1]-30;
+el('path',{d:`M${H[0]-20} ${H[1]-2} L${BX+62} ${BY}`,stroke:C0,'stroke-width':1.5,'stroke-opacity':.7},s);
+el('circle',{cx:BX,cy:BY,r:60,fill:'#fff',filter:'url(#sh)'},s);el('circle',{cx:BX,cy:BY,r:60,fill:'none',stroke:'url(#g)','stroke-width':3.5},s);
+el('image',{href:'logo-green.png',x:BX-46,y:BY-21,width:92,height:92*313/680},s);
+// nhãn quần đảo
+const lab=(x,y,t,a)=>{const e=el('text',{x,y,'text-anchor':a||'start','font-size':13,'font-weight':700,'letter-spacing':'.08em',fill:'#146B34','fill-opacity':.75},s);e.textContent=t};
+lab(C['Hoàng Sa'][0]-40,C['Hoàng Sa'][1]-26,'QĐ. HOÀNG SA');
+lab(C['Trường Sa'][0]+50,C['Trường Sa'][1]+70,'QĐ. TRƯỜNG SA','end');
+
+// chú giải 4 tầng
+const rows=[[300,'kho'],[455,'ban'],[610,'daily'],[765,'nguoi']];
+el('line',{x1:712,y1:rows[0][0]+30,x2:712,y2:rows[3][0]+30,stroke:'url(#g)','stroke-width':2,'stroke-dasharray':'3 5'},s);
+rows.forEach(([y,ic],i)=>{node(s,712,y+30,26,ic,{isw:2.8});if(i)el('path',{d:`M706 ${y-14} L712 ${y-6} L718 ${y-14}`,fill:'none',stroke:C0,'stroke-width':1.6},s);
+ const T=TIERS[i];const d=document.createElement('div');d.className='lg';d.style.top=(y+2)+'px';d.innerHTML=`<div class="n">${T.n} · ${T.t.toUpperCase()}</div><div class="v">${T.v}</div>${T.u}`;document.body.appendChild(d)});
+</script></body></html>
