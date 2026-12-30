@@ -1,0 +1,14 @@
+/* v113: banner Phát triển bền vững tràn khung ngang, bỏ AGRIC/PROC/COMC, vòng AGTECH/FOODTECH/FINTECH/ESG to gấp đôi.
+   ?esg=co-chu | khong-chu ; bản cũ: ?esg=a | b | old */
+#banner-side:has(>.container>.esg-v113)>.container{max-width:none!important;width:100%!important;padding-left:0!important;padding-right:0!important}
+main.main #banner-side>.container>.banner-side.esg-v113{width:100%!important;margin-left:0!important;margin-right:0!important;border-radius:0!important;box-shadow:none}
+.banner-side.esg-dashboard.esg-v113 .esg-base{background:radial-gradient(ellipse 34% 95% at 67.9% 50%,#5BA94A99 0%,transparent 72%),linear-gradient(90deg,#14803f 0%,#1b8f45 55%,#11783c 100%)}
+.banner-side.esg-dashboard.esg-v113 .esg-fine-lines,.banner-side.esg-dashboard.esg-v113 .esg-orbit::after{display:none}
+.banner-side.esg-dashboard.esg-v113 .esg-orbit{inset:0;width:100%;height:100%;background:url(esg-v113/esg-text.svg) center/cover no-repeat;filter:none}
+.esg-v113 .esg-hit{display:none}
+/* không chữ: địa cầu ra giữa, cả banner là link */
+.banner-side.esg-dashboard.esg-v113.esg-notext .esg-base{background:radial-gradient(ellipse 36% 95% at 50% 50%,#5BA94A99 0%,transparent 72%),linear-gradient(90deg,#11783c 0%,#1b8f45 50%,#11783c 100%)}
+.banner-side.esg-dashboard.esg-v113.esg-notext .esg-orbit{background-image:url(esg-v113/esg-notext.svg)}
+.esg-v113.esg-notext .esg-copy{display:none}
+.esg-v113.esg-notext .esg-hit{display:block;position:absolute;inset:0;z-index:3}
+.esg-v113.esg-notext .esg-hit:focus-visible{outline:3px solid #fff;outline-offset:-6px}

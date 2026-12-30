@@ -178,7 +178,7 @@ body.bhc-intro-playing{overflow:hidden!important}
 body::before{opacity:.78!important;transform:translate3d(-16%,14%,0) scale(1.16)!important;animation:none!important}
 body::after{opacity:.15!important;animation:none!important}
 .footer-social img{width:28px!important;height:28px!important;object-fit:contain}
-</style><style>.bhc-sample-links a{color:inherit}.page-banner{margin-top:0}.page-content img{max-width:100%;height:auto}.bhc-loading-intro video{object-fit:contain}</style><link href="assets/product-banners.css?v=6" rel="stylesheet"><link href="assets/cocacola-banners.css?v=11" rel="stylesheet"><link href="assets/story-banners.css?v=22" rel="stylesheet"><link rel="stylesheet" href="assets/esg-infographic.css?v=21"><link rel="stylesheet" href="assets/preview-menu.css?v=29"><link rel="stylesheet" href="assets/hero-v30.css?v=30"><style>/* UAT homepage fills the desktop viewport; preserve complete new artwork. */#main-slider .new-hero .hero-v30-frame{inset:0;border-radius:0}</style><link rel="stylesheet" href="assets/ecosystem-versions.css?v=3"><link rel="stylesheet" href="assets/esg-v109.css?v=1">
+</style><style>.bhc-sample-links a{color:inherit}.page-banner{margin-top:0}.page-content img{max-width:100%;height:auto}.bhc-loading-intro video{object-fit:contain}</style><link href="assets/product-banners.css?v=6" rel="stylesheet"><link href="assets/cocacola-banners.css?v=11" rel="stylesheet"><link href="assets/story-banners.css?v=22" rel="stylesheet"><link rel="stylesheet" href="assets/esg-infographic.css?v=21"><link rel="stylesheet" href="assets/preview-menu.css?v=29"><link rel="stylesheet" href="assets/hero-v30.css?v=30"><style>/* UAT homepage fills the desktop viewport; preserve complete new artwork. */#main-slider .new-hero .hero-v30-frame{inset:0;border-radius:0}</style><link rel="stylesheet" href="assets/ecosystem-versions.css?v=3"><link rel="stylesheet" href="assets/esg-v109.css?v=1"><link rel="stylesheet" href="assets/esg-v113.css?v=1">
 <style>@media (min-width:992px){#main-slider .bhc-art-copy.copy-foodtech h2{font-size:clamp(36px,3.6vw,52px);white-space:nowrap}}</style>
 </head>
 
@@ -3506,7 +3506,7 @@ body::after{opacity:.15!important;animation:none!important}
 
 
 
-<div class="banner-side wow fadeInUp esg-dashboard esg-v109"><div class="esg-base" aria-hidden="true"></div><div class="esg-factory-layer" aria-hidden="true"></div><div class="esg-fine-lines" aria-hidden="true"></div>
+<div class="banner-side wow fadeInUp esg-dashboard esg-v113 esg-notext"><a class="esg-hit" href="ben-vung.html?v=19" aria-label="Phát triển bền vững: khám phá hành trình"></a><div class="esg-base" aria-hidden="true"></div><div class="esg-factory-layer" aria-hidden="true"></div><div class="esg-fine-lines" aria-hidden="true"></div>
 <div class="esg-copy"><p class="esg-kicker">CÙNG BHC KIẾN TẠO</p><h3>Phát triển<br>bền vững</h3><p class="esg-intro">Kết nối trách nhiệm hôm nay.<br>Kiến tạo giá trị cho ngày mai.</p><a class="esg-cta" href="ben-vung.html?v=19">Khám phá hành trình <span aria-hidden="true">↗</span></a></div>
 <div class="esg-orbit" aria-hidden="true"></div>
 </div>
@@ -4915,8 +4915,8 @@ if(A){document.querySelectorAll('img.story-image[src*="chien-luoc-5s"]').forEach
 if(B){document.querySelectorAll('img.story-service-image[src*="dich-vu"]').forEach(i=>{i.src=D+B[0];i.alt=B[1];i.loading='eager'});if(!A)addEventListener('load',()=>{const c=document.querySelector('.scene-service-photo');if(c)c.scrollIntoView({block:'center'})});}
 })();
 </script>
-<script>/* v109: ?esg=a (mặc định, xanh BHC) | b (huy hiệu cam/xanh dương như poster) | old (quả cầu kính v82) */
-(()=>{const v=new URLSearchParams(location.search).get('esg'),b=document.querySelector('.banner-side.esg-dashboard');if(!b)return;if(v==='old')b.classList.remove('esg-v109');if(v==='b')b.classList.add('esg-v109b')})();</script>
+<script>/* v113: ?esg=khong-chu (mặc định) | co-chu | a, b (v109) | old (quả cầu kính v82) */
+(()=>{const v=new URLSearchParams(location.search).get('esg'),c=document.querySelector('.banner-side.esg-dashboard')?.classList;if(!c)return;if(v==='co-chu')c.remove('esg-notext');if(v==='a'||v==='b'||v==='old')c.remove('esg-v113','esg-notext');if(v==='a'||v==='b')c.add('esg-v109');if(v==='b')c.add('esg-v109b');if(v==='a'||v==='b'||v==='old')document.querySelector('.esg-hit')?.remove()})();</script>
 <script>
 /* v110: chọn phương án banner Hệ thống phân phối bằng mặc định = A2 sóng lan nền xanh CIP (15/12/2026); ?dist=old = ảnh thật v104; ?dist=a2 | a (sóng lan) | b (phân nhánh) | c (bản đồ) */
 (()=>{const n=(new URLSearchParams(location.search).get('dist')||'').toLowerCase();const m={a2:['A2-ripple','sóng lan nền xanh CIP'],a:['A-ripple','sóng lan đồng tâm'],b:['B-delta','mạng phân nhánh'],c:['C-map','bản đồ lan tỏa']}[n];
