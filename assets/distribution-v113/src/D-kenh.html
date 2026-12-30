@@ -7,27 +7,28 @@ svg.l{position:absolute;left:0;top:0}
 .hub img{width:136px}.hub i{width:2px;height:56px;background:#CFE3D6}.hub b{font-size:40px;letter-spacing:-.025em}
 .row{position:absolute;left:70px;right:70px;top:362px;height:566px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .c{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 16px 36px rgba(6,64,30,.28);display:flex;flex-direction:column}
-.ph{height:228px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.ph{height:196px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
 .t{padding:24px 26px 0;flex:1;display:flex;flex-direction:column}
 .k{font-size:28px;font-weight:700;letter-spacing:-.015em;color:#0F8A44}
 .n{font-size:66px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:14px;color:#146B34;white-space:nowrap}
 .u{font-size:25px;font-weight:700;letter-spacing:-.01em;margin-top:8px}
-.d{margin-top:auto;margin-bottom:12px;padding-top:16px;border-top:2px solid #D9EAD3;font-size:21px;line-height:1.36;color:#55585B;min-height:92px;letter-spacing:-.01em}.d b{color:#146B34}
+.d{margin-top:14px;padding-top:14px;border-top:2px solid #D9EAD3;font-size:21px;line-height:1.36;color:#55585B;min-height:92px;letter-spacing:-.01em}.d b{color:#146B34}
 .shop{background:linear-gradient(120deg,#E4F3D6,#BFE09A)}
 .phone{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:236px;height:330px;border-radius:30px;background:#fff;border:7px solid #16321F;padding:16px 12px;box-shadow:0 10px 24px rgba(6,64,30,.3)}
 .bar{height:24px;border-radius:12px;background:#EDF5E9;margin-bottom:12px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .g div{height:104px;border-radius:10px;background:#F4F9F1;display:flex;align-items:center;justify-content:center}.g img{max-width:52px;max-height:90px}
-</style></head><body>
+.d p{display:flex;justify-content:space-between}.t{padding-top:20px}.src{position:absolute;left:74px;top:944px;font-size:19px;color:#fff}</style></head><body>
 <svg class="l" width="1920" height="1080" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></svg>
 <div class="hub"><img src="logo-green.png" alt=""><i></i><b>5 kênh đưa sản phẩm đến khách hàng</b></div>
-<div class="row" id="r"></div>
+<div class="row" id="r"></div><div class="src">Số liệu: Báo cáo thường niên AgriS niên độ 2025-2026</div>
 <script>
+const R=a=>a.map(([l,v])=>`<p><span>${l}</span><b>${v}</b></p>`).join('');
 const C=[
-['b2b','Doanh nghiệp (B2B)','&gt;2.000','khách hàng','Doanh nghiệp đa quốc gia và các ngành lớn'],
-['b2c','Tiêu dùng (B2C)','&gt;63.000','điểm bán','Kênh truyền thống và hiện đại, <b>&gt;140</b> nhà phân phối, đại lý'],
+['b2b','Doanh nghiệp (B2B)','&gt;2.000','khách hàng','Đa quốc gia, công nghiệp lớn<br>Doanh nghiệp vừa và nhỏ'],
+['b2c','Tiêu dùng (B2C)','&gt;63.000','điểm bán',R([['Nhà phân phối, đại lý','&gt;140']])+'Kênh truyền thống và hiện đại'],
 ['thuong-mai','Thương mại','&gt;680','đối tác','Đại lý cấp 1, 2, 3, 4 trên toàn quốc'],
-['shop','Bán hàng trực tuyến','&gt;160.000','khách hàng trực tuyến','<b>&gt;262.000</b> đơn hàng qua sàn thương mại điện tử'],
-['xuat-khau','Xuất khẩu','88','quốc gia và thị trường','Mạng lưới thương mại quốc tế của AgriS']];
+['shop','E-Selling','&gt;160.000','khách hàng trực tuyến',R([['Đơn hàng','&gt;262.000'],['Khách hàng mới','136.590'],['Nhà sáng tạo','&gt;20.000'],['Ngành Đường trên sàn','Top 1']])],
+['xuat-khau','Xuất khẩu','88','quốc gia',R([['Châu Âu',32],['Châu Á',29],['Châu Mỹ',15],['Châu Phi',10],['Châu Úc, Đại Dương',2]])]];
 const shop='<div class="phone"><div class="bar"></div><div class="g">'+[1,2,3,4,5,6].map(i=>`<div><img src="img/sp${i}.png"></div>`).join('')+'</div></div>';
 document.getElementById('r').innerHTML=C.map(c=>`<div class="c">${c[0]=='shop'?`<div class="ph shop">${shop}</div>`:`<div class="ph" style="background-image:url(img/${c[0]}.jpg)"></div>`}<div class="t"><div class="k">${c[1]}</div><div class="n">${c[2]}</div><div class="u">${c[3]}</div><div class="d">${c[4]}</div></div></div>`).join('');
 const w=(1780-80)/5,s=document.querySelector('svg.l');
