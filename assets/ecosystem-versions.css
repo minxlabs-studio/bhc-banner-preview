@@ -1,4 +1,4 @@
-.sp-ver{position:absolute;left:24px;bottom:78px;z-index:20;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(6,45,26,.22);font-size:13px;color:#145c33}
+.sp-ver{position:absolute;left:24px;bottom:58px;z-index:20;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(6,45,26,.22);font-size:13px;color:#145c33}
 .sp-ver b{margin-right:6px}
 .sp-ver button{border:1px solid #cfe0cf;border-radius:999px;background:#fff;color:#145c33;padding:5px 12px;font:inherit;font-weight:700;cursor:pointer}
 .sp-ver button[aria-pressed="true"]{background:#1B8F45;border-color:#1B8F45;color:#fff}
@@ -10,3 +10,15 @@
 .sp-copy a{display:inline-flex;gap:24px;align-items:center;margin-top:14px;padding:12px 22px;border-radius:32px;background:#fff;color:#1B6C36;font-weight:600;font-size:15px;text-decoration:none}
 .hero-v30-copy.sp-dark,.sp-copy.sp-dark .hero-kicker,.sp-copy.sp-dark h2,.sp-copy.sp-dark p{color:#0f5a2d!important}
 .sp-copy.sp-dark a{background:#1B8F45;color:#fff}
+/* Ver 2: full-width card grid between the header and the slide controls. */
+#main-slider .new-hero .hero-v30-frame .sp-grid{position:absolute;inset:0;z-index:4;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,.85vw,16px);padding:132px clamp(12px,1.7vw,32px) 108px;background:linear-gradient(180deg,#1B8F45,#0d4d26);text-decoration:none}
+.sp-col{display:grid;gap:inherit;min-height:0;min-width:0}
+.sp-col-1{grid-template-rows:minmax(0,57fr) minmax(0,43fr)}
+.sp-col-2{grid-template-rows:minmax(0,45fr) minmax(0,55fr)}
+.sp-col-3{grid-template-rows:minmax(0,60fr) minmax(0,40fr)}
+.sp-col-4{grid-template-rows:minmax(0,48fr) minmax(0,52fr)}
+.sp-card{position:relative;min-height:0;min-width:0;border-radius:clamp(12px,1.25vw,24px);background:linear-gradient(180deg,var(--a),var(--b))}
+.sp-card img{position:absolute;inset:7% 9%;width:82%;height:86%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(20,40,20,.24))}
+@media (max-aspect-ratio:1/1){#main-slider .new-hero .hero-v30-frame .sp-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}}
+/* On phones the demo page keeps its 1100px desktop width, so the grid is held to the visible screen. */
+@media (max-width:767px){#main-slider .new-hero .hero-v30-frame .sp-grid{right:auto;width:min(100%,100vw);padding-top:84px}.sp-ver{left:12px}.sp-ver b{display:none}}
