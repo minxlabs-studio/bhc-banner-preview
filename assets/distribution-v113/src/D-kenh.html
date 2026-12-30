@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
+@font-face{font-family:SF;src:url(sfr.woff2);font-weight:400}@font-face{font-family:SF;src:url(sfb.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}html,body{width:1920px;height:1080px;overflow:hidden}
+body{position:relative;font-family:SF,sans-serif;color:#146B34;background:radial-gradient(circle at 960px 120px,rgba(145,199,73,.55),rgba(145,199,73,0) 720px),linear-gradient(100deg,#0B7F3E,#0F8A44 30%,#2F9646 62%,#54A147 85%,#6FB047)}
+svg.l{position:absolute;left:0;top:0}
+.hub{position:absolute;left:50%;top:194px;transform:translateX(-50%);height:96px;padding:0 48px 0 40px;display:flex;align-items:center;gap:38px;background:#fff;border-radius:48px;box-shadow:0 14px 34px rgba(6,64,30,.3);white-space:nowrap}
+.hub img{width:136px}.hub i{width:2px;height:56px;background:#CFE3D6}.hub b{font-size:40px;letter-spacing:-.025em}
+.row{position:absolute;left:70px;right:70px;top:362px;height:566px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.c{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 16px 36px rgba(6,64,30,.28);display:flex;flex-direction:column}
+.ph{height:228px;background-size:cover;background-position:center;flex:none;position:relative;overflow:hidden}
+.t{padding:24px 26px 0;flex:1;display:flex;flex-direction:column}
+.k{font-size:28px;font-weight:700;letter-spacing:-.015em;color:#0F8A44}
+.n{font-size:66px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:14px;color:#146B34;white-space:nowrap}
+.u{font-size:25px;font-weight:700;letter-spacing:-.01em;margin-top:8px}
+.d{margin-top:auto;margin-bottom:12px;padding-top:16px;border-top:2px solid #D9EAD3;font-size:21px;line-height:1.36;color:#55585B;min-height:92px;letter-spacing:-.01em}.d b{color:#146B34}
+.shop{background:linear-gradient(120deg,#E4F3D6,#BFE09A)}
+.phone{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:236px;height:330px;border-radius:30px;background:#fff;border:7px solid #16321F;padding:16px 12px;box-shadow:0 10px 24px rgba(6,64,30,.3)}
+.bar{height:24px;border-radius:12px;background:#EDF5E9;margin-bottom:12px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g div{height:104px;border-radius:10px;background:#F4F9F1;display:flex;align-items:center;justify-content:center}.g img{max-width:52px;max-height:90px}
+</style></head><body>
+<svg class="l" width="1920" height="1080" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></svg>
+<div class="hub"><img src="logo-green.png" alt=""><i></i><b>5 kênh đưa sản phẩm đến khách hàng</b></div>
+<div class="row" id="r"></div>
+<script>
+const C=[
+['b2b','Doanh nghiệp (B2B)','&gt;2.000','khách hàng','Doanh nghiệp đa quốc gia và các ngành lớn'],
+['b2c','Tiêu dùng (B2C)','&gt;63.000','điểm bán','Kênh truyền thống và hiện đại, <b>&gt;140</b> nhà phân phối, đại lý'],
+['thuong-mai','Thương mại','&gt;680','đối tác','Đại lý cấp 1, 2, 3, 4 trên toàn quốc'],
+['shop','Bán hàng trực tuyến','&gt;160.000','khách hàng trực tuyến','<b>&gt;262.000</b> đơn hàng qua sàn thương mại điện tử'],
+['xuat-khau','Xuất khẩu','88','quốc gia và thị trường','Mạng lưới thương mại quốc tế của AgriS']];
+const shop='<div class="phone"><div class="bar"></div><div class="g">'+[1,2,3,4,5,6].map(i=>`<div><img src="img/sp${i}.png"></div>`).join('')+'</div></div>';
+document.getElementById('r').innerHTML=C.map(c=>`<div class="c">${c[0]=='shop'?`<div class="ph shop">${shop}</div>`:`<div class="ph" style="background-image:url(img/${c[0]}.jpg)"></div>`}<div class="t"><div class="k">${c[1]}</div><div class="n">${c[2]}</div><div class="u">${c[3]}</div><div class="d">${c[4]}</div></div></div>`).join('');
+const w=(1780-80)/5,s=document.querySelector('svg.l');
+s.innerHTML=C.map((_,i)=>{const x=70+w/2+i*(w+20);return i==2?`<path d="M960 288V350"/>`:`<path d="M960 288V298Q960 318 ${x<960?938:982} 318H${x<960?x+22:x-22}Q${x} 318 ${x} 338V350"/>`}).join('')+C.map((_,i)=>{const x=70+w/2+i*(w+20);return `<path d="M${x-11} 341L${x} 353L${x+11} 341"/>`}).join('');
+</script></body></html>
