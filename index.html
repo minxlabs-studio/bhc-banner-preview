@@ -4920,7 +4920,7 @@ if(B){document.querySelectorAll('img.story-service-image[src*="b2b-doanh-nghiep"
 <script>
 /* v110: chọn phương án banner Hệ thống phân phối bằng mặc định = A2 sóng lan nền xanh CIP (15/12/2026); ?dist=old = ảnh thật v104; ?dist=a2 | a (sóng lan) | b (phân nhánh) | c (bản đồ) */
 (()=>{const n=(new URLSearchParams(location.search).get('dist')||'').toLowerCase();const m={a2:['A2-ripple','sóng lan nền xanh CIP'],a:['A-ripple','sóng lan đồng tâm'],b:['B-delta','mạng phân nhánh'],c:['C-map','bản đồ lan tỏa']}[n];
-if(n==='kenh'){document.querySelectorAll('[data-hero="distribution"] img').forEach(i=>{i.src='assets/distribution-v113/D-kenh.jpg?v=1';i.alt='5 kênh phân phối của BHC: hơn 2.000 khách hàng doanh nghiệp; hơn 63.000 điểm bán và 140 nhà phân phối, đại lý; hơn 680 đối tác thương mại; hơn 160.000 khách hàng trực tuyến với 262.000 đơn hàng; mạng lưới AgriS tại 88 quốc gia và thị trường'});return} // v113
+if(n==='kenh'){document.querySelectorAll('[data-hero="distribution"] img').forEach(i=>{i.src='assets/distribution-v113/D-kenh.jpg?v=2';i.alt='5 kênh phân phối của BHC: hơn 2.000 khách hàng doanh nghiệp; hơn 63.000 điểm bán và 140 nhà phân phối, đại lý; hơn 680 đối tác thương mại; hơn 160.000 khách hàng trực tuyến với 262.000 đơn hàng; xuất khẩu 88 quốc gia'});return} // v113
 if(n==='old'){document.querySelectorAll('[data-hero="distribution"] img').forEach(i=>i.src='assets/logo-green-v104/distribution-1920x1080.svg');return}
 if(!m)return;document.querySelectorAll('[data-hero="distribution"] img').forEach(i=>{i.src='assets/distribution-v110/'+m[0]+'.jpg';i.alt='Hệ thống phân phối BHC ('+m[1]+'): từ kho đến điểm bán, đối tác và người tiêu dùng'});})();
 </script>
