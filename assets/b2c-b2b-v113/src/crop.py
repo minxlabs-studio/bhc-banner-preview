@@ -10,5 +10,5 @@ c=clean(cv2.imread(i+'/c2r.png'),[(1851,1125,1872,1200)])
 b=clean(cv2.imread(i+'/b1r.png'),[(1848,1085,1857,1250),(1678,1115,1686,1235)])
 r=lambda a,x,y,w:cv2.resize(a[y:y+round(w*1286/1440),x:x+w],(1440,1286),interpolation=cv2.INTER_AREA)
 sv('b2c-nguoi-tieu-dung',r(c,60,0,2078));sv('b2b-doanh-nghiep',r(b,690,420,1600))
-for n,f,x,y in(('banner-thuong-mai-hang-hoa','port',360,240),('banner-dich-vu','lab',0,82)):
+for n,f,x,y in(('banner-thuong-mai-hang-hoa','port',360,240),):  # banner-dich-vu: xem lab-real-carton.py
     a=cv2.imread(f'{i}/{f}.png');sv(n,a[y:y+430,x:x+2200])
