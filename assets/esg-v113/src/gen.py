@@ -11,7 +11,7 @@ from fontTools.pens.transformPen import TransformPen
 V = sys.argv[1]; OUT = sys.argv[2]
 W, H = {'text': (2489, 700), 'notext': (2489, 700)}[V]
 CX, CY, R = {'text': (1690, 350, 220), 'notext': (1244.5, 350, 220)}[V]
-LON0, LAT0 = 92, 16
+LON0, LAT0 = 100, -14  # Viet Nam in the upper half, NET ZERO sits below it
 G = json.load(open('geo.json'))
 FONTS = {'r': TTFont('../../2d7e90c7ce7127558f.woff2'), 'b': TTFont('../../eaf768b1a2b110d878.woff2')}
 
@@ -116,11 +116,11 @@ A(f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="url(#shade)"/>')
 A('</g>')
 
 # islands markers + labels (Vietnam sovereignty, Natural Earth VNM view)
-for (lon, lat), name, dx, dy, anc in [((112.0, 16.5), 'QĐ. Hoàng Sa', 10, -6, 'start'), ((114.4, 10.2), 'QĐ. Trường Sa', 10, 12, 'start')]:
+for (lon, lat), name, dx, dy, anc in [((112.0, 16.5), 'QĐ. Hoàng Sa', 13, -2, 'start'), ((114.4, 10.2), 'QĐ. Trường Sa', 13, 9, 'start')]:
     x, y, _ = proj(lon, lat)
     A(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="1.2"/>')
-    d, _ = text(name, x + dx, y + dy, 13, 'b', anc)
-    A(f'<path d="{d}" fill="#FFFFFF" fill-opacity=".95"/>')
+    d, _ = text(name, x + dx, y + dy, 17, 'b', anc)
+    A(f'<path d="{d}" fill="#FFFFFF" stroke="#05401F" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/>')
 
 # rim + highlight
 A(f'<circle cx="{CX}" cy="{CY}" r="{R}" fill="none" stroke="#F2FFD9" stroke-opacity=".7" stroke-width="1.6"/>')
@@ -131,17 +131,18 @@ for a0, a1 in [(-62, 48), (66, 160), (176, 284)]:
     A(f'<path d="{arc(R + 20, a0, a1)}" stroke-width="3.2" stroke-opacity=".9"/>')
 A('</g>')
 
-# NET ZERO, sunk into the globe
-d1, w1 = text('NET', CX, CY - 2, 126, 'b', track=0.04)
-d2, w2 = text('ZERO', CX, CY + 112, 126, 'b', track=0.04)
-A(f'<path d="{d1}{d2}" fill="url(#txt)" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.4"/>')
-# two leaves above NET
+# NET ZERO, solid white, clear of the Hoang Sa / Truong Sa labels
+A('<defs><linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04401F" stop-opacity="0"/><stop offset=".5" stop-color="#04401F" stop-opacity=".62"/><stop offset="1" stop-color="#04401F" stop-opacity="0"/></linearGradient></defs>')
+A(f'<rect x="{CX - R}" y="{CY - 15}" width="{2 * R}" height="160" fill="url(#band)" clip-path="url(#cp)"/>')
+d1, w1 = text('NET ZERO', CX, CY + 92, 76, 'b', track=0.02)
+A(f'<path d="{d1}" fill="#FFFFFF" filter="url(#sh)"/>')
+# two leaves below NET ZERO
 def leaf(x, y, s, rot, filled):
     return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">'
             f'<path d="M0 0 C-14 -14 -14 -40 0 -56 C14 -40 14 -14 0 0Z" fill="{"#E9FFC8" if filled else "none"}" fill-opacity=".55" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="2"/>'
             f'<path d="M0 -2 V-46" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" fill="none"/></g>')
-A(leaf(CX - 6, CY - 120, .95, -38, False))
-A(leaf(CX + 6, CY - 120, 1.1, 40, True))
+A(leaf(CX - 5, CY + 172, .8, -38, False))
+A(leaf(CX + 5, CY + 172, .92, 40, True))
 
 # ---- badges
 def badge(name, ang, rr, br):
